@@ -1,21 +1,38 @@
-// src/context/AuthContext.jsx
+// src/ontext/AuthContext.jsx
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { jwtDecode } from "jwt-decode";
+import { useGlobalUI } from "../components/common/GlobalUI";
 import authAxios from "../api/authAxios";
 import userAxios from "../api/userAxios";
+import restaurantAuthAxios from "../api/restaurantAuthAxios";
+import { setPendingPaymentIdentity } from "../utils/pendingPaymentStore";
 
-export let globalLogout = () => {};
+export let globalLogout = () => { };
 export function setGlobalLogout(fn) {
   globalLogout = fn;
 }
 
+
+
+
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
+  const { notify } = useGlobalUI();
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [avatarUrl, setAvatarUrl] = useState(null);
   const [token, setToken] = useState(localStorage.getItem("accessToken"));
+
+  // وضعیت درخواست ثبت رستوران (owner pending) — فقط وقتی صراحتاً
+  // fetchRestaurantStatus صدا زده بشه پر میشه، نه به‌صورت خودکار برای همه‌ی کاربرها
+  const [restaurantStatus, setRestaurantStatus] = useState(null);
+  const [restaurantStatusLoading, setRestaurantStatusLoading] = useState(false);
+
+  useEffect(() => {
+    setPendingPaymentIdentity(user?.id ?? null);
+  }, [user]);
+
   /* ------------------------
    * INITIAL LOAD
    * ---------------------- */
@@ -35,13 +52,12 @@ export function AuthProvider({ children }) {
       const normalizedRoles = Array.isArray(roles)
         ? roles
         : roles
-        ? [roles]
-        : [];
+          ? [roles]
+          : [];
 
       if (!cancelled) {
         setUser({
           id: decoded.nameid || decoded.sub,
-          email: decoded.email,
           roles: normalizedRoles.map((r) => r.toLowerCase()),
           fullName: decoded.fullName || decoded.name || "",
         });
@@ -58,7 +74,6 @@ export function AuthProvider({ children }) {
         if (cancelled) return;
         setUser({
           id: res.data.id,
-          email: res.data.email,
           phoneNumber: res.data.phoneNumber,
           roles: res.data.roles.map((r) => r.toLowerCase()),
           fullName: res.data.fullName,
@@ -114,7 +129,6 @@ export function AuthProvider({ children }) {
       const res = await authAxios.get("/me");
       setUser({
         id: res.data.id,
-        email: res.data.email,
         phoneNumber: res.data.phoneNumber,
         roles: res.data.roles.map((r) => r.toLowerCase()),
         fullName: res.data.fullName,
@@ -129,76 +143,65 @@ export function AuthProvider({ children }) {
   };
 
   /* ------------------------
-   * REGISTER
+   * LOGIN
    * ---------------------- */
-  const registerUser = async (payload) => {
-    try {
-      const { data } = await authAxios.post("/register", payload);
-
-      // پاسخ معمولاً شامل accessToken است
-      const accessToken = data.token || data.accessToken;
-
-      // 1) ذخیره توکن
-      localStorage.setItem("accessToken", accessToken);
-      setToken(accessToken);
-
-      // 2) پاک کردن شماره موقت (اگر استفاده شده مثل OTP)
-      localStorage.removeItem("userPhone");
-
-      // 3) لود اطلاعات کاربر
-      await refreshUser();
-
-      return data;
-    } catch (err) {
-      const message =
-        err.response?.data?.message ||
-        "خطا در ثبت‌نام. لطفاً دوباره تلاش کنید.";
-      throw new Error(message);
-    }
+  // دیگه registerUser/`/register` نداریم — ثبت‌نام همیشه همون لحظه‌ی
+  // لاگین (داخل /login/otp) و توسط خود بک‌اند انجام میشه. فرانت فقط
+  // accessToken رو می‌گیره و کامل می‌کنه، فرقی نمی‌کنه کاربر تازه‌ساز
+  // باشه یا قدیمی.
+  const completeLogin = async (accessToken) => {
+    if (!accessToken) throw new Error("accessToken یافت نشد.");
+    localStorage.setItem("accessToken", accessToken);
+    setToken(accessToken);
+    await refreshUser(); // → user changes → useEffect fires → identity handled correctly
   };
 
   /* ------------------------
-   * LOGIN
+   * RESTAURANT STATUS
    * ---------------------- */
-  const loginWithUserId = async (userId) => {
+  // این متد عمداً به هیچ useEffect خودکاری وصل نیست. فقط جایی صدا زده
+  // میشه که واقعاً لازمه بدونیم کاربر یه درخواست ثبت رستوران pending داره یا نه
+  // (مثلاً داخل ProtectedRoute، وقتی کاربر بدون role owner سعی می‌کنه بره /admin)
+  const fetchRestaurantStatus = async () => {
+    if (!user) return null;
+
+    setRestaurantStatusLoading(true);
     try {
-      const { data } = await authAxios.post("/login", { userId });
-      const { accessToken } = data;
-
-      // 1) ذخیره توکن
-      localStorage.setItem("accessToken", accessToken);
-      setToken(accessToken); // ✅ این باعث میشه avatar دوباره لود بشه
-
-      // 2) لود اطلاعات کاربر
-      await refreshUser();
-
-      return true;
+      const { data } = await restaurantAuthAxios.get("/my-status");
+      setRestaurantStatus(data);
+      return data;
     } catch (err) {
-      console.error("❌ loginWithUserId failed:", err);
-      throw err;
+      if (err.response?.status === 404) {
+        // کاربر هیچ رستورانی ثبت نکرده
+        setRestaurantStatus(null);
+      } else {
+        console.warn("⚠️ خطا در گرفتن وضعیت رستوران:", err);
+      }
+      return null;
+    } finally {
+      setRestaurantStatusLoading(false);
     }
   };
 
   /* ------------------------
     LOGOUT
    ---------------------- */
-  const logout = async (redirect = true) => {
-    try {
-      await authAxios.post("/logout", {}, { withCredentials: true });
-    } catch (err) {
-      console.warn("⚠️ logout request failed:", err);
-    }
-
-    localStorage.removeItem("userPhone");
+  const logout = (redirectTo = "/home") => {
     localStorage.removeItem("accessToken");
-    setToken(null);
-    setAvatarUrl(null); // 🛑 عکس قبلی را هم پاک کن
-    setUser(null);
     localStorage.setItem("logout-event", Date.now().toString());
-    await refreshUser();
+    setPendingPaymentIdentity(null);
 
-    if (redirect) window.location.href = "/"; // به صفحه اصلی برگرد
+    authAxios.post("/logout", {}, { withCredentials: true }).catch((err) => {
+      console.warn("⚠️ logout request failed:", err);
+    });
+
+    notify({ type: "success", message: "خروج از حساب با موفقیت انجام شد" });
+
+    setTimeout(() => {
+      window.location.href = redirectTo;
+    }, 700);
   };
+
   // ثبت logout جهانی برای interceptor
   useEffect(() => {
     setGlobalLogout(logout);
@@ -206,7 +209,10 @@ export function AuthProvider({ children }) {
   // sync logout بین تب‌ها
   useEffect(() => {
     const syncLogout = (event) => {
-      if (event.key === "logout-event") setUser(null);
+      if (event.key === "logout-event") {
+        setUser(null);
+        setPendingPaymentIdentity(null); // 🔧 other open tabs drop it too
+      }
     };
     window.addEventListener("storage", syncLogout);
     return () => window.removeEventListener("storage", syncLogout);
@@ -225,8 +231,10 @@ export function AuthProvider({ children }) {
         refreshUser,
         avatarUrl,
         setToken,
-        loginWithUserId,
-        registerUser,
+        completeLogin,
+        restaurantStatus,
+        restaurantStatusLoading,
+        fetchRestaurantStatus,
       }}
     >
       {!loading && children}

@@ -1,0 +1,507 @@
+/* src/assets/css/styles-orders.css
+   صفحه‌ی سفارش‌ها (/orders)
+
+   فهرست:
+   1) اجزای مشترک          → ردیف تصاویر، تصویر آیتم، بج تعداد
+   2) سبد خرید             → ContinueShopping.jsx
+   3) تاریخچه‌ی سفارش‌ها    → PreviousOrderCard.jsx
+   4) پیام ورود به حساب     → OrdersAuthPrompt.jsx
+
+   مبنای واحدها: 1rem = 10px
+   مبنای طراحی: 390px (فیگما). برای عرض‌های کوچک‌تر/بزرگ‌تر فقط
+   متغیرهای --thumb و --gap و محدودیت عرض محتوا تنظیم می‌شوند. */
+
+
+/* =========================================================
+   1) اجزای مشترک
+   ========================================================= */
+
+/* ردیف تصاویر آیتم‌ها (هم در سبد، هم در کارت سفارش).
+   هوک useFittingCount همین متغیرها را می‌خواند و تعداد تصاویر
+   قابل‌جا را حساب می‌کند. */
+.cs-images-row,
+.po-images-row {
+    --thumb: 5.6rem;
+    --gap: 1rem;
+
+    display: flex;
+    align-items: stretch;
+    gap: var(--gap);
+    width: 100%;
+}
+
+/* موبایل‌های خیلی کوچک (≈360px و کمتر) */
+@media (max-width: 374px) {
+
+    .cs-images-row,
+    .po-images-row {
+        --thumb: 4.8rem;
+        --gap: 0.8rem;
+    }
+}
+
+.cs-image-wrapper,
+.po-image-wrapper {
+    position: relative;
+    flex: none;
+    width: var(--thumb);
+    aspect-ratio: 1 / 1;
+}
+
+.cs-item-image,
+.po-item-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0.8rem;
+}
+
+/* بج تعداد: گوشه‌ی پایین-راست تصویر (در RTL، inline-start یعنی راست) */
+.cs-badge,
+.po-badge {
+    position: absolute;
+    bottom: -0.6rem;
+    inset-inline-start: -0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.8rem;
+    padding: 0 0.6rem;
+    height: 1.8rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    background-color: #ff4c5e;
+    color: #fafaf4;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.po-badge {
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   2) سبد خرید (ContinueShopping)
+   ========================================================= */
+
+/* پس‌زمینه تمام‌عرض است؛ محتوا در تبلت حداکثر 43rem و وسط‌چین می‌ماند */
+.continue-shopping-container {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 2.5rem max(2.5rem, calc((100% - 43rem) / 2));
+    background-color: #1b2026;
+    color: #fafaf4;
+}
+
+/* --- هدر --- */
+.cs-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.cs-logo-wrapper {
+    flex: none;
+    width: 7.2rem;
+    height: 7.2rem;
+    overflow: hidden;
+    border-radius: 50%;
+    background-color: #2d2f38;
+}
+
+.cs-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cs-header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    min-width: 0;
+}
+
+.cs-title {
+    margin: 0;
+    color: #00e676;
+    font-size: 1.6rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.cs-date {
+    color: #a5adc0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* --- ردیف تصاویر --- */
+.cs-images-row {
+    --tail-min: 12.4rem;
+    /* حداقل عرض باکس +n */
+    margin-top: 1rem;
+}
+
+.cs-more-items {
+    flex: 1;
+    min-width: var(--tail-min);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    direction: ltr;
+    border-radius: 0.8rem;
+    background-color: #0c0f14;
+    color: #fafaf4;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* --- مجموع --- */
+.cs-total-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 1.5rem 1rem;
+    padding: 0 0.4rem;
+}
+
+.cs-total-label {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.cs-total-value {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.cs-price {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.cs-currency {
+    color: #ff623d;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+/* --- دکمه‌ها (کلاس cs-btn در OrdersAuthPrompt هم استفاده می‌شود) --- */
+.cs-actions {
+    display: flex;
+    gap: 1.6rem;
+}
+
+.cs-btn {
+    flex: 1;
+    padding: 1.6rem;
+    border: none;
+    border-radius: 1rem;
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.cs-btn:active {
+    opacity: 0.8;
+}
+
+.cs-btn-delete {
+    background-color: #fafaf4;
+    color: #13171e;
+}
+
+.cs-btn-continue {
+    background-color: #ff623d;
+    color: #fafaf4;
+}
+
+
+/* =========================================================
+   3) تاریخچه‌ی سفارش‌ها (PreviousOrderCard)
+   ========================================================= */
+
+/* --- لیست کارت‌ها --- */
+.po-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem 2.5rem;
+}
+
+/* --- کارت --- */
+.po-container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+    border-radius: 2rem;
+    background: linear-gradient(180deg, #262b33 0%, #161b20 100%);
+    color: #fafaf4;
+}
+
+/* --- هدر --- */
+.po-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.po-logo-wrapper {
+    flex: none;
+    width: 7.2rem;
+    height: 7.2rem;
+    overflow: hidden;
+    border-radius: 50%;
+    background-color: #2d2f38;
+}
+
+.po-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.po-header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.po-title {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0;
+    color: #fafaf4;
+    font-size: 1.6rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.po-tag {
+    color: #ff683c;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.po-date {
+    color: #a5adc0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* --- ردیف تصاویر + دکمه‌ی مشاهده فاکتور --- */
+.po-images-row {
+    --tail-min: 11.4rem;
+    /* حداقل عرض دکمه‌ی مشاهده فاکتور */
+    padding-top: 1.3rem;
+}
+
+.po-view-bill-btn {
+    flex: 1;
+    min-width: var(--tail-min);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1rem;
+    padding: 0 0.8rem;
+    border: none;
+    border-radius: 1.2rem;
+    background-color: #141921;
+    color: #fafaf4;
+    font-family: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.po-view-bill-btn:active {
+    opacity: 0.8;
+}
+
+.po-view-bill-count {
+    direction: ltr;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.po-view-bill-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* --- مجموع --- */
+.po-total-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 2rem 0 1.5rem;
+    padding: 0 0.4rem;
+}
+
+.po-total-label {
+    color: #fafaf4;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.po-total-value {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.po-price {
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.po-currency {
+    color: #ff623d;
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+/* --- امتیازدهی --- */
+.po-rate-btn,
+.po-rated-box {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1.2rem 1.6rem;
+    border: none;
+    border-radius: 1rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.po-rate-btn:active,
+.po-rated-box:active {
+    opacity: 0.8;
+}
+
+.po-rate-btn {
+    background-color: #ff623d;
+    color: #fafaf4;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.po-rated-box {
+    background-color: #0c0f14;
+    color: #fafaf4;
+}
+
+.po-rated-text {
+    color: #fafaf4;
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+/* ستاره‌ها همیشه چپ‌به‌راست رندر شوند */
+.po-stars {
+    display: flex;
+    gap: 0.4rem;
+    direction: ltr;
+}
+
+.po-star-filled {
+    color: #ff623d;
+    font-size: 1.1rem;
+}
+
+.po-star-empty {
+    color: #9ca3af;
+    font-size: 1.1rem;
+}
+
+
+/* =========================================================
+   4) پیام ورود به حساب (OrdersAuthPrompt)
+   ========================================================= */
+
+.orders-auth-prompt {
+    box-sizing: border-box;
+    width: calc(100% - 5rem);
+    max-width: 42rem;
+    margin: 2.5rem auto;
+    padding: 2.5rem 2rem 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 1.6rem;
+    background: linear-gradient(180deg, #1c2128 0%, #15181d 100%);
+    color: #fafaf4;
+    text-align: center;
+}
+
+.orders-auth-prompt--compact {
+    margin-top: 1.2rem;
+}
+
+.orders-auth-prompt__icon-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 8.4rem;
+    height: 8.4rem;
+    margin: 0 auto 1.4rem;
+}
+
+.orders-auth-prompt__icon-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+            rgba(255, 104, 60, 0.35) 0%,
+            rgba(255, 104, 60, 0) 70%);
+    filter: blur(4px);
+}
+
+.orders-auth-prompt__icon-circle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 6.4rem;
+    height: 6.4rem;
+    border: 1px solid rgba(255, 104, 60, 0.35);
+    border-radius: 50%;
+    background: rgba(255, 104, 60, 0.12);
+}
+
+.orders-auth-prompt__icon {
+    width: 2.8rem;
+    height: 2.8rem;
+    color: #ff683c;
+}
+
+.orders-auth-prompt__title {
+    margin-bottom: 0.6rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.orders-auth-prompt__text {
+    margin-bottom: 1.6rem;
+    color: #9ca3af;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.orders-auth-prompt__btn {
+    width: 100%;
+}

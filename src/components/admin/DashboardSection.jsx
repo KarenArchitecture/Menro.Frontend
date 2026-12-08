@@ -2,8 +2,12 @@ import { useEffect, useState } from "react";
 import Panel from "./Panel";
 import LineChart from "./LineChart";
 import adminDashboardAxios from "../../api/adminDashboardAxios";
+import { useGlobalUI } from "../common/GlobalUI";
+import useDocumentTitle from "../../hooks/useDocumentTitle";
 
 export default function DashboardSection() {
+  useDocumentTitle("داشبورد");
+  const { notify, confirmModal } = useGlobalUI();
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -14,6 +18,7 @@ export default function DashboardSection() {
         setDashboardData(data);
       } catch (err) {
         console.error("خطا در دریافت داده داشبورد:", err);
+        notify({ type: "error", message: "خطا در دریافت اطلاعات داشبورد" });
       } finally {
         setLoading(false);
       }
@@ -51,7 +56,7 @@ export default function DashboardSection() {
             >
               <i
                 className="fas fa-dollar-sign"
-                style={{ color: "#f59e0b", fontSize: 22 }}
+                style={{ color: "#ff683c", fontSize: 22 }}
               />
               <div>
                 <div style={{ opacity: 0.85, fontSize: 14 }}>جمع درآمد</div>
@@ -111,7 +116,7 @@ export default function DashboardSection() {
               >
                 <i
                   className="fas fa-coins"
-                  style={{ color: "#f59e0b", fontSize: 22 }}
+                  style={{ color: "#ff683c", fontSize: 22 }}
                 />
                 <div>
                   <div style={{ opacity: 0.8, fontSize: 14 }}>درآمد امروز</div>
@@ -135,7 +140,7 @@ export default function DashboardSection() {
               datasetLabel="فروش (تومان)"
               data={data}
               colorConfig={{
-                borderColor: "#F59E0B",
+                borderColor: "#ff683c",
                 gradientStart: "rgba(245,158,11,0.4)",
                 gradientEnd: "rgba(245,158,11,0)",
               }}

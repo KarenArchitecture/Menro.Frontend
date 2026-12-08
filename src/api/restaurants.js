@@ -5,19 +5,26 @@ import restaurantAxios from "./restaurantAxios";
 const RESTAURANT_URL = "/restaurant";
 
 /* ────────────────────────────────
- 🍽 PUBLIC RESTAURANT DATA
+  🍽 PUBLIC RESTAURANT DATA
 ──────────────────────────────── */
 
 /* ───────────────  🏠 Home Page  ─────────────── */
+
+export const getRestaurantsPage = ({ take = 20, cursor = null }) =>
+  publicAxios
+    .get(`${RESTAURANT_URL}`, { params: { take, cursor } })
+    .then((r) => r.data);
 
 // ── Random Restaurant Cards ──
 export const getRandomRestaurants = () =>
   publicAxios.get(`${RESTAURANT_URL}/random`).then((r) => r.data);
 
-
 /* ───────────────  🛍 Shop Page  ─────────────── */
 export const getRestaurantBannerBySlug = (slug) =>
   publicAxios.get(`${RESTAURANT_URL}/${slug}/banner`).then((r) => r.data);
+
+export const getRestaurantInfoBySlug = (slug) =>
+  publicAxios.get(`${RESTAURANT_URL}/${slug}/info`).then((r) => r.data);
 
 /* ───────────────  🍴 Restaurant Page (Dynamic Menu & Item Detail) ─────────────── */
 

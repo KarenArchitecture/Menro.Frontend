@@ -1,16 +1,64 @@
-:root {
-  /* font tokens so you can swap easily later */
-  --font-sans: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  --font-alt: ui-rounded, "SF Pro Rounded", "Vazirmatn", sans-serif;
+/* src/assets/css/generic.css
+   Global rules shared by the whole site: fonts, base/reset, layout container,
+   navigation, header utilities, shared components and the mobile app shell.
+
+   Contents
+   --------
+   1.  Fonts
+   2.  Base & reset
+   3.  Layout container
+   4.  Animations & utilities
+   5.  Mobile navigation
+   6.  Desktop navigation
+   7.  Header utilities (search bar, user, cart)
+   8.  Auth buttons
+   9.  State messages & alerts
+   10. Coming-soon modals
+   11. Restaurant card skeleton
+   12. Mobile app shell (<= 768px)
+*/
+
+
+/* ==========================================================================
+   1. Fonts
+   ========================================================================== */
+
+@font-face {
+  font-family: "Estedad";
+  src:
+    url("../fonts/Estedad-VF.woff2") format("woff2"),
+    url("../fonts/Estedad-VF.woff") format("woff");
+  font-weight: 100 900; /* variable font range */
+  font-style: normal;
+  font-display: swap;
 }
 
-* {
-  box-sizing: border-box;
-  font-family: "Vazirmatn", sans-serif;
-  margin: 0;
-  padding: 0;
-  transition: 0.3s ease;
+/* Font Awesome icons keep their own font (beats the global rule below). */
+.fa,
+.fas,
+.far,
+.fal,
+.fab,
+[class^="fa-"],
+[class*=" fa-"] {
+  font-family: "Font Awesome 5 Free", "Font Awesome 5 Brands" !important;
+  font-style: normal;
+}
+
+
+/* ==========================================================================
+   2. Base & reset
+   ========================================================================== */
+
+/* 1rem = 10px (0.625 × 16px); 14px on large desktops. */
+:root {
+  font-size: 0.625rem;
+}
+
+@media (min-width: 1440px) {
+  :root {
+    font-size: 14px;
+  }
 }
 
 *,
@@ -19,32 +67,35 @@
   box-sizing: border-box;
 }
 
+* {
+  font-family: "Estedad" !important;
+  -webkit-tap-highlight-color: transparent;
+  /* Scrollbars are hidden globally (Firefox / legacy Edge) … */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* … and in Chrome / Safari. */
+*::-webkit-scrollbar {
+  display: none;
+}
+
 html,
 body {
-  font-size: 62.5%;
   width: 100%;
-  overflow-x: hidden;
-  background-color: #0c0f14;
-  color: #ffffff;
-  direction: rtl;
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
+  background-color: #0c0f14;
+  color: #fafaf4;
+  direction: rtl;
 }
 
-/* Fade in the app for first render */
-
-.container {
-  padding: 3rem 1.4rem;
+/* Default text size for anything that doesn't set its own. */
+body {
+  font-size: 1.4rem;
 }
 
-.font-sans {
-  font-family: var(--font-sans);
-}
-.font-alt {
-  font-family: var(--font-alt);
-}
-
-/* elements */
 a {
   text-decoration: none;
 }
@@ -53,7 +104,124 @@ ul {
   list-style: none;
 }
 
-/* mobile Navigation */
+
+/* ==========================================================================
+   3. Layout container
+   ========================================================================== */
+
+.container {
+  padding: 3rem 1.4rem;
+}
+
+@media (min-width: 425px) {
+  .container {
+    padding: 3rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding: 3rem 2.4rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    padding: 2rem 2.4rem;
+  }
+}
+
+
+/* ==========================================================================
+   4. Animations & utilities
+   ========================================================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scaleOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Fade in a block on first render. */
+.fade-in {
+  animation: fadeInUp 220ms ease-out;
+}
+
+/* Smart image loading: hidden until the component adds .is-ready. */
+.smart-image {
+  opacity: 0;
+  transition: opacity var(--smart-image-fade-duration, 280ms) ease;
+  will-change: opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.smart-image.is-ready {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smart-image {
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   5. Mobile navigation
+   ========================================================================== */
+
 .mobile-nav {
   width: 100%;
   height: 8rem;
@@ -62,24 +230,27 @@ ul {
   left: 0;
   display: flex;
   align-items: center;
-  z-index: 9999;
+  justify-content: space-around;
+  z-index: 30;
   background: #13171e;
-  width: 100%;
-  height: 8rem;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  display: flex;
-  align-items: center;
-  z-index: 998;
-  background: #13171e;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Keep page content clear of the fixed bottom bar. */
+@media screen and (max-width: 1024px) {
+  .app-shell__content {
+    padding-bottom: var(--app-shell-pb, 9rem);
+  }
 }
 
 .mobile-nav-list {
   width: 100%;
   display: flex;
-  justify-content: center;
-  gap: 3.5rem;
+  justify-content: space-between;
+  padding: 0 2.5rem;
 }
 
 .nav-item {
@@ -89,15 +260,29 @@ ul {
   gap: 0.75rem;
 }
 
+/* Active item: icon turns cream and its label becomes visible. */
+.nav-item.active svg {
+  fill: #fafaf4;
+}
+
+.nav-item.active svg circle,
+.nav-item.active svg ellipse,
+.nav-item.active svg path {
+  fill: #fafaf4;
+}
+
+.nav-item.active svg path {
+  stroke: #fafaf4;
+}
+
+.nav-item.active span {
+  color: #fafaf4;
+}
+
 .nav-item .text {
   display: none;
   font-size: 1.5rem;
   font-weight: 600;
-  color: #d17842;
-}
-
-.nav-item.active .icon {
-  fill: #d17842;
 }
 
 .nav-item.active .text {
@@ -114,51 +299,46 @@ ul {
   align-items: center;
   background: #ef5254;
   color: white;
-  font-size: 1.5rem;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 50%;
+  font-size: 1rem;
+  width: 1.72rem;
+  height: 1.25rem;
+  border-radius: 1.9rem;
   position: absolute;
-  right: -0.5rem;
-  bottom: -0.5rem;
+  right: 0;
+  bottom: 0.5rem;
+  padding: 0.4rem 0.8rem;
 }
 
-.badge span {
-  margin-right: 0.15rem;
-  margin-bottom: 0.25rem;
-}
-
-/* desktop navigation */
-
-/* desktop navigation */
-/* .desktop-nav {
-    top: 50%;
-    transform: translateY(-50%);
-    right: 1rem;
+@media (min-width: 1024px) {
+  .mobile-nav {
     display: none;
-    gap: 1.5rem;
+  }
 }
 
-.desktop-nav .nav-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: #fff;
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 1rem;
-}
 
-.desktop-nav .brand {
-    color: #d17842;
-    font-weight: 700;
-    font-size: 1.2rem;
-} */
+/* ==========================================================================
+   6. Desktop navigation
+   ========================================================================== */
 
 .desktop-nav {
   display: none;
   padding: 0 2.4rem;
   background-color: #13171e;
+}
+
+@media (min-width: 1024px) {
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    height: 8rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .desktop-nav {
+    height: 7rem;
+  }
 }
 
 .menro {
@@ -173,7 +353,7 @@ ul {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #fff;
+  color: #fafaf4;
   text-decoration: none;
   font-weight: 500;
 }
@@ -189,21 +369,25 @@ ul {
   font-size: 1.2rem;
 }
 
-/* search bar */
+
+/* ==========================================================================
+   7. Header utilities (search bar, user, cart)
+   ========================================================================== */
+
 .search-bar-container {
   width: 100%;
 }
 
-.search-bar {
+.search-bar.header__search {
   width: 100%;
-  height: 4.5rem;
+  height: 4.5rem !important;
   display: flex;
   align-items: center;
   justify-content: space-between;
   z-index: 10;
   border-radius: 1.5rem;
   background-color: #141921;
-  padding: 1.5rem;
+  padding: 1.3rem;
 }
 
 .search-bar input {
@@ -224,7 +408,6 @@ ul {
   border: none;
 }
 
-/* header utilities */
 .user-header {
   display: none;
   align-items: center;
@@ -235,9 +418,7 @@ ul {
   position: relative;
   align-items: center;
   justify-content: space-between;
-  background-color: #ffffff;
-  border-radius: 16px;
-  padding: 4px 12 4px 25px;
+  background-color: #fafaf4;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
   width: 152px;
   height: 48px;
@@ -291,7 +472,7 @@ ul {
   width: 23px;
   height: 23px;
   background-color: #f33;
-  color: #fff;
+  color: #fafaf4;
   font-size: 10px;
   font-weight: bold;
   border-radius: 50%;
@@ -299,85 +480,22 @@ ul {
   align-items: center;
   justify-content: center;
 }
-/* ********************************************* */
-/* Responsive */
-/* ********************************************* */
 
-@media (min-width: 425px) {
-  :root {
-    /* font-size: 12px; */
-  }
 
-  .container {
-    padding: 3rem 2rem;
-  }
-}
+/* ==========================================================================
+   8. Auth buttons
+   ========================================================================== */
 
-@media (min-width: 768px) {
-  :root {
-    /* font-size: 14px; */
-  }
-}
-
-@media (min-width: 1024px) {
-  :root {
-    /* font-size: 12px; */
-  }
-
-  /* mobile navigation */
-  .mobile-nav {
-    display: none;
-  }
-
-  /* desktop navigation */
-  .desktop-nav {
-    display: flex;
-    align-items: center;
-    gap: 3rem;
-    height: 8rem;
-  }
-
-  /* container */
-  .container {
-    padding: 3rem 2.4rem;
-  }
-}
-
-@media (min-width: 1440px) {
-  :root {
-    font-size: 14px;
-  }
-
-  /* mobile navigation */
-  .mobile-nav {
-    display: none;
-  }
-
-  /* desktop navigation */
-  .desktop-nav {
-    display: flex;
-    align-items: center;
-    gap: 3rem;
-    height: 7rem;
-  }
-
-  /* container */
-  .container {
-    padding: 2rem 2.4rem;
-  }
-}
-
-/* Container: mobile-first */
+/* Mobile-first: two buttons per row. */
 .auth-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr; /* two per row on mobile */
+  grid-template-columns: 1fr 1fr;
   gap: 10px;
   padding: 12px 16px;
   margin: 8px 0 16px;
   direction: rtl;
 }
 
-/* Buttons */
 .auth-btn {
   display: inline-flex;
   align-items: center;
@@ -391,58 +509,71 @@ ul {
   font-size: 0.95rem;
   line-height: 1;
   cursor: pointer;
-  transition: transform 0.08s ease, background-color 0.15s ease,
-    border-color 0.15s ease, color 0.15s ease;
+  transition:
+    transform 0.08s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
   user-select: none;
 }
 
-/* Variants (match your palette) */
+/* Variants */
 .auth-btn--primary {
   background: #f89c0e;
   color: #12161c;
 }
+
 .auth-btn--outline {
   background: #1a1f25;
   color: #d0d6e1;
   border-color: #2f363f;
 }
+
 .auth-btn--ghost {
   background: transparent;
   color: #9aa3af;
   border-color: #2f363f;
 }
+
 .auth-btn--danger {
   background: #dc3545;
-  color: #fff;
+  color: #fafaf4;
 }
 
 /* Interactions */
 .auth-btn:hover {
   transform: translateY(-1px);
 }
+
 .auth-btn:active {
   transform: translateY(0);
 }
+
 .auth-btn:focus-visible {
   outline: 2px solid #f89c0e;
   outline-offset: 2px;
 }
 
-/* Wider screens: line them up nicely */
+/* Wider screens: buttons in one row. */
 @media (min-width: 768px) {
   .auth-actions {
     grid-template-columns: repeat(5, max-content);
     justify-content: start;
     gap: 12px;
   }
+
   .auth-btn {
     min-width: 120px;
   }
 }
 
-/* ===========================
-    Unified state messages
-=========================== */
+
+/* ==========================================================================
+   9. State messages & alerts
+   ========================================================================== */
+
+/* --- 9a. Light state blocks (.state-block) --- */
+
 .state-block {
   display: flex;
   align-items: center;
@@ -450,8 +581,8 @@ ul {
   padding: 1.2rem 1.4rem;
   border-radius: 14px;
   border: 1px solid transparent;
-  background: #f8fafc; /* default bg (info) */
-  color: #0f172a; /* default text */
+  background: #f8fafc; /* default (info) */
+  color: #0f172a;
   margin: 1rem auto;
   max-width: 920px;
   font-size: 1rem;
@@ -476,48 +607,52 @@ ul {
   display: grid;
   gap: 0.35rem;
 }
+
 .state-block__title {
   font-weight: 800;
   font-size: 1.05rem;
 }
+
 .state-block__text {
   margin: 0;
   font-size: 1.02rem;
 }
+
 .state-block__action {
   margin-top: 0.3rem;
 }
 
-/* Variants */
-.state-info {
-  background: #f1f5f9;
-  color: #0f172a;
-  border-color: #e2e8f0;
-}
-.state-empty {
-  background: #fff9eb;
-  color: #92400e;
-  border-color: #fde68a;
-}
-.state-error {
-  background: #fef2f2;
-  color: #991b1b;
-  border-color: #fecaca;
-}
-
-/* Optional: link/button in action area (inherits your theme) */
+/* Link / button inside the action area. */
 .state-block__action a,
 .state-block__action button {
   display: inline-block;
   padding: 0.6rem 1rem;
   border-radius: 10px;
   background: #f89c0e;
-  color: #fff;
+  color: #fafaf4;
   font-weight: 700;
   font-size: 0.95rem;
 }
 
-/* \*\* UI Alerts \*\* */
+.state-info {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #e2e8f0;
+}
+
+.state-empty {
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.state-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+
+/* --- 9b. Dark inline alerts (.ui-alert) --- */
+
 .ui-alert {
   display: flex;
   align-items: center;
@@ -551,7 +686,8 @@ ul {
   opacity: 0.9;
 }
 
-/* shared “states” */
+/* --- 9c. Dark centered states (.state) --- */
+
 .state {
   display: flex;
   align-items: center;
@@ -563,17 +699,281 @@ ul {
   margin: 12px 0;
   padding: 16px 20px;
 }
+
 .state--error {
   background: #3b1f20;
   color: #fca5a5;
   border: 1px solid #7f1d1d;
 }
+
 .state--empty {
   background: #1f2937;
   color: #9ca3af;
   border: 1px dashed #374151;
 }
+
 .state--loading {
   background: #1f2937;
   color: #e5e7eb;
+}
+
+
+/* ==========================================================================
+   10. Coming-soon modals
+   Two parallel implementations live here (.coming-soon-* and .coming-*).
+   ========================================================================== */
+
+/* --- 10a. Version 1: .coming-soon-* --- */
+
+.coming-soon-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.coming-soon-modal {
+  background: #1f2329;
+  width: 100%;
+  max-width: 320px;
+  border-radius: 28px;
+  padding: 30px 20px;
+  text-align: center;
+  position: relative;
+  color: #fafaf4;
+  border: 1px solid #333;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #2d333b;
+  border: none;
+  color: #999;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.icon-wrapper {
+  color: #ff7a59; /* brand accent */
+  font-size: 50px;
+  margin-bottom: 15px;
+}
+
+.coming-soon-modal h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.coming-soon-modal p {
+  color: #a0a0a0;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.action-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: #ff7a59;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* --- 10b. Version 2: .coming-* (animated open / close) --- */
+
+.coming-backdrop {
+  position: fixed;
+  inset: 0;
+  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.18s ease;
+}
+
+.coming-backdrop.close {
+  animation: fadeOut 0.18s ease forwards;
+}
+
+.coming-modal {
+  background: #1f2329;
+  width: 88%;
+  max-width: 330px;
+  padding: 28px 22px 32px;
+  border-radius: 26px;
+  border: 1px solid #2d2f36;
+  text-align: center;
+  color: #fafaf4;
+  animation: scaleIn 0.18s ease;
+  position: relative;
+}
+
+.coming-modal.close {
+  animation: scaleOut 0.18s ease forwards;
+}
+
+.close-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: -10px; /* pulls the content up slightly */
+}
+
+.coming-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  background: #2d333b;
+  border: none;
+  border-radius: 50%;
+  color: #fafaf4;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1; /* keeps the X from sitting too low */
+  padding-bottom: 2px; /* vertical centering fine-tune */
+}
+
+.coming-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.coming-modal h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  margin-top: -10px !important;
+}
+
+.coming-modal p {
+  font-size: 14px;
+  color: #b0b0b0;
+  margin-bottom: 25px;
+}
+
+.coming-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  background: #ff7a59;
+  color: #fafaf4;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+
+/* ==========================================================================
+   11. Restaurant card skeleton
+   ========================================================================== */
+
+.restaurant-card-skeleton {
+  border-radius: 18px;
+  aspect-ratio: 4 / 3;
+  background: rgba(255, 255, 255, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.restaurant-card-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  animation: shimmer 1.1s infinite;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+}
+
+
+/* ==========================================================================
+   12. Mobile app shell (<= 768px)
+   The page sits in a fixed shell; when a menu opens the shell shrinks and
+   reveals the background layer behind it.
+   ========================================================================== */
+
+@media screen and (max-width: 768px) {
+  /* Background layer revealed behind the shell */
+  .page-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 1;
+    transition: opacity 500ms ease;
+    background-color: #222b36;
+  }
+
+  .page-background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("/public/images/common/noise.png");
+    background-repeat: repeat;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  /* Page content wrapper */
+  .app-shell {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: #0c0f14;
+    overflow: hidden;
+    transform-origin: center center;
+    backface-visibility: hidden;
+    transition:
+      transform 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .app-shell--shifted {
+    transform: scaleX(0.86) scaleY(0.86);
+    border-radius: 1.5rem;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .app-shell--shifted .app-shell__content {
+    transform-origin: center top;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .app-shell--shifted .search-bar img {
+    display: none;
+  }
+
+  .app-shell__content {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
 }

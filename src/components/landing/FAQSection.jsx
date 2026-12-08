@@ -1,5 +1,11 @@
 // components/landing/FAQSection.jsx
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import gsap from "gsap";
 
 const DEFAULT_FAQ = [
@@ -23,42 +29,58 @@ const DEFAULT_FAQ = [
   { id: "q5", question: "سوال پنجم", answer: ["پاسخ به سوال پنجم."] },
 ];
 
+// getLandingFaqs() returns { id, question, answer, sortOrder }[] where
+// answer is a plain string. DEFAULT_FAQ uses an array of paragraphs instead,
+// so this normalizes either shape into an array of paragraph strings.
+function normalizeAnswer(answer) {
+  if (Array.isArray(answer)) return answer;
+  if (typeof answer === "string") {
+    return answer
+      .split(/\n\s*\n/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+  }
+  return [];
+}
+
 export default function FAQSection({
-  items = DEFAULT_FAQ,
-  initialOpenId = DEFAULT_FAQ[0]?.id ?? null,
+  items,
+  initialOpenId,
+  allQuestionsHref = "#",
   className = "",
 }) {
-  const [openId, setOpenId] = useState(initialOpenId);
+  // undefined / null / [] -> show the demo questions
+  const source = Array.isArray(items) && items.length > 0 ? items : DEFAULT_FAQ;
 
-  // Map of panel refs (plain JS, no types)
+  const normalizedItems = useMemo(
+    () => source.map((it) => ({ ...it, answer: normalizeAnswer(it.answer) })),
+    [source],
+  );
+
+  const startOpenId = initialOpenId ?? source[0]?.id ?? null;
+  const [openId, setOpenId] = useState(startOpenId);
+
   const panelsRef = useRef({});
   const setPanelRef = (id) => (el) => {
     panelsRef.current[id] = el;
   };
 
-  // Track previously-open id
   const prevOpenRef = useRef(openId ?? null);
-
-  // Respect reduced motion
   const prefersReduce = useRef(false);
+
   useLayoutEffect(() => {
     prefersReduce.current = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
+
   }, []);
 
-  // Initial setup: stable layout; open initial without anim
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       Object.values(panelsRef.current).forEach((p) => {
         if (!p) return;
 
-        // Keep layout stable (no display flip)
         gsap.set(p, {
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-end",
-          gap: "1rem",
           overflow: "hidden",
           transformOrigin: "top right",
           height: 0,
@@ -72,30 +94,33 @@ export default function FAQSection({
         gsap.set(bubbles, { opacity: 0, y: 8, transformOrigin: "top right" });
       });
 
-      if (initialOpenId && panelsRef.current[initialOpenId]) {
-        const p = panelsRef.current[initialOpenId];
+      if (startOpenId && panelsRef.current[startOpenId]) {
+        const p = panelsRef.current[startOpenId];
         const bubbles = p.querySelectorAll(".faq__bubble");
+
         gsap.set(p, {
           height: "auto",
           opacity: 1,
           clipPath: "inset(0 0 0% 0 round 14px)",
           pointerEvents: "auto",
         });
+
         gsap.set(bubbles, { opacity: 1, y: 0 });
       }
     });
-    return () => ctx.revert();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
-  // Animate on openId change
+    return () => ctx.revert();
+  }, [startOpenId]);
+
   useEffect(() => {
+
     const newId = openId;
     const oldId = prevOpenRef.current;
     if (newId === oldId) return;
 
     const closePanel = (id) => {
       if (!id) return;
+
       const p = panelsRef.current[id];
       if (!p) return;
 
@@ -113,7 +138,6 @@ export default function FAQSection({
         return;
       }
 
-      // Fade bubbles first (reverse stagger), then curl-close
       gsap.to(bubbles, {
         opacity: 0,
         y: 6,
@@ -135,6 +159,7 @@ export default function FAQSection({
 
     const openPanel = (id) => {
       if (!id) return;
+
       const p = panelsRef.current[id];
       if (!p) return;
 
@@ -157,7 +182,6 @@ export default function FAQSection({
 
       const natural = p.scrollHeight;
 
-      // Curl-open (height + clipPath)
       gsap.fromTo(
         p,
         { height: 0, opacity: 0, clipPath: "inset(0 0 100% 0 round 14px)" },
@@ -168,10 +192,9 @@ export default function FAQSection({
           duration: 0.65,
           ease: "power3.out",
           onComplete: () => gsap.set(p, { height: "auto" }),
-        }
+        },
       );
 
-      // Stagger in bubbles
       gsap.to(bubbles, {
         opacity: 1,
         y: 0,
@@ -201,7 +224,7 @@ export default function FAQSection({
       </h2>
 
       <div className="faq__list">
-        {items.map((it) => {
+        {normalizedItems.map((it) => {
           const isOpen = openId === it.id;
           const panelId = `faq-panel-${it.id}`;
           const buttonId = `faq-button-${it.id}`;
@@ -237,6 +260,15 @@ export default function FAQSection({
             </div>
           );
         })}
+
+        <div className="faq__all">
+          <a href={allQuestionsHref} className="faq__all-link">
+            <span>مشاهده همه سوالات</span>
+            <span className="faq__all-arrow" aria-hidden="true">
+              ↖
+            </span>
+          </a>
+        </div>
       </div>
     </section>
   );

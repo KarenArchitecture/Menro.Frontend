@@ -1,57 +1,54 @@
-// // import Header from "../components/common/Header";
-// import React, { useEffect } from "react";
-// import Header from "../components/common/Header";
-// import Carousel from "../components/home/Carousel";
-// import RestaurantList from "../components/home/RestaurantList";
-// import PreviousOrders from "../components/home/PreviousOrders";
-// import PopularFoodAndAdBannerLazyList from "../components/home/PopularFoodAndAdBannerLazyList";
-// import AuthActions from "../components/common/AuthActions";
-
-// export default function HomePage() {
-//   useEffect(() => {
-//     // reset per-page banner memory so each visit can show fresh random ads
-//     window.__menroAdExcludes = [];
-//   }, []);
-//   return (
-//     <>
-//       <Header />
-//       <main className="content">
-//         <AuthActions />
-//         <Carousel />
-//         <RestaurantList />
-//         <PreviousOrders />
-//         <PopularFoodAndAdBannerLazyList />  {/* ← contains both popular sections + ad banners */}
-//       </main>
-//     </>
-//   );
-// }
-
 // src/pages/HomePage.jsx
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Header from "../components/common/Header";
 import Carousel from "../components/home/Carousel";
 import RestaurantList from "../components/home/RestaurantList";
 import PreviousOrders from "../components/home/PreviousOrders";
 import PopularFoodAndAdBannerLazyList from "../components/home/PopularFoodAndAdBannerLazyList";
+import SearchResultsSection from "../components/home/SearchResultsSection";
+import useDocumentTitle from "../hooks/useDocumentTitle";
+import { useSearchParams } from "react-router-dom";
 
 export default function HomePage() {
-  console.log("🏠 Home rendered");
+  useDocumentTitle("خانه");
+  const [searchParams, setSearchParams] = useSearchParams();
+  // arriving from Landing/Blog: /home?q=term starts with that search
+  const [searchQuery, setSearchQuery] = useState(
+    () => searchParams.get("q") ?? "",
+  );
+  const trimmedQuery = searchQuery.trim();
+  const isSearchActive = Boolean(trimmedQuery);
+
   useEffect(() => {
-    console.log("🔹 Home mounted");
-    return () => console.log("🔸 Home unmounted");
-  }, []);
-  useEffect(() => {
+    // reset banner/page memory on each visit
+    window.__menroAdExcludes = [];
     window.__menroBannerExcludeAdIds = [];
   }, []);
 
   return (
     <>
-      <Header />
+      <Header
+        onSearchSubmit={setSearchQuery}
+        isSearchActive={isSearchActive}
+        initialQuery={searchQuery}
+        onBack={() => {
+          setSearchQuery("");
+          // drop ?q= so a refresh doesn't bring the old search back
+          if (searchParams.has("q")) setSearchParams({}, { replace: true });
+        }}
+      />
+
       <main className="content">
-        <Carousel />
-        <RestaurantList />
-        <PreviousOrders />
-        <PopularFoodAndAdBannerLazyList />
+        {isSearchActive ? (
+          <SearchResultsSection key={trimmedQuery} query={searchQuery} />
+        ) : (
+          <>
+            <Carousel />
+            <RestaurantList />
+            <PreviousOrders />
+            <PopularFoodAndAdBannerLazyList showAds />
+          </>
+        )}
       </main>
     </>
   );

@@ -1,5 +1,6 @@
 // src/components/admin/AdRequestModal.jsx
 import React, { useEffect, useState } from "react";
+import { useGlobalUI } from "../common/GlobalUI";
 
 export default function AdRequestModal({
   open,
@@ -7,20 +8,14 @@ export default function AdRequestModal({
   onClose,
   onApprove,
   onReject,
+  submitting = false,
 }) {
   // ✅ Hooks must be called unconditionally (React rules)
   const [showRejectInput, setShowRejectInput] = useState(false);
   const [rejectReason, setRejectReason] = useState("");
   const [rejectError, setRejectError] = useState("");
 
-  //  Old: hooks were after conditional return (can break hooks rules)
-  /*
-  if (!open || !request) return null;
-
-  const [showRejectInput, setShowRejectInput] = useState(false);
-  const [rejectReason, setRejectReason] = useState("");
-  const [rejectError, setRejectError] = useState("");
-  */
+  const { confirmModal } = useGlobalUI();
 
   // ✅ Reset reject UI when opening a new request / closing
   useEffect(() => {
@@ -43,8 +38,8 @@ export default function AdRequestModal({
     request.adType === "slider"
       ? "اسلایدر صفحه اصلی"
       : request.adType === "banner"
-      ? "بنر تمام صفحه"
-      : request.adType || "نامشخص";
+        ? "بنر تمام صفحه"
+        : request.adType || "نامشخص";
 
   // ✅ New: normalize reserved unit for banner
   // Rule: banner + "روز" should display as "بازدید"
@@ -52,9 +47,8 @@ export default function AdRequestModal({
   const normalizedUnit =
     request.adType === "banner" && rawUnit === "روز" ? "بازدید" : rawUnit;
 
-  const reservedLabel = `${
-    request.reservedAmount?.toLocaleString("fa-IR") || 0
-  } ${normalizedUnit}`;
+  const reservedLabel = `${request.reservedAmount?.toLocaleString("fa-IR") || 0
+    } ${normalizedUnit}`;
 
   // ❌ Old (kept): used unit as-is
   /*
@@ -63,27 +57,33 @@ export default function AdRequestModal({
   } ${request.reservedUnit || ""}`;
   */
 
-  const handleRejectClick = () => {
-    // اولین بار: فقط فیلد رو باز کن
+  const handleRejectClick = async () => {
     if (!showRejectInput) {
       setShowRejectInput(true);
       setRejectError("");
       return;
     }
 
-    // دفعه دوم: حتما باید توضیح داشته باشیم
     const trimmed = rejectReason.trim();
     if (!trimmed) {
       setRejectError("ثبت توضیح برای رد تبلیغ الزامی است.");
       return;
     }
 
+    const ok = await confirmModal({
+      title: "رد تبلیغ",
+      message: "این عملیات قابل بازگشت نیست. آیا مطمئن هستید؟",
+      confirmText: "رد کن",
+      cancelText: "انصراف",
+      danger: true,
+    });
+    if (!ok) return;
+
     setRejectError("");
     onReject?.(request.id, trimmed);
   };
 
-  const handleApproveOrBack = () => {
-    // اگر در حالت رد هستیم، این دکمه نقش "برگشت" دارد
+  const handleApproveOrBack = async () => {
     if (showRejectInput) {
       setShowRejectInput(false);
       setRejectReason("");
@@ -91,7 +91,14 @@ export default function AdRequestModal({
       return;
     }
 
-    // حالت عادی: تایید درخواست
+    const ok = await confirmModal({
+      title: "تایید تبلیغ",
+      message: `آیا از تایید درخواست تبلیغ #${request.code} مطمئن هستید؟`,
+      confirmText: "تایید",
+      cancelText: "انصراف",
+    });
+    if (!ok) return;
+
     onApprove?.(request.id);
   };
 
@@ -100,14 +107,20 @@ export default function AdRequestModal({
       id="ad-request-modal"
       className="modal-overlay"
       style={{ display: "flex" }}
-      onClick={(e) => e.target.id === "ad-request-modal" && onClose?.()}
+      onClick={(e) =>
+        e.target.id === "ad-request-modal" && !submitting && onClose?.()
+      }
     >
       <div className="modal-content" style={{ maxWidth: 820 }}>
         <div className="modal-header">
           <h3>
             درخواست تبلیغ #{request.code} — {request.restaurantName}
           </h3>
-          <button className="btn btn-icon" onClick={onClose}>
+          <button
+            className="btn btn-icon"
+            onClick={onClose}
+            disabled={submitting}
+          >
             <i className="fas fa-times" />
           </button>
         </div>
@@ -249,7 +262,7 @@ export default function AdRequestModal({
                   borderRadius: 8,
                   border: "1px solid rgba(248,113,113,0.6)",
                   background: "rgba(0,0,0,0.45)",
-                  color: "#fff",
+                  color: "#fafaf4",
                   fontSize: 14,
                 }}
               />
@@ -268,8 +281,18 @@ export default function AdRequestModal({
                 className="btn btn-primary"
                 type="button"
                 onClick={handleApproveOrBack}
+                disabled={submitting}
               >
-                {showRejectInput ? "برگشت" : "تایید"}
+                {submitting && !showRejectInput ? (
+                  <>
+                    <span className="submit-spinner" aria-hidden="true" />
+                    در حال تایید...
+                  </>
+                ) : showRejectInput ? (
+                  "برگشت"
+                ) : (
+                  "تایید"
+                )}
               </button>
             )}
 
@@ -278,8 +301,18 @@ export default function AdRequestModal({
                 className="btn btn-danger"
                 type="button"
                 onClick={handleRejectClick}
+                disabled={submitting}
               >
-                {showRejectInput ? "ثبت رد" : "رد"}
+                {submitting && showRejectInput ? (
+                  <>
+                    <span className="submit-spinner" aria-hidden="true" />
+                    در حال ثبت رد...
+                  </>
+                ) : showRejectInput ? (
+                  "ثبت رد"
+                ) : (
+                  "رد"
+                )}
               </button>
             )}
           </div>

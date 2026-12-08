@@ -1,16 +1,8 @@
-// src/api/adminGlobalFoodCategory.js
-import axios from "axios";
+import { createAuthenticatedAxios } from "./createAuthenticatedAxios";
 
-const adminGlobalCategoryAxios = axios.create({
-  baseURL: "https://localhost:7270/api/adminpanel/globalFoodCategory",
-  withCredentials: true,
+const adminGlobalCategoryAxios = createAuthenticatedAxios({
+  baseURL: `${import.meta.env.VITE_API_URL}/adminpanel/globalFoodCategory`,
+  requireAuth: true,
 });
-// افزودن توکن JWT به تمام درخواست‌ها
-adminGlobalCategoryAxios.interceptors.request.use((config) => {
-  const token = localStorage.getItem("accessToken"); // یا از هر جایی که ذخیره‌اش کردی
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
+
 export default adminGlobalCategoryAxios;

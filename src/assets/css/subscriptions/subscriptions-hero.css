@@ -1,0 +1,273 @@
+/* src/assets/css/subscriptions/subscriptions-hero.css */
+
+.sub-hero {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 2rem 3.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.sub-hero__title {
+  margin: 0;
+    font-size: 4rem;
+    display: block;
+    width: 60rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #fafaf4;
+}
+
+.sub-hero__title-highlight {
+  color: var(--sub-accent-2);
+}
+
+.sub-hero__subtitle {
+  margin: 0;
+  color: var(--sub-muted);
+    font-size: 2rem;
+    display: block;
+    width: 50rem;
+  font-weight: 500;
+}
+
+/* ---------- Toggle row: [ empty | options · switch · options | hint ] ----------
+   3-column grid so the options + switch are always dead-center in the viewport
+   and the discount hint lives in the right-hand column (it can never push the
+   options off-center, and it is in normal flow, so it can't get lost). */
+.sub-hero__toggle-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  width: min(980px, 92vw);
+  margin-top: 1.25rem;
+  direction: ltr; /* columns/physical order: left · center · right */
+}
+
+.sub-hero__toggle {
+  grid-column: 2;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  isolation: isolate;
+}
+
+.sub-hero__toggle-label {
+  position: relative;
+  z-index: 2; /* stays crisp above the switch's glow */
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--sub-muted);
+  user-select: none;
+  transition: color 0.2s ease;
+}
+
+.sub-hero__toggle-label.is-active {
+  color: #fff;
+  font-weight: 800;
+}
+
+/* ---------- Switch ---------- */
+.sub-hero__switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 80px;
+  height: 36px;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: #121317;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+
+.sub-hero__switch:focus-visible {
+  outline: 2px solid rgba(255, 104, 60, 0.65);
+  outline-offset: 5px;
+}
+
+/* SOFT LIGHT — a blurred copy of the lit half of the pill. Because it is the
+   pill's own shape that gets blurred, the light hugs the switch, is strongest
+   at the lit end and dies out by the middle. Two layers: a tight halo
+   (this element) and a wide, faint "sunlight" (::after). */
+.sub-hero__switch-lit {
+  position: absolute;
+  inset: -3px;
+  z-index: 1;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: linear-gradient(
+    var(--lit-dir),
+    rgba(255, 104, 60, 0.95) 0%,
+    rgba(255, 104, 60, 0.6) 24%,
+    rgba(255, 104, 60, 0) 54%
+  );
+  filter: blur(9px);
+}
+
+.sub-hero__switch-lit::after {
+  content: "";
+  position: absolute;
+  inset: -16px -22px;
+  border-radius: 999px;
+  background: inherit;
+  filter: blur(14px);
+  opacity: 0.5;
+}
+
+.sub-hero__switch-lit--left {
+  --lit-dir: to right;
+}
+.sub-hero__switch-lit--right {
+  --lit-dir: to left;
+}
+
+.sub-hero__switch.is-monthly .sub-hero__switch-lit--left,
+.sub-hero__switch.is-yearly .sub-hero__switch-lit--right {
+  opacity: 1;
+}
+
+/* SHARP BORDER — a crisp 2px neon outline on the lit side only, at full
+   strength at the far end and fading out by the middle of the switch.
+   ::before = left side, ::after = right side. */
+.sub-hero__switch::before,
+.sub-hero__switch::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  z-index: 1;
+  padding: 2px;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.sub-hero__switch::before {
+  background: linear-gradient(
+    to right,
+    #ff7a52 0%,
+    #ff683c 14%,
+    rgba(255, 104, 60, 0.55) 30%,
+    rgba(255, 104, 60, 0) 50%
+  );
+}
+
+.sub-hero__switch::after {
+  background: linear-gradient(
+    to left,
+    #ff7a52 0%,
+    #ff683c 14%,
+    rgba(255, 104, 60, 0.55) 30%,
+    rgba(255, 104, 60, 0) 50%
+  );
+}
+
+.sub-hero__switch.is-monthly::before,
+.sub-hero__switch.is-yearly::after {
+  opacity: 1;
+}
+
+.sub-hero__switch-thumb {
+  position: absolute;
+  z-index: 2;
+  top: 4px;
+  left: 4px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff9a73, #ff683c 62%);
+  box-shadow:
+    0 0 0 3px rgba(255, 104, 60, 0.16),
+    0 4px 14px rgba(255, 104, 60, 0.6);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 77px inner width − 25px thumb − 4px gap on each side = 44px of travel */
+.sub-hero__switch.is-yearly .sub-hero__switch-thumb {
+  transform: translateX(44px);
+}
+
+/* ---------- Discount hint: arrow (svg) + slogan ----------
+   Sits in the right-hand grid column, to the RIGHT of the options. The box is
+   zero-height and vertically centered on the row, so the arrow's bottom edge
+   (where the arrow tip is in your artwork) lines up with the options' center
+   line. Nudge with --sub-hint-shift if your svg's tip sits elsewhere. */
+.sub-hero__discount-hint {
+  grid-column: 3;
+  justify-self: start;
+  align-self: center;
+  height: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  white-space: nowrap;
+  transform: translateY(var(--sub-hint-shift, 0px));
+}
+
+.sub-hero__discount-arrow {
+flex: 0 0 84px;
+    width: 84px;
+    min-width: 84px;
+    max-width: none;
+    height: 5rem;
+    display: block;
+    transform: scaleX(var(--sub-arrow-flip, 1.2));
+    transform: translate(5px, 30px);
+}
+
+.sub-hero__discount-badge {
+direction: rtl;
+    margin-bottom: -1.55rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--sub-muted);
+    margin-left: 1rem;
+}
+
+@media (max-width: 760px) {
+  .sub-hero__toggle-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+  }
+  .sub-hero__discount-hint {
+    height: auto;
+    padding-left: 0;
+    justify-content: center;
+    transform: none;
+  }
+  .sub-hero__discount-arrow {
+    display: none;
+  }
+  .sub-hero__discount-badge {
+    margin-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sub-hero__switch-lit,
+  .sub-hero__switch::before,
+  .sub-hero__switch::after,
+  .sub-hero__switch-thumb,
+  .sub-hero__toggle-label {
+    transition: none;
+  }
+}

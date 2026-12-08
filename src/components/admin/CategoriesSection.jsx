@@ -2,6 +2,10 @@ import React, { useMemo, useState, useEffect } from "react";
 import IconPicker from "./IconPicker";
 import adminGlobalCategoryAxios from "../../api/adminGlobalCategoryAxios.js";
 import adminCustomCategoryAxios from "../../api/adminCustomCategoryAxios.js";
+import { useGlobalUI } from "../common/GlobalUI";
+import useDocumentTitle from "../../hooks/useDocumentTitle";
+
+import "../../assets/css/admin/admin.css";
 
 function GenericCategoryIcon() {
   return (
@@ -11,22 +15,22 @@ function GenericCategoryIcon() {
     </svg>
   );
 }
+function extractApiErrorMessage(err, fallback) {
+  const data = err.response?.data;
+  if (!data) return fallback;
+  if (typeof data === "string") return data;
+  if (data.message) return data.message;
+  if (data.title) return data.title;
+  if (data.errors) {
+    const first = Object.values(data.errors)[0];
+    if (Array.isArray(first) && first[0]) return first[0];
+  }
+  return fallback;
+}
 
 export default function CategoriesSection() {
-  const [categories, setCategories] = useState(() => {
-    try {
-      const saved = localStorage.getItem("admin.categories");
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
-
-  useEffect(() => {
-    try {
-      localStorage.setItem("admin.categories", JSON.stringify(categories));
-    } catch {}
-  }, [categories]);
+  useDocumentTitle("دسته‌بندی‌های رستوران");
+  const { notify, confirmModal } = useGlobalUI();
 
   // states
   const [nameInput, setNameInput] = useState("");
@@ -48,6 +52,11 @@ export default function CategoriesSection() {
   // global categories
   const [globalCategories, setGlobalCategories] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [creatingCategory, setCreatingCategory] = useState(false);
+  const [savingEdit, setSavingEdit] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
+  const [addingGlobalId, setAddingGlobalId] = useState(null);
+
   useEffect(() => {
     const loadCategories = async () => {
       try {
@@ -55,6 +64,10 @@ export default function CategoriesSection() {
         setGlobalCategories(res.data);
       } catch (err) {
         console.error("Failed to load global categories", err);
+        notify({
+          type: "error",
+          message: "دریافت دسته‌بندی‌های عمومی با خطا مواجه شد",
+        });
       } finally {
         setLoading(false);
       }
@@ -72,6 +85,10 @@ export default function CategoriesSection() {
       setCustomCategories(res.data);
     } catch (err) {
       console.error("Failed to load custom categories", err);
+      notify({
+        type: "error",
+        message: "دریافت دسته‌بندی‌های رستوران با خطا مواجه شد",
+      });
     } finally {
       setLoadingCustoms(false);
     }
@@ -83,12 +100,25 @@ export default function CategoriesSection() {
 
   // delete
   const removeCustomCategory = async (catId) => {
+    const ok = await confirmModal({
+      title: "حذف دسته‌بندی",
+      message: "آیا از حذف این دسته‌بندی مطمئن هستید؟",
+      confirmText: "حذف شود",
+      cancelText: "انصراف",
+      danger: true,
+    });
+    if (!ok) return;
+
+    setDeletingId(catId);
     try {
-      const res = await adminCustomCategoryAxios.delete(`/delete/${catId}`);
-      console.log("Deleted successfully:", res.data.message);
+      await adminCustomCategoryAxios.delete(`/delete/${catId}`);
       await loadCustomCategories();
+      notify({ type: "success", message: "دسته‌بندی حذف شد" });
     } catch (err) {
       console.error("Failed to delete custom category", err);
+      notify({ type: "error", message: "حذف دسته‌بندی با خطا مواجه شد" });
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -107,7 +137,10 @@ export default function CategoriesSection() {
       setEditIconUrl(cat.icon?.url || null);
     } catch (err) {
       console.error("Failed to fetch category", err);
-      alert(err.response?.data?.message ?? "خطا در دریافت دسته‌بندی");
+      notify({
+        type: "error",
+        message: err.response?.data?.message ?? "خطا در دریافت دسته‌بندی",
+      });
     }
   };
 
@@ -115,44 +148,54 @@ export default function CategoriesSection() {
   const submitCreateCustomCategory = async () => {
     const name = nameInput.trim();
     if (!name) {
-      alert("نام دسته‌بندی را وارد کنید");
+      notify({ type: "warning", message: "نام دسته‌بندی را وارد کنید" });
       return;
     }
 
+    setCreatingCategory(true);
     try {
-      const dto = {
-        name: name,
-        iconId: selectedIconId,
-      };
-
-      const res = await adminCustomCategoryAxios.post("/add", dto);
-
-      console.log("✅ Added:", res.data);
-
+      const dto = { name, iconId: selectedIconId };
+      await adminCustomCategoryAxios.post("/add", dto);
       await loadCustomCategories();
 
-      // reset
       setNameInput("");
       setSelectedIconId(null);
       setSelectedIconUrl(null);
+      notify({ type: "success", message: "دسته‌بندی اضافه شد" });
     } catch (err) {
       console.error("Failed to create custom category", err);
-      alert(err.response?.data?.message ?? "خطا در افزودن دسته‌بندی");
+      notify({
+        type: "error",
+        message:
+          err.response?.status === 409
+            ? "این دسته‌بندی از قبل وجود دارد."
+            : extractApiErrorMessage(err, "خطا در افزودن دسته‌بندی"),
+      });
+    } finally {
+      setCreatingCategory(false);
     }
   };
 
   // add from predefined (global)
   const addPredefined = async (globalCat) => {
+    setAddingGlobalId(globalCat.id);
     try {
-      const res = await adminCustomCategoryAxios.post(
-        "/add-from-global",
-        null,
-        { params: { globalCategoryId: globalCat.id } }
-      );
-      console.log("Added from global:", res.data.message);
+      await adminCustomCategoryAxios.post("/add-from-global", null, {
+        params: { globalCategoryId: globalCat.id },
+      });
       await loadCustomCategories();
+      notify({ type: "success", message: "دسته‌بندی به لیست شما اضافه شد" });
     } catch (err) {
       console.error("Failed to add category from global", err);
+      notify({
+        type: "error",
+        message:
+          err.response?.status === 409
+            ? "این دسته‌بندی قبلاً به لیست شما اضافه شده است."
+            : extractApiErrorMessage(err, "افزودن دسته‌بندی با خطا مواجه شد"),
+      });
+    } finally {
+      setAddingGlobalId(null);
     }
   };
 
@@ -160,24 +203,31 @@ export default function CategoriesSection() {
   const saveEdit = async () => {
     const newName = editName.trim().replace(/\s+/g, " ");
     if (!newName) {
-      alert("نام دسته‌بندی نمی‌تواند خالی باشد.");
+      notify({
+        type: "warning",
+        message: "نام دسته‌بندی نمی‌تواند خالی باشد.",
+      });
       return;
     }
 
+    setSavingEdit(true);
     try {
-      const dto = {
-        id: editingId,
-        name: newName,
-        iconId: editIconId ?? null,
-      };
-
-      const res = await adminCustomCategoryAxios.put("/update", dto);
-      console.log("✅ Edit response:", res.data);
+      const dto = { id: editingId, name: newName, iconId: editIconId ?? null };
+      await adminCustomCategoryAxios.put("/update", dto);
       await loadCustomCategories();
       cancelEdit();
+      notify({ type: "success", message: "تغییرات ذخیره شد" });
     } catch (err) {
-      console.error("❌ Failed to update category", err);
-      alert(err.response?.data?.message ?? "خطا در ذخیره تغییرات");
+      console.error("Failed to update category", err);
+      notify({
+        type: "error",
+        message:
+          err.response?.status === 409
+            ? "این نام قبلاً برای دسته‌بندی دیگری استفاده شده است."
+            : extractApiErrorMessage(err, "خطا در ذخیره تغییرات"),
+      });
+    } finally {
+      setSavingEdit(false);
     }
   };
 
@@ -210,7 +260,11 @@ export default function CategoriesSection() {
                 setErrors((prev) => ({ ...prev, name: "", duplicate: "" }));
               }
             }}
-            onKeyDown={(e) => e.key === "Enter" && submitCreateCustomCategory()}
+            onKeyDown={(e) =>
+              e.key === "Enter" &&
+              !creatingCategory &&
+              submitCreateCustomCategory()
+            }
           />
 
           <button
@@ -249,8 +303,16 @@ export default function CategoriesSection() {
           <button
             className="btn btn-primary"
             onClick={submitCreateCustomCategory}
+            disabled={creatingCategory}
           >
-            افزودن
+            {creatingCategory ? (
+              <>
+                <span className="submit-spinner" aria-hidden="true" />
+                در حال افزودن...
+              </>
+            ) : (
+              "افزودن"
+            )}
           </button>
         </div>
 
@@ -279,9 +341,14 @@ export default function CategoriesSection() {
                 type="button"
                 className="tag"
                 onClick={() => addPredefined(item)}
+                disabled={addingGlobalId === item.id}
                 title="افزودن به دسته‌بندی‌های من"
               >
-                <i className="fas fa-plus" />
+                {addingGlobalId === item.id ? (
+                  <span className="submit-spinner" aria-hidden="true" />
+                ) : (
+                  <i className="fas fa-plus" />
+                )}
                 {item.icon && item.icon.url ? (
                   <img
                     src={item.icon.url}
@@ -358,6 +425,7 @@ export default function CategoriesSection() {
                       className="btn btn-icon"
                       title="ویرایش"
                       onClick={() => getCustomCategory(cat.id)}
+                      disabled={deletingId === cat.id}
                     >
                       <i className="fas fa-edit" />
                     </button>
@@ -366,8 +434,13 @@ export default function CategoriesSection() {
                     className="btn btn-icon btn-danger"
                     title="حذف"
                     onClick={() => removeCustomCategory(cat.id)}
+                    disabled={deletingId === cat.id}
                   >
-                    <i className="fas fa-trash" />
+                    {deletingId === cat.id ? (
+                      <span className="submit-spinner" aria-hidden="true" />
+                    ) : (
+                      <i className="fas fa-trash" />
+                    )}
                   </button>
                 </div>
               </div>
@@ -386,6 +459,7 @@ export default function CategoriesSection() {
                 className="btn btn-icon"
                 onClick={cancelEdit}
                 aria-label="بستن"
+                disabled={savingEdit}
               >
                 <i className="fas fa-times" />
               </button>
@@ -398,6 +472,7 @@ export default function CategoriesSection() {
                 type="text"
                 value={editName}
                 onChange={(e) => setEditName(e.target.value)}
+                disabled={savingEdit}
               />
 
               <label>آیکن</label>
@@ -418,18 +493,37 @@ export default function CategoriesSection() {
                     <GenericCategoryIcon />
                   )}
                 </div>
-                <button className="btn" onClick={() => setEditPickerOpen(true)}>
+                <button
+                  className="btn"
+                  onClick={() => setEditPickerOpen(true)}
+                  disabled={savingEdit}
+                >
                   تغییر آیکن
                 </button>
               </div>
             </div>
 
             <div className="modal-footer">
-              <button className="btn" onClick={cancelEdit}>
+              <button
+                className="btn"
+                onClick={cancelEdit}
+                disabled={savingEdit}
+              >
                 انصراف
               </button>
-              <button className="btn btn-primary" onClick={saveEdit}>
-                ذخیره
+              <button
+                className="btn btn-primary"
+                onClick={saveEdit}
+                disabled={savingEdit}
+              >
+                {savingEdit ? (
+                  <>
+                    <span className="submit-spinner" aria-hidden="true" />
+                    در حال ذخیره...
+                  </>
+                ) : (
+                  "ذخیره"
+                )}
               </button>
             </div>
           </div>

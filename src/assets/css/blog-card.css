@@ -1,0 +1,156 @@
+/* ==========================================================================
+   MENRO — BLOG CARD STYLESHEET
+   File: assets/css/blog-card.css  (shared BlogCard used by all blog feeds)
+   Phone-size scaling of the card content lives in styles-blog.css
+   (section 07), because it depends on the mobile feed layout.
+
+   TABLE OF CONTENTS
+   --------------------------------------------------------------------------
+   01. Card Shell
+   02. Card Image
+   03. Card Overlay & Meta (title, date, stats)
+   04. Feed Grid
+   ========================================================================== */
+
+
+/* ==========================================================================
+   01. CARD SHELL
+   ========================================================================== */
+
+.blogs__card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* contains the content */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.blogs__card-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #141821;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.blogs__card-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.45);
+}
+
+/* Prevents the browser's ghost-drag on links and images */
+.blogs__card-link,
+.blogs__card img {
+  -webkit-user-drag: none;
+}
+
+
+/* ==========================================================================
+   02. CARD IMAGE
+   ========================================================================== */
+
+/* NOTE: not referenced by the components provided. Verify against
+   BlogCard.jsx before removing. */
+.blogs__card-image-wrapper {
+  height: 220px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.blogs__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+
+/* ==========================================================================
+   03. CARD OVERLAY & META
+   ========================================================================== */
+
+.blogs__card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.25) 42%,
+    rgba(0, 0, 0, 0) 64%
+  );
+}
+
+.blogs__card-meta {
+  position: absolute;
+  inset: auto 14px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: right;
+  color: #f1f3f5;
+  padding-right: 1rem;
+}
+
+.blogs__card-date {
+  display: block;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 4px;
+}
+
+.blogs__card-title {
+  margin: 0 0 8px;
+  font-weight: 900;
+  font-size: 1.8rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Meta: stats row (views / likes / reading time) --- */
+.blogs__card-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* stats group → right, date → left (RTL) */
+  gap: 12px;
+  opacity: 0.9;
+  font-size: 1.3rem;
+}
+
+.blogs__card-info svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.blogs__card-stats-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.blogs__card-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
+/* ==========================================================================
+   04. FEED GRID
+   Auto-fits narrow columns (approx. 240px – 250px wide)
+   ========================================================================== */
+
+.blog-feed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}

@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
-import IconPicker, { renderIconByKey } from "./IconPicker";
-import fileAxios from "../../api/fileAxios.js";
-import iconAxios from "../../api/iconAxios.js";
+import IconPicker from "./IconPicker";
 import adminGlobalCategoryAxios from "../../api/adminGlobalCategoryAxios.js";
+import { useGlobalUI } from "../common/GlobalUI";
+import useDocumentTitle from "../../hooks/useDocumentTitle";
 
 function GenericCategoryIcon() {
   return (
@@ -13,9 +13,28 @@ function GenericCategoryIcon() {
   );
 }
 
+function extractApiErrorMessage(err, fallback) {
+  const data = err.response?.data;
+  if (!data) return fallback;
+  if (typeof data === "string") return data;
+  if (data.message) return data.message;
+  if (data.title) return data.title;
+  if (data.errors) {
+    const first = Object.values(data.errors)[0];
+    if (Array.isArray(first) && first[0]) return first[0];
+  }
+  return fallback;
+}
+
 export default function CategorySettingsSection() {
+  useDocumentTitle("دسته‌بندی‌های عمومی");
+  const { notify, confirmModal } = useGlobalUI();
   const [globalCategories, setGlobalCategories] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  const [creatingCategory, setCreatingCategory] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
+  const [savingEdit, setSavingEdit] = useState(false);
 
   // Add
   const [nameInput, setNameInput] = useState("");
@@ -30,12 +49,6 @@ export default function CategorySettingsSection() {
   const [editIconUrl, setEditIconUrl] = useState(null);
   const [editPickerOpen, setEditPickerOpen] = useState(false);
 
-  // Upload feedback
-  const [uploadMessage, setUploadMessage] = useState({
-    text: "تنها فایل‌های SVG مجاز به آپلود هستند.",
-    type: "info",
-  });
-
   // ==== Load global categories ====
   const loadCategories = async () => {
     try {
@@ -43,6 +56,10 @@ export default function CategorySettingsSection() {
       setGlobalCategories(res.data);
     } catch (err) {
       console.error("Failed to load global categories", err);
+      notify({
+        type: "error",
+        message: "دریافت دسته‌بندی‌های عمومی با خطا مواجه شد",
+      });
     } finally {
       setLoading(false);
     }
@@ -57,49 +74,66 @@ export default function CategorySettingsSection() {
     const name = nameInput.trim();
 
     if (!name) {
-      alert("نام دسته‌بندی را وارد کنید");
+      notify({ type: "warning", message: "نام دسته‌بندی را وارد کنید" });
       return;
     }
-
     if (!selectedIconId) {
-      alert("لطفاً آیکن را انتخاب کنید");
+      notify({ type: "warning", message: "لطفاً آیکن را انتخاب کنید" });
       return;
     }
 
+    setCreatingCategory(true);
     try {
-      const dto = {
-        name: name,
-        iconId: selectedIconId,
-      };
+      const dto = { name, iconId: selectedIconId };
       await adminGlobalCategoryAxios.post("/add", dto);
-
       await loadCategories();
 
-      // reset fields
       setNameInput("");
       setSelectedIconId(null);
       setSelectedIconUrl(null);
+      notify({ type: "success", message: "دسته‌بندی عمومی اضافه شد" });
     } catch (err) {
       console.error("Failed to create global category", err);
-      alert(err.response?.data?.message ?? "خطا در افزودن دسته‌بندی عمومی");
+      notify({
+        type: "error",
+        message:
+          err.response?.status === 409
+            ? "این دسته‌بندی از قبل وجود دارد."
+            : extractApiErrorMessage(err, "خطا در افزودن دسته‌بندی عمومی"),
+      });
+    } finally {
+      setCreatingCategory(false);
     }
   };
 
   // ==== Delete ====
   const removeGlobalCategory = async (catId) => {
+    const ok = await confirmModal({
+      title: "حذف دسته‌بندی عمومی",
+      message:
+        "این دسته‌بندی از همه‌ی رستوران‌هایی که ازش استفاده می‌کنند حذف می‌شود.",
+      confirmText: "حذف شود",
+      cancelText: "انصراف",
+      danger: true,
+    });
+    if (!ok) return;
+
+    setDeletingId(catId);
     try {
       await adminGlobalCategoryAxios.delete(`/delete/${catId}`);
       await loadCategories();
+      notify({ type: "success", message: "دسته‌بندی عمومی حذف شد" });
     } catch (err) {
       console.error("Failed to delete global category", err);
+      notify({ type: "error", message: "حذف دسته‌بندی با خطا مواجه شد" });
+    } finally {
+      setDeletingId(null);
     }
   };
 
   // ==== Get category for edit ====
   const getGlobalCategory = async (id) => {
     try {
-      console.log("Sending GET request with id:", id);
-
       const res = await adminGlobalCategoryAxios.get("/read", {
         params: { catId: id },
       });
@@ -112,8 +146,10 @@ export default function CategorySettingsSection() {
       setEditIconUrl(cat.icon?.url ?? null);
     } catch (err) {
       console.error("❌ Failed to fetch global category", err);
-      alert(err.response?.data?.message ?? "خطا در دریافت اطلاعات دسته‌بندی");
-      console.log(id);
+      notify({
+        type: "error",
+        message: extractApiErrorMessage(err, "خطا در دریافت اطلاعات دسته‌بندی"),
+      });
     }
   };
 
@@ -121,27 +157,31 @@ export default function CategorySettingsSection() {
   const saveEdit = async () => {
     const newName = editName.trim();
     if (!newName) {
-      alert("نام دسته‌بندی نمی‌تواند خالی باشد.");
+      notify({
+        type: "warning",
+        message: "نام دسته‌بندی نمی‌تواند خالی باشد.",
+      });
       return;
     }
 
+    setSavingEdit(true);
     try {
-      const dto = {
-        id: editingId,
-        name: newName,
-        iconId: editIconId ?? null,
-      };
-
-      console.log("🚀 Sending update DTO:", dto);
-
-      const res = await adminGlobalCategoryAxios.put("/update", dto);
-      console.log("✅ Updated global category:", res.data);
-
+      const dto = { id: editingId, name: newName, iconId: editIconId ?? null };
+      await adminGlobalCategoryAxios.put("/update", dto);
       await loadCategories();
       cancelEdit();
+      notify({ type: "success", message: "تغییرات ذخیره شد" });
     } catch (err) {
       console.error("❌ Failed to update category", err);
-      alert(err.response?.data?.message ?? "خطا در ذخیره تغییرات");
+      notify({
+        type: "error",
+        message:
+          err.response?.status === 409
+            ? "این نام قبلاً برای دسته‌بندی دیگری استفاده شده است."
+            : extractApiErrorMessage(err, "خطا در ذخیره تغییرات"),
+      });
+    } finally {
+      setSavingEdit(false);
     }
   };
   const cancelEdit = () => {
@@ -150,34 +190,6 @@ export default function CategorySettingsSection() {
     setEditIconId(null);
     setEditIconUrl(null);
     setEditPickerOpen(false);
-  };
-
-  // ==== Upload SVG ====
-  const handleUploadSvg = async (file) => {
-    if (!file) return;
-
-    if (!file.name.toLowerCase().endsWith(".svg")) {
-      setUploadMessage({ text: "فقط فایل SVG مجاز است.", type: "error" });
-      return;
-    }
-
-    try {
-      const formData = new FormData();
-      formData.append("Icon", file);
-      formData.append("Label", file.name.replace(/\.svg$/i, "")); // label
-
-      const res = await iconAxios.post("/add", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-
-      setUploadMessage({
-        text: `آیکن با موفقیت آپلود شد.`,
-        type: "info",
-      });
-    } catch (err) {
-      console.error("Upload failed:", err);
-      setUploadMessage({ text: "آپلود با خطا مواجه شد.", type: "error" });
-    }
   };
 
   return (
@@ -197,7 +209,11 @@ export default function CategorySettingsSection() {
             placeholder="نام دسته‌بندی عمومی خود را وارد کنید..."
             value={nameInput}
             onChange={(e) => setNameInput(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && submitCreateGlobalCategory()}
+            onKeyDown={(e) =>
+              e.key === "Enter" &&
+              !creatingCategory &&
+              submitCreateGlobalCategory()
+            }
           />
 
           {/* 🔹 دکمه انتخاب آیکن */}
@@ -228,7 +244,6 @@ export default function CategorySettingsSection() {
             onClose={() => setIconPickerOpen(false)}
             value={selectedIconId}
             onSelect={(icon) => {
-              console.log("✅ Icon selected (global):", icon);
               setSelectedIconId(icon?.id ?? null);
               setSelectedIconUrl(icon?.url ?? null);
               setIconPickerOpen(false);
@@ -237,8 +252,16 @@ export default function CategorySettingsSection() {
           <button
             className="btn btn-primary"
             onClick={submitCreateGlobalCategory}
+            disabled={creatingCategory}
           >
-            افزودن
+            {creatingCategory ? (
+              <>
+                <span className="submit-spinner" aria-hidden="true" />
+                در حال افزودن...
+              </>
+            ) : (
+              "افزودن"
+            )}
           </button>
         </div>
 
@@ -288,6 +311,7 @@ export default function CategorySettingsSection() {
                     className="btn btn-icon"
                     title="ویرایش"
                     onClick={() => getGlobalCategory(cat.id)}
+                    disabled={deletingId === cat.id}
                   >
                     <i className="fas fa-edit" />
                   </button>
@@ -295,8 +319,13 @@ export default function CategorySettingsSection() {
                     className="btn btn-icon btn-danger"
                     title="حذف"
                     onClick={() => removeGlobalCategory(cat.id)}
+                    disabled={deletingId === cat.id}
                   >
-                    <i className="fas fa-trash" />
+                    {deletingId === cat.id ? (
+                      <span className="submit-spinner" aria-hidden="true" />
+                    ) : (
+                      <i className="fas fa-trash" />
+                    )}
                   </button>
                 </div>
               </div>
@@ -315,6 +344,7 @@ export default function CategorySettingsSection() {
                 className="btn btn-icon"
                 onClick={cancelEdit}
                 aria-label="بستن"
+                disabled={savingEdit}
               >
                 <i className="fas fa-times" />
               </button>
@@ -327,6 +357,7 @@ export default function CategorySettingsSection() {
                 type="text"
                 value={editName}
                 onChange={(e) => setEditName(e.target.value)}
+                disabled={savingEdit}
               />
 
               <label>آیکن</label>
@@ -335,27 +366,46 @@ export default function CategorySettingsSection() {
                   {editIconUrl ? (
                     <img
                       src={editIconUrl}
-                      alt="icon"
                       width={24}
                       height={24}
+                      alt="icon"
                       style={{ objectFit: "contain", verticalAlign: "middle" }}
                     />
                   ) : (
                     <GenericCategoryIcon />
                   )}
                 </div>
-                <button className="btn" onClick={() => setEditPickerOpen(true)}>
+                <button
+                  className="btn"
+                  onClick={() => setEditPickerOpen(true)}
+                  disabled={savingEdit}
+                >
                   تغییر آیکن
                 </button>
               </div>
             </div>
 
             <div className="modal-footer">
-              <button className="btn" onClick={cancelEdit}>
+              <button
+                className="btn"
+                onClick={cancelEdit}
+                disabled={savingEdit}
+              >
                 انصراف
               </button>
-              <button className="btn btn-primary" onClick={saveEdit}>
-                ذخیره
+              <button
+                className="btn btn-primary"
+                onClick={saveEdit}
+                disabled={savingEdit}
+              >
+                {savingEdit ? (
+                  <>
+                    <span className="submit-spinner" aria-hidden="true" />
+                    در حال ذخیره...
+                  </>
+                ) : (
+                  "ذخیره"
+                )}
               </button>
             </div>
           </div>
@@ -368,47 +418,11 @@ export default function CategorySettingsSection() {
         onClose={() => setEditPickerOpen(false)}
         value={editIconId}
         onSelect={(icon) => {
-          console.log("✅ Icon selected (edit):", icon);
           setEditIconId(icon?.id ?? null);
           setEditIconUrl(icon?.url ?? null);
           setEditPickerOpen(false);
         }}
       />
-
-      {/* Upload panel */}
-      <div className="panel" style={{ marginTop: 24 }}>
-        <h4>افزودن آیکن جدید</h4>
-        <div
-          className="input-group-inline"
-          style={{ marginBottom: 12, gap: 8, alignItems: "center" }}
-        >
-          <input
-            id="settings-upload-svg"
-            type="file"
-            accept=".svg"
-            hidden
-            onChange={(e) => handleUploadSvg(e.target.files?.[0])}
-          />
-          <button
-            className="btn"
-            title="آپلود SVG و افزودن به لیست آیکن‌ها"
-            onClick={() =>
-              document.getElementById("settings-upload-svg").click()
-            }
-          >
-            <i className="fas fa-upload" /> آپلود SVG
-          </button>
-          <span
-            style={{
-              fontSize: 13,
-              color: uploadMessage.type === "error" ? "#ff4d4d" : "#ffffff",
-              marginInlineStart: 12,
-            }}
-          >
-            {uploadMessage.text}
-          </span>
-        </div>
-      </div>
     </div>
   );
 }

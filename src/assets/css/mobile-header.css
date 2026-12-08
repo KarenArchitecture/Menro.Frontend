@@ -1,0 +1,168 @@
+/* Hide on desktop by default */
+.mobile-header {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .mobile-header {
+        position: fixed;
+        top: 8px;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding-inline: 12px;
+        pointer-events: none;
+    }
+
+    .mobile-header__pill {
+        width: 100%;
+        max-width: 544px;
+        height: 96px;
+        border-radius: 24px;
+        background: rgba(24, 24, 24, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+        flex-direction: row-reverse;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        pointer-events: auto;
+    }
+
+    .mobile-header__logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        flex: 0 0 auto;
+    }
+
+    .mobile-header__logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+    }
+
+    .mobile-header__actions {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .mobile-header__icon-btn {
+        width: 48px;
+        height: 48px;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+    }
+
+    .mobile-header__icon-btn img {
+        width: 36px;
+        height: 36px;
+        object-fit: contain;
+        display: block;
+    }
+}
+
+@media (max-width: 420px) {
+    .mobile-header__pill {
+        height: 82px;
+        border-radius: 22px;
+        padding-inline: 18px;
+    }
+
+    .mobile-header__logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .mobile-header__actions {
+        gap: 18px;
+    }
+
+    .mobile-header__icon-btn {
+        width: 42px;
+        height: 42px;
+    }
+
+    .mobile-header__icon-btn img {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+
+/* search panel that opens under the pill (same glass as the pill) */
+@media (max-width: 768px) {
+    .mobile-header__search {
+        display: flex;
+        width: 100%;
+        max-width: 544px;
+        padding: 12px;
+        border-radius: 20px;
+        background: rgba(24, 24, 24, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+        pointer-events: auto;
+        animation: mobileHeaderSearchIn 180ms ease both;
+    }
+
+    .mobile-header__search .search-bar {
+        box-sizing: border-box;
+        flex: 1 1 100%;
+        width: 100% !important;
+        max-width: none !important;
+        height: 4.8rem;
+        margin: 0;
+        padding: 0 1.4rem;
+        border-radius: 1.4rem;
+        background-color: #141921;
+    }
+
+    .mobile-header__search .search-bar input,
+    .mobile-header__search .icon-button {
+        background-color: transparent;
+    }
+
+    .mobile-header__search .search-bar input {
+        font-size: 1.4rem;
+    }
+
+    .mobile-header__search .search-bar input::placeholder {
+        font-size: 1.3rem;
+    }
+
+    .mobile-header__search .icon-button img {
+        width: 2.4rem;
+        height: 2.4rem;
+        margin: 0;
+    }
+}
+
+@keyframes mobileHeaderSearchIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

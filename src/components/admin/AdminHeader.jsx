@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 // import SearchBar from "../common/SearchBar"; // 🔕 Search disabled for now
-import { useAuth } from "../../Context/AuthContext";
+import { useAuth } from "../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+import { FaMusic } from "react-icons/fa";
+
+let musicPlayerWindowRef = null;
 
 export default function AdminHeader({
   isLoading = false, // show placeholders while fetching (دلخواه)
@@ -12,11 +16,13 @@ export default function AdminHeader({
 
   // (keep refs only if you want, otherwise remove both lines above & this line)
   const inputRef = useRef(null);
-
+  const navigate = useNavigate();
   // Admin profile
   const { user, avatarUrl } = useAuth();
   const displayName = user?.fullName || "کاربر ناشناس";
   const displayAvatar = avatarUrl || "/images/avatar-placeholder.png";
+  // موزیک‌پلیر و خرید اشتراک فقط مخصوص Owner (نه Admin، نه بقیه‌ی نقش‌ها)
+  const isOwner = (user?.roles || []).some((r) => r.toLowerCase() === "owner");
 
   // 🔕 Search disabled for now
   /*
@@ -36,6 +42,15 @@ export default function AdminHeader({
     setMobileSearchOpen(false);
   };
   */
+  const handleOpenMusicPlayer = () => {
+    if (musicPlayerWindowRef && !musicPlayerWindowRef.closed) {
+      // تب از قبل بازه → فقط فوکوس کن، هیچ url ای پاس نده تا ریلود نشه
+      musicPlayerWindowRef.focus();
+    } else {
+      // تبی وجود نداره یا بسته شده → تازه باز کن
+      musicPlayerWindowRef = window.open("/admin/music", "musicPlayerWindow");
+    }
+  };
 
   return (
     <header className="main-header">
@@ -55,14 +70,32 @@ export default function AdminHeader({
       */}
 
       {/* ✅ Buy subscription button (no action for now) */}
-      <button
-        type="button"
-        className="admin-subscribe-btn"
-        aria-label="خرید اشتراک"
-        onClick={() => {}}
-      >
-        خرید اشتراک
-      </button>
+      {isOwner && (
+        <div className="admin-header-actions">
+          <button
+            type="button"
+            className="admin-music-btn"
+            onClick={handleOpenMusicPlayer}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+            }}
+          >
+            <FaMusic />
+            موزیک پلیر
+          </button>
+
+          <button
+            type="button"
+            className="admin-subscribe-btn"
+            aria-label="خرید اشتراک"
+            onClick={() => navigate("/subscriptions")}
+          >
+            خرید اشتراک
+          </button>
+        </div>
+      )}
 
       {/* User info (greeting + avatar) */}
       <div className="user-info">

@@ -68,7 +68,7 @@ export default function BillsPage() {
     image: resolveFileUrl(it.imageUrl, "/images/food/food-placeholder.png"),
     rating: Number(it.rating || 0).toFixed(1),
     reviews: it.voters ?? 0,
-    totalPrice: it.unitPrice * it.quantity,
+    totalPrice: it.lineTotal ?? it.unitPrice * it.quantity,
     variants: [
       {
         id: `v-${idx}`,

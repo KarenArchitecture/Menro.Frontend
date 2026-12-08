@@ -258,7 +258,7 @@ export default function OrderSuccessModal({
                     {item.quantity > 1 && (
                       <span className="order-success-modal__qty">x{toPersianDigits(item.quantity)}</span>
                     )}
-                    <span className="order-success-modal__price">{formatPrice(item.unitPrice)}</span>
+                    <span className="order-success-modal__price">{formatPrice(item.lineTotal ?? item.unitPrice)}</span>
                     <span className="order-success-modal__currency">تومان</span>
                   </div>
                 </div>

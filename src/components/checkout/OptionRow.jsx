@@ -7,7 +7,6 @@ const f = (n) => Number(n || 0).toLocaleString("fa-IR");
 export default function OptionRow({ itemId, option, onChangeQty }) {
   const inc = () => onChangeQty(itemId, option.id, +1);
   const dec = () => onChangeQty(itemId, option.id, -1);
-  const lineTotal = (option.qty || 0) * option.unitPrice;
 
   return (
     <div className="option-row">
@@ -15,7 +14,7 @@ export default function OptionRow({ itemId, option, onChangeQty }) {
         <div className="option-box">
           <span className="option-title">{option.title}</span>
           <div className="price">
-            <strong>{f(lineTotal)}</strong>
+            <strong>{f(option.lineTotal)}</strong>
             <span>تومان</span>
           </div>
         </div>

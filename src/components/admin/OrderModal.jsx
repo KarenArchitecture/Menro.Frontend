@@ -219,7 +219,7 @@ export default function OrderModal({ open, order, onClose, onApprove }) {
                     <span>{it.name}</span>
                     <span>
                       ×{it.qty} —{" "}
-                      {Number(it.price * it.qty).toLocaleString("fa-IR")} تومان
+                      {Number(it.lineTotal ?? it.price * it.qty).toLocaleString("fa-IR")} تومان
                     </span>
                   </div>
                   {it.addons?.map((a, i) => (
@@ -233,7 +233,7 @@ export default function OrderModal({ open, order, onClose, onApprove }) {
                         paddingRight: 16,
                       }}
                     >
-                      <span>{a.name}</span>
+                      <span>{a.name}{a.quantity != null && ` ×${a.quantity}`}</span>
                     </div>
                   ))}
                 </div>
@@ -308,14 +308,14 @@ export default function OrderModal({ open, order, onClose, onApprove }) {
                       <div style={{ fontWeight: 700 }}>{it.name}</div>
                       <div style={{ opacity: 0.75, fontSize: 13 }}>
                         {it.addons?.length
-                          ? `مخلفات: ${it.addons.map((a) => a.name).join("، ")}`
+                          ? `مخلفات: ${it.addons.map((a) => a.quantity == null ? a.name : `${a.name} ×${a.quantity}`).join("، ")}`
                           : "بدون مخلفات"}
                       </div>
                     </div>
                     <div style={{ textAlign: "end" }}>
                       <div>×{it.qty}</div>
                       <div style={{ opacity: 0.8 }}>
-                        {Number(it.price).toLocaleString("fa-IR")} تومان
+                        {Number(it.lineTotal ?? it.price).toLocaleString("fa-IR")} تومان
                       </div>
                     </div>
                   </div>

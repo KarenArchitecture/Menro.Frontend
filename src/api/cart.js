@@ -8,7 +8,10 @@ export const setCartItem = (dto) =>
       foodId: dto.foodId,
       variantId: dto.variantId ?? null,
       quantity: dto.quantity,
-      addons: dto.addons ?? [],
+      addons: (dto.addons ?? []).map(({ foodAddonId, quantity }) => ({
+        foodAddonId,
+        quantity,
+      })),
       confirmRestaurantSwitch: !!dto.confirmRestaurantSwitch,
     })
     .then((r) => ({ conflict: false, cart: r.data }))

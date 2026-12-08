@@ -37,6 +37,11 @@ export default function CartCard({ item, onChangeQty }) {
             />
           ))}
         </div>
+        {item.addons?.length > 0 && (
+          <p className="product-subtext">
+            {item.addons.map((addon) => `${addon.name} × ${toPersianDigits(addon.quantity)}`).join("، ")}
+          </p>
+        )}
       </div>
 
       {item.hasAddons && (
@@ -46,13 +51,14 @@ export default function CartCard({ item, onChangeQty }) {
           onClick={() => setAddonsModalOpen(true)}
           style={{ border: "none", cursor: "pointer" }}
         >
-          <img src="/images/checkout-extras.svg" alt="food options svg" />
-          انتخاب مخلفات
+          <img src="/images/checkout-extras.svg" alt="" />
+          ویرایش مخلفات
         </button>
       )}
 
       <AddonsEditModal
         open={addonsModalOpen}
+        itemId={item.id}
         onClose={() => setAddonsModalOpen(false)}
       />
     </div>

@@ -4,7 +4,7 @@
 
    Palette pulled from generic.css (project theme):
    - surfaces:  #0c0f14 (page), #13171e (panel), #141921 (inputs), #1a1f25 (secondary)
-   - borders:   #2f363f
+   - borders:   light-dark(var(--auth-input-border), #2f363f)
    - text:      #fafaf4 (primary), #9aa3af (muted), #52555a (placeholder)
    - accent:    #ff7a59 (brand accent), dark text #12161c on top of it for contrast
    - error:     #fecaca on #3b0f12 (matches .ui-alert--error)
@@ -26,9 +26,9 @@
 .upf-panel {
   direction: rtl;
   font-family: inherit;
-  background: #13171e;
-  color: #fafaf4;
-  border: 1px solid #2f363f;
+  background: light-dark(var(--t-surface), #13171e);
+  color: light-dark(var(--t-text), #fafaf4);
+  border: 1px solid light-dark(var(--auth-input-border), #2f363f);
   border-radius: 16px;
   padding: 28px;
   max-width: 640px;
@@ -39,14 +39,14 @@
 
 .upf-grid {
   display: grid;
-  grid-template-columns: 160px 1fr;
+  grid-template-columns: 160px minmax(0, 1fr);
   gap: 32px;
   align-items: start;
 }
 
 @media (max-width: 560px) {
   .upf-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     text-align: center;
   }
@@ -63,7 +63,7 @@
 
 .upf-field-label {
   font-size: 0.9rem;
-  color: #9aa3af;
+  color: light-dark(var(--auth-muted), #9aa3af);
   margin-bottom: 4px;
 }
 
@@ -74,8 +74,8 @@
   border-radius: 50%;
   overflow: hidden;
   cursor: pointer;
-  border: 2px dashed #2f363f;
-  background: #1a1f25;
+  border: 2px dashed light-dark(var(--auth-input-border), #2f363f);
+  background: light-dark(var(--t-surface), #1a1f25);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -86,12 +86,12 @@
 
 .upf-avatar-drop:hover,
 .upf-avatar-drop:focus-visible {
-  border-color: #ff7a59;
+  border-color: light-dark(var(--auth-accent), #ff7a59);
   outline: none;
 }
 
 .upf-avatar-drop.is-dragging {
-  border-color: #ff7a59;
+  border-color: light-dark(var(--auth-accent), #ff7a59);
   transform: scale(1.03);
 }
 
@@ -102,7 +102,7 @@
 }
 
 .upf-avatar-placeholder {
-  color: #52555a;
+  color: light-dark(var(--auth-muted-2), #52555a);
 }
 
 .upf-avatar-overlay {
@@ -132,7 +132,7 @@
 .upf-link-btn {
   background: none;
   border: none;
-  color: #ff7a59;
+  color: light-dark(var(--auth-accent), #ff7a59);
   font-size: 0.85rem;
   cursor: pointer;
   padding: 2px 4px;
@@ -143,19 +143,19 @@
 }
 
 .upf-link-btn-muted {
-  color: #9aa3af;
+  color: light-dark(var(--auth-muted), #9aa3af);
 }
 
 .upf-hint {
   font-size: 0.75rem;
-  color: #9aa3af;
+  color: light-dark(var(--auth-muted), #9aa3af);
   margin: 2px 0 0;
   text-align: center;
 }
 
 .upf-field-error {
   font-size: 0.78rem;
-  color: #fca5a5;
+  color: light-dark(var(--auth-error), #fca5a5);
   margin: 2px 0 0;
 }
 
@@ -177,13 +177,13 @@
 
 .upf-field label {
   font-size: 0.9rem;
-  color: #9aa3af;
+  color: light-dark(var(--auth-muted), #9aa3af);
 }
 
 .upf-field input {
-  background: #141921;
-  border: 1px solid #2f363f;
-  color: #fafaf4;
+  background: light-dark(var(--auth-input-bg), #141921);
+  border: 1px solid light-dark(var(--auth-input-border), #2f363f);
+  color: light-dark(var(--t-text), #fafaf4);
   border-radius: 10px;
   padding: 11px 14px;
   font-size: 0.95rem;
@@ -193,22 +193,22 @@
 }
 
 .upf-field input::placeholder {
-  color: #52555a;
+  color: light-dark(var(--auth-muted-2), #52555a);
 }
 
 .upf-field input:focus {
   outline: none;
-  border-color: #ff7a59;
+  border-color: light-dark(var(--auth-accent), #ff7a59);
 }
 
 .upf-field input:read-only,
 .upf-field input:disabled {
-  color: #9aa3af;
+  color: light-dark(var(--auth-muted), #9aa3af);
   cursor: not-allowed;
 }
 
 .upf-input-invalid {
-  border-color: #fca5a5 !important;
+  border-color: light-dark(var(--auth-error), #fca5a5) !important;
 }
 
 .upf-field-footer {
@@ -219,7 +219,7 @@
 
 .upf-char-count {
   font-size: 0.72rem;
-  color: #9aa3af;
+  color: light-dark(var(--auth-muted), #9aa3af);
   white-space: nowrap;
 }
 
@@ -277,14 +277,14 @@
 }
 
 .upf-btn-secondary {
-  background: #1a1f25;
-  color: #d0d6e1;
-  border: 1px solid #2f363f;
+  background: light-dark(var(--t-surface), #1a1f25);
+  color: light-dark(var(--t-text), #d0d6e1);
+  border: 1px solid light-dark(var(--auth-input-border), #2f363f);
 }
 
 .upf-btn-secondary:hover {
-  border-color: #ff7a59;
-  color: #ff7a59;
+  border-color: light-dark(var(--auth-accent), #ff7a59);
+  color: light-dark(var(--auth-accent), #ff7a59);
 }
 
 .upf-actions {
@@ -331,13 +331,13 @@
 
 .upf-alert-success {
   background: rgba(34, 197, 94, 0.12);
-  color: #86efac;
+  color: light-dark(var(--auth-success), #86efac);
   border: 1px solid rgba(34, 197, 94, 0.35);
 }
 
 .upf-alert-error {
-  background: #3b0f12;
-  color: #fecaca;
+  background: light-dark(var(--auth-error-bg), #3b0f12);
+  color: light-dark(var(--auth-error), #fecaca);
   border: 1px solid rgba(248, 113, 113, 0.35);
 }
 
@@ -348,7 +348,7 @@
 .upf-skeleton-line {
   position: relative;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.06);
+  background: light-dark(var(--t-hairline), rgba(255, 255, 255, 0.06));
 }
 
 .upf-skeleton-avatar {

@@ -11,10 +11,10 @@
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
-  border: 1px solid #3a3a3a;
+  border: 1px solid light-dark(var(--admin-border), #3a3a3a);
   border-radius: 10px;
-  background: #232323;
-  color: #ccc;
+  background: light-dark(var(--admin-surface-raised), #232323);
+  color: light-dark(var(--admin-muted), #ccc);
   font-size: 14px;
   cursor: pointer;
   transition:
@@ -32,7 +32,7 @@
 #food-modal .discount-toggle:has(input:checked) {
   border-color: #ff683c;
   background: rgba(245, 166, 35, 0.08);
-  color: #fafaf4;
+  color: light-dark(var(--admin-text), #fafaf4);
 }
 
 #food-modal .radio-label input[type="radio"],
@@ -97,7 +97,7 @@
   border: 1.5px dashed #ff683c;
   border-radius: 10px;
   background: rgba(245, 166, 35, 0.08);
-  color: #ff683c;
+  color: light-dark(var(--admin-accent-text), #ff683c);
   font-size: 14px;
   cursor: pointer;
   transition: background 0.2s;
@@ -112,9 +112,9 @@
   max-width: 260px;
   height: 180px;
   margin: 0 auto 10px;
-  border: 1px solid #333;
+  border: 1px solid light-dark(var(--admin-border), #333);
   border-radius: 12px;
-  background: #1c1c1c;
+  background: light-dark(var(--admin-surface), #1c1c1c);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -131,7 +131,7 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  color: #666;
+  color: light-dark(var(--admin-muted), #666);
   font-size: 13px;
 }
 #food-modal .food-modal__image-placeholder i {
@@ -150,7 +150,7 @@
   grid-template-columns: 1fr 1fr 1fr;
 }
 #food-modal .form-column--extra {
-  border-right: 1px solid #333;
+  border-right: 1px solid light-dark(var(--admin-border), #333);
   padding-right: 20px;
 }
 
@@ -200,7 +200,7 @@ input {
   background: #ff683c;
 }
 #food-modal #food-types-container::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--admin-overlay-rgb) / 0.08);
   border-radius: 4px;
 }
 
@@ -209,9 +209,9 @@ input {
 #food-modal .discount-box {
   margin-top: 8px;
   padding: 16px;
-  border: 1px solid #333;
+  border: 1px solid light-dark(var(--admin-border), #333);
   border-radius: 10px;
-  background: #1c1c1c;
+  background: light-dark(var(--admin-surface), #1c1c1c);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -226,10 +226,10 @@ input {
   flex: 1;
   min-width: 0;
   padding: 10px 14px;
-  border: 1px solid #3a3a3a;
+  border: 1px solid light-dark(var(--admin-border), #3a3a3a);
   border-radius: 8px;
-  background: #232323;
-  color: #eee;
+  background: light-dark(var(--admin-surface-raised), #232323);
+  color: light-dark(var(--admin-text), #eee);
   font-size: 14px;
   transition: border-color 0.2s;
 }
@@ -250,7 +250,7 @@ input {
 }
 
 #food-modal .discount-hint {
-  color: #888;
+  color: light-dark(var(--admin-muted), #888);
   font-size: 12px;
   line-height: 1.6;
 }
@@ -260,7 +260,7 @@ input {
   border-radius: 8px;
   background: rgba(245, 166, 35, 0.1);
   border: 1px solid rgba(245, 166, 35, 0.3);
-  color: #ff683c;
+  color: light-dark(var(--admin-accent-text), #ff683c);
   font-size: 13px;
 }
 
@@ -269,7 +269,7 @@ input {
   border-radius: 8px;
   background: rgba(46, 204, 113, 0.1);
   border: 1px solid rgba(46, 204, 113, 0.3);
-  color: #2ecc71;
+  color: light-dark(var(--admin-success-text), #2ecc71);
   font-size: 13px;
 }
 
@@ -277,11 +277,11 @@ input {
   padding: 8px 12px;
   border-radius: 8px;
   background: rgba(245, 166, 35, 0.08);
-  color: #eee;
+  color: light-dark(var(--admin-text), #eee);
   font-size: 13px;
 }
 #food-modal .discount-preview strong {
-  color: #ff683c;
+  color: light-dark(var(--admin-accent-text), #ff683c);
   font-size: 15px;
 }
 #food-modal .discount-row input[type="text"] {
@@ -291,7 +291,7 @@ input {
 /* ===== FoodModal: section divider ===== */
 #food-modal .form-divider {
   border: none;
-  border-top: 1px solid #333;
+  border-top: 1px solid light-dark(var(--admin-border), #333);
   margin: 20px 0;
 }
 
@@ -323,10 +323,10 @@ input {
   height: 49px;
   box-sizing: border-box;
   padding: 12px 14px;
-  border: 1px solid #3a3a3a;
+  border: 1px solid light-dark(var(--admin-border), #3a3a3a);
   border-radius: 10px;
-  background: #232323;
-  color: #eee;
+  background: light-dark(var(--admin-surface-raised), #232323);
+  color: light-dark(var(--admin-text), #eee);
   font-size: 14px;
   line-height: 1.5;
   direction: rtl;
@@ -347,4 +347,21 @@ input {
 #food-modal .addon-item--simple > .btn {
   align-self: flex-end;
   margin: 0;
+}
+
+@media (max-width: 767px) {
+  #food-modal .two-column-form,
+  #food-modal .two-column-form.two-column-form--three-col {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  #food-modal .form-column--extra {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+
+  #food-modal :is(.radio-row, .discount-row) {
+    flex-wrap: wrap;
+  }
 }

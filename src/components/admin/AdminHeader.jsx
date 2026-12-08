@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "../../context/ThemeContext";
 // import SearchBar from "../common/SearchBar"; // 🔕 Search disabled for now
 import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
@@ -9,13 +10,14 @@ let musicPlayerWindowRef = null;
 export default function AdminHeader({
   isLoading = false, // show placeholders while fetching (دلخواه)
   onHamburger,
+  sidebarOpen,
 }) {
   // 🔕 Search disabled for now
   // const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   // const inputRef = useRef(null);
 
   // (keep refs only if you want, otherwise remove both lines above & this line)
-  const inputRef = useRef(null);
+  const { isLight, toggleTheme } = useTheme();
   const navigate = useNavigate();
   // Admin profile
   const { user, avatarUrl } = useAuth();
@@ -55,7 +57,10 @@ export default function AdminHeader({
   return (
     <header className="main-header">
       <button
+        type="button"
         className="admin-hamburger"
+        aria-expanded={sidebarOpen}
+        aria-controls="admin-sidebar"
         onClick={onHamburger}
         aria-label="باز کردن منو"
       >
@@ -99,6 +104,16 @@ export default function AdminHeader({
 
       {/* User info (greeting + avatar) */}
       <div className="user-info">
+        <button
+          type="button"
+          className="admin-theme-toggle"
+          onClick={toggleTheme}
+          aria-label="حالت روشن"
+          aria-pressed={isLight}
+          title={isLight ? "تغییر به حالت تاریک" : "تغییر به حالت روشن"}
+        >
+          {isLight ? <Moon size={18} aria-hidden /> : <Sun size={18} aria-hidden />}
+        </button>
         <span title={displayName}>
           {isLoading ? "در حال بارگذاری..." : <>خوش آمدید، {displayName}</>}
         </span>

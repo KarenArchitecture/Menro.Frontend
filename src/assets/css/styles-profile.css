@@ -220,7 +220,7 @@
 /* Container */
 .profile-actions {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
 
     margin-top: 32px;
@@ -243,7 +243,7 @@
         box-shadow 0.2s ease;
     height: 15rem;
     border-radius: 6rem;
-    width: 10rem;
+    width: min(100%, 10rem);
 }
 
 /* Icon */

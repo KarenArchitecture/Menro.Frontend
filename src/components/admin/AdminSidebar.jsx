@@ -286,7 +286,7 @@ export default function AdminSidebar({
   return (
     <aside
       className={`sidebar ${isOpen ? "is-open" : ""}`}
-      aria-hidden={isOpen ? "false" : "true"}
+      id="admin-sidebar"
     >
       <div className="sidebar-header">
         <h1

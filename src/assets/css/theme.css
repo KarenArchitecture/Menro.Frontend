@@ -685,12 +685,11 @@ html.theme-light {
 }
 
 /* these sit on the dark hero photo / orange button, so they keep cream text */
-html.theme-light .rinfo-nav-box {
+html.theme-light .rinfo:not([data-restaurant-theme]) .rinfo-nav-box {
   background: #0c0f14;
 }
 
-html.theme-light .rinfo-cart-badge,
-html.theme-light .rinfo-enter {
+html.theme-light .rinfo:not([data-restaurant-theme]) :is(.rinfo-cart-badge, .rinfo-enter) {
   color: #fafaf4;
 }
 

@@ -17,7 +17,7 @@
 
 #menu-management-view .menu-mgmt__char-count {
   font-size: 11px;
-  color: var(--text-muted, rgba(255, 255, 255, 0.5));
+  color: var(--text-muted, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.5)));
   font-variant-numeric: tabular-nums;
 }
 
@@ -25,7 +25,7 @@
   margin: 6px 0 0;
   font-size: 12px;
   line-height: 1.8;
-  color: var(--text-muted, #a1a1aa);
+  color: var(--text-muted, light-dark(var(--admin-muted), #a1a1aa));
 }
 
 /* ----- Item list ----- */
@@ -74,7 +74,7 @@
   display: block;
   direction: ltr;
   text-align: right;
-  color: var(--text-muted, rgba(255, 255, 255, 0.55));
+  color: var(--text-muted, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
   font-size: 12px;
   word-break: break-all;
 }
@@ -96,9 +96,9 @@
   width: 100%;
   padding: 10px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: #16161c;
-  color: var(--text-primary, #f4f4f5);
+  border: 1px solid rgb(var(--admin-overlay-rgb) / 0.1);
+  background: light-dark(var(--admin-surface), #16161c);
+  color: var(--text-primary, light-dark(var(--admin-text), #f4f4f5));
   font-size: 13px;
 }
 
@@ -110,7 +110,7 @@
   gap: 8px;
   margin-top: 4px;
   font-size: 13px;
-  color: var(--text-primary, #f4f4f5);
+  color: var(--text-primary, light-dark(var(--admin-text), #f4f4f5));
   cursor: pointer;
 }
 
@@ -129,23 +129,23 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgb(var(--admin-overlay-rgb) / 0.04);
+  border: 1px solid rgb(var(--admin-overlay-rgb) / 0.08);
   border-radius: 10px;
   padding: 16px 18px;
   font-size: 13px;
   line-height: 1.9;
-  color: var(--text-muted, #a1a1aa);
+  color: var(--text-muted, light-dark(var(--admin-muted), #a1a1aa));
 }
 
 .menu-mgmt__hamburger-notice i {
-  color: var(--accent, #f97316);
+  color: var(--accent, light-dark(var(--admin-accent-text), #f97316));
   margin-top: 3px;
   flex-shrink: 0;
 }
 
 .menu-mgmt__hamburger-notice code {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--admin-overlay-rgb) / 0.08);
   padding: 1px 6px;
   border-radius: 5px;
   font-size: 12px;

@@ -18,14 +18,14 @@
   padding: 8px 14px;
   border-radius: 10px;
   border: 1px solid var(--border-color);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgb(var(--admin-overlay-rgb) / 0.02);
   transition:
     background 0.15s ease,
     border-color 0.15s ease;
 }
 
 .food-mgmt__active-toggle:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--admin-overlay-rgb) / 0.05);
   border-color: rgba(245, 158, 11, 0.35);
 }
 
@@ -38,7 +38,7 @@
   margin: 0;
   border-radius: 6px;
   border: 1.5px solid var(--border-color);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgb(var(--admin-overlay-rgb) / 0.03);
   position: relative;
   cursor: pointer;
   transition:
@@ -62,7 +62,7 @@
   margin: auto;
   width: 5px;
   height: 9px;
-  border: solid #171310;
+  border: solid light-dark(var(--admin-border), #171310);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg) translate(-1px, -1.5px);
 }
@@ -80,8 +80,8 @@
   height: 42px;
   padding: 0 14px;
   border-radius: 10px;
-  border: 1px solid var(--mh-border, rgba(255, 255, 255, 0.12));
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--mh-border, rgb(var(--admin-overlay-rgb) / 0.12));
+  background: rgb(var(--admin-overlay-rgb) / 0.05);
   color: var(--text-primary);
   font-size: 0.95rem;
   cursor: pointer;
@@ -91,7 +91,7 @@
 }
 
 .food-mgmt__category-select option {
-  background-color: #1c1c1c;
+  background-color: light-dark(var(--admin-surface), #1c1c1c);
   color: var(--text-primary);
   padding: 8px 12px;
 }
@@ -157,7 +157,7 @@
   border: 1.5px dashed #ff683c;
   border-radius: 10px;
   background: rgba(245, 166, 35, 0.08);
-  color: #ff683c;
+  color: light-dark(var(--admin-accent-text), #ff683c);
   font-size: 14px;
   cursor: pointer;
   transition: background 0.2s;
@@ -173,10 +173,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgb(var(--admin-overlay-rgb) / 0.06);
   border: 1px solid var(--border-color);
   flex-shrink: 0;
-  color: var(--text-muted, #a1a1aa);
+  color: var(--text-muted, light-dark(var(--admin-muted), #a1a1aa));
   font-size: 20px;
 }
 .food-mgmt__thumb img {

@@ -12,7 +12,7 @@ import FoodCategoryList, {
   ALL_CAT_SVG,
 } from "../components/shop/FoodCategoryList";
 import {
-  getRestaurantBannerBySlug,
+  restaurantBannerQuery,
   getRestaurantMenuBySlug,
 } from "../api/restaurants";
 import { getRestaurantCategoriesBySlug } from "../api/foodCategories";
@@ -85,12 +85,7 @@ function RestaurantContent() {
     data: banner,
     isLoading: bannerLoading,
     isError: bannerError,
-  } = useQuery({
-    queryKey: ["restaurantBanner", slug],
-    queryFn: () => getRestaurantBannerBySlug(slug),
-    enabled: !!slug,
-    refetchOnWindowFocus: false,
-  });
+  } = useQuery(restaurantBannerQuery(slug));
   useDocumentTitle(banner?.name || location.state?.restaurantName || "رستوران");
 
   const { data: categories = [] } = useQuery({

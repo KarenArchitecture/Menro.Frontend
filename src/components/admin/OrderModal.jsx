@@ -85,7 +85,7 @@ export default function OrderModal({ open, order, onClose, onApprove }) {
     return () => {
       cancelled = true;
     };
-  }, [open, order?.id]);
+  }, [open, order?.id, notify]);
 
   if (!open || !order) return null;
 
@@ -121,7 +121,7 @@ export default function OrderModal({ open, order, onClose, onApprove }) {
       notify({ type: "success", message: "وضعیت سفارش با موفقیت تغییر کرد" });
       onApprove?.(dto.id, newStatus);
       onClose?.();
-    } catch (e) {
+    } catch {
       setError("خطا در تغییر وضعیت سفارش");
       notify({ type: "error", message: "خطا در تغییر وضعیت سفارش" });
     } finally {
@@ -149,7 +149,7 @@ export default function OrderModal({ open, order, onClose, onApprove }) {
       notify({ type: "success", message: "سفارش با موفقیت لغو شد" });
       onApprove?.(dto.id, newStatus);
       onClose?.();
-    } catch (e) {
+    } catch {
       setError("خطا در لغو سفارش");
       notify({ type: "error", message: "خطا در لغو سفارش" });
     } finally {
@@ -287,7 +287,7 @@ export default function OrderModal({ open, order, onClose, onApprove }) {
                       gap: 12,
                       alignItems: "center",
                       padding: "8px 0",
-                      borderBottom: "1px solid rgba(255,255,255,0.06)",
+                      borderBottom: "1px solid rgb(var(--admin-overlay-rgb) / 0.06)",
                     }}
                   >
                     <img
@@ -301,7 +301,7 @@ export default function OrderModal({ open, order, onClose, onApprove }) {
                         height: 64,
                         objectFit: "cover",
                         borderRadius: 8,
-                        background: "rgba(255,255,255,.06)",
+                        background: "rgb(var(--admin-overlay-rgb) / 0.06)",
                       }}
                     />
                     <div>

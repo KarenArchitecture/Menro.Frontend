@@ -18,7 +18,7 @@
   height: 44px;
   border-radius: 50%;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgb(var(--admin-overlay-rgb) / 0.06);
   border: 1px solid var(--border-color);
   display: flex;
   align-items: center;
@@ -39,7 +39,7 @@
 }
 
 .restaurant-mgmt__avatar-icon {
-  color: var(--text-muted, #a1a1aa);
+  color: var(--text-muted, light-dark(var(--admin-muted), #a1a1aa));
   font-size: 18px;
 }
 
@@ -103,14 +103,14 @@
   margin-bottom: 18px;
   padding: 10px 12px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgb(var(--admin-overlay-rgb) / 0.03);
   border: 1px solid var(--border-color);
 }
 
 .restaurant-mgmt__stars {
   display: flex;
   gap: 2px;
-  color: var(--primary-color, #ff683c);
+  color: var(--admin-accent, #ff683c);
   font-size: 15px;
 }
 
@@ -164,7 +164,7 @@
 .restaurant-mgmt__phone {
   direction: ltr;
   text-align: right;
-  color: var(--text-secondary, #d4d4d8);
+  color: var(--text-secondary, light-dark(var(--admin-text), #d4d4d8));
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -245,7 +245,7 @@
 }
 #restaurant-management-view
   .restaurant-mgmt__table-scroll::-webkit-scrollbar-thumb:hover {
-  background: #3a3a3a;
+  background: light-dark(var(--admin-surface-raised), #3a3a3a);
 }
 
 @media (max-width: 720px) {
@@ -263,11 +263,11 @@
   padding: 10px 14px;
   margin-bottom: 16px;
   font-size: 13px;
-  color: var(--text-secondary, #d4d4d8);
+  color: var(--text-secondary, light-dark(var(--admin-text), #d4d4d8));
 }
 
 .restaurant-mgmt__reject-banner i {
-  color: var(--status-danger, #ef4444);
+  color: var(--status-danger, light-dark(var(--admin-accent-text), #ef4444));
   margin-top: 2px;
   flex-shrink: 0;
 }

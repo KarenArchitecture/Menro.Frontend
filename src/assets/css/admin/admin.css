@@ -50,8 +50,8 @@
   padding: 0;
   margin: 0;
   border-radius: 10px;
-  border: 1px solid var(--mh-border, rgba(255, 255, 255, 0.12));
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--mh-border, rgb(var(--admin-overlay-rgb) / 0.12));
+  background: rgb(var(--admin-overlay-rgb) / 0.05);
   color: var(--text-primary);
   cursor: pointer;
   transition:
@@ -72,7 +72,7 @@
 }
 .admin-pagination-label {
   font-size: 13px;
-  color: var(--text-muted, rgba(255, 255, 255, 0.55));
+  color: var(--text-muted, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -91,7 +91,7 @@
   border-radius: 10px;
   border: 1px solid #00000000;
   border-left: 1rem solid #00000000;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--admin-overlay-rgb) / 0.05);
   color: var(--text-primary);
   font-size: 0.95rem;
   cursor: pointer;
@@ -101,7 +101,7 @@
 }
 
 .admin-toolbar-group select option {
-  background-color: #1c1c1c;
+  background-color: light-dark(var(--admin-surface), #1c1c1c);
   color: var(--text-primary);
   padding: 8px 12px;
 }
@@ -123,8 +123,8 @@
 .submit-spinner {
   width: 14px;
   height: 14px;
-  border: 2px solid rgba(250, 250, 244, 0.35);
-  border-top-color: var(--auth-white);
+  border: 2px solid light-dark(rgb(20 24 31 / 0.35), rgba(250, 250, 244, 0.35));
+  border-top-color: currentColor;
   border-radius: 50%;
   animation: upf-spin 0.7s linear infinite;
 }
@@ -138,5 +138,20 @@
   }
   .admin-search-box .mh-input {
     min-width: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .dashboard-container .admin-toolbar-group {
+    flex-wrap: wrap;
+  }
+
+  .dashboard-container :is(.admin-search-box, .admin-toolbar-group select) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .dashboard-container .admin-search-box {
+    flex: 1 1 180px;
   }
 }

@@ -43,8 +43,8 @@
   max-width: 1200px;
   height: 92vh;
   max-height: 920px;
-  background: var(--surface-color, #1b1b1b);
-  border: 1px solid var(--border-color, #2f2f2f);
+  background: var(--surface-color, light-dark(var(--admin-surface), #1b1b1b));
+  border: 1px solid var(--border-color, light-dark(var(--admin-border), #2f2f2f));
   border-radius: 18px;
   display: flex;
   flex-direction: column;
@@ -62,7 +62,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 20px 24px;
-  border-bottom: 1px solid var(--border-color, #2f2f2f);
+  border-bottom: 1px solid var(--border-color, light-dark(var(--admin-border), #2f2f2f));
   flex-shrink: 0;
   background: linear-gradient(
     180deg,
@@ -104,7 +104,7 @@
   height: 34px;
   border-radius: 10px;
   background: rgba(245, 158, 11, 0.12);
-  color: var(--primary-color, #ff683c);
+  color: var(--admin-accent, #ff683c);
   font-size: 0.95rem;
 }
 
@@ -117,7 +117,7 @@
   border-radius: 10px;
   border: 1px solid transparent;
   background: transparent;
-  color: #9a9a9a;
+  color: light-dark(var(--admin-muted), #9a9a9a);
   cursor: pointer;
   transition:
     background 0.15s ease,
@@ -126,8 +126,8 @@
 }
 
 .admin-modal__header .btn-icon:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: #fafaf4;
+  background: rgb(var(--admin-overlay-rgb) / 0.06);
+  color: light-dark(var(--admin-text), #fafaf4);
   transform: rotate(90deg);
 }
 
@@ -147,11 +147,11 @@
   background: transparent;
 }
 .admin-modal__body::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgb(var(--admin-overlay-rgb) / 0.12);
   border-radius: 8px;
 }
 .admin-modal__body::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgb(var(--admin-overlay-rgb) / 0.2);
 }
 
 /* ---------- Shared: selectable "choice cards" (e.g. ad type picker) ---------- */

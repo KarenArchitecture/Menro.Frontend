@@ -1,8 +1,8 @@
 /* ---------- Tiptap content editor ---------- */
 .bpe__editor {
-  border: 1px solid var(--border-color, #2f2f2f);
+  border: 1px solid var(--border-color, light-dark(var(--admin-border), #2f2f2f));
   border-radius: 12px;
-  background: #191919;
+  background: light-dark(var(--admin-surface), #191919);
   /* overflow:hidden was removed on purpose. Any overflow value other than
      "visible" on an ancestor changes which box position:sticky resolves
      against - having it here silently broke the toolbar's sticky behavior
@@ -56,7 +56,7 @@
   inset: 28px;
   z-index: 1000;
   border-radius: 16px;
-  border: 1px solid var(--border-color, #2f2f2f);
+  border: 1px solid var(--border-color, light-dark(var(--admin-border), #2f2f2f));
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
   display: flex;
   flex-direction: column;
@@ -114,8 +114,8 @@
   flex-wrap: wrap;
   gap: 4px;
   padding: 10px;
-  border-bottom: 1px solid var(--border-color, #2f2f2f);
-  background: #191919;
+  border-bottom: 1px solid var(--border-color, light-dark(var(--admin-border), #2f2f2f));
+  background: light-dark(var(--admin-surface), #191919);
   position: sticky;
   /* If the admin panel has its own fixed/sticky top bar, bump this value up
      to sit just below it instead of overlapping it. */
@@ -148,7 +148,7 @@
   border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
-  color: #a3a3a3;
+  color: light-dark(var(--admin-muted), #a3a3a3);
   cursor: pointer;
   font-size: 1rem;
   transition:
@@ -156,12 +156,12 @@
     color 0.15s ease;
 }
 .bpe__editor-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text-primary, #eaeaea);
+  background: rgb(var(--admin-overlay-rgb) / 0.06);
+  color: var(--text-primary, light-dark(var(--admin-text), #eaeaea));
 }
 .bpe__editor-btn--active {
   background: rgba(245, 158, 11, 0.15);
-  color: var(--primary-color, #ff683c);
+  color: var(--admin-accent, #ff683c);
 }
 .bpe__editor-btn:disabled {
   opacity: 0.35;
@@ -171,22 +171,22 @@
 .bpe__editor-sep {
   width: 1px;
   height: 22px;
-  background: var(--border-color, #2f2f2f);
+  background: var(--border-color, light-dark(var(--admin-surface-raised), #2f2f2f));
   margin: 0 4px;
 }
 
 .bpe__editor-status {
   font-size: 0.85rem;
-  color: #888;
+  color: light-dark(var(--admin-muted), #888);
   padding: 0 6px;
   white-space: nowrap;
 }
 .bpe__editor-status--saved {
-  color: var(--status-active, #10b981);
+  color: var(--status-active, light-dark(var(--admin-success-text), #10b981));
   font-weight: 600;
 }
 .bpe__editor-btn--saved {
-  color: var(--status-active, #10b981);
+  color: var(--status-active, light-dark(var(--admin-success-text), #10b981));
   animation: bpe-save-pop 0.3s ease;
 }
 @keyframes bpe-save-pop {
@@ -201,14 +201,14 @@
   }
 }
 .bpe__editor-status--error {
-  color: #f87171;
+  color: light-dark(var(--admin-accent-text), #f87171);
   font-weight: 600;
 }
 
 .bpe__editor-loading {
   padding: 40px 20px;
   text-align: center;
-  color: #777;
+  color: light-dark(var(--admin-muted), #777);
   font-size: 1rem;
 }
 
@@ -229,13 +229,13 @@
   min-height: 340px;
   font-size: 1.1rem;
   line-height: 2;
-  color: var(--text-primary, #eaeaea);
+  color: var(--text-primary, light-dark(var(--admin-text), #eaeaea));
 }
 
 .bpe__editor-body .ProseMirror p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
   float: right;
-  color: #666;
+  color: light-dark(var(--admin-muted), #666);
   pointer-events: none;
   height: 0;
 }
@@ -267,12 +267,12 @@
   border-inline-start: 3px solid var(--primary-color, #ff683c);
   background: rgba(245, 158, 11, 0.06);
   border-radius: 0 8px 8px 0;
-  color: #d8d8d8;
+  color: light-dark(var(--admin-text), #d8d8d8);
   font-size: 1.08rem;
 }
 .bpe__editor-body .ProseMirror hr {
   border: none;
-  border-top: 1px dashed #3a3a3a;
+  border-top: 1px dashed light-dark(var(--admin-border), #3a3a3a);
   margin: 30px 0;
 }
 .bpe__editor-body .ProseMirror strong {
@@ -283,9 +283,9 @@
 /* container اصلی (details) */
 .bpe__editor-body .ProseMirror [data-type="details"] {
   margin: 20px 0;
-  border: 1px solid var(--border-color, #2f2f2f);
+  border: 1px solid var(--border-color, light-dark(var(--admin-border), #2f2f2f));
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgb(var(--admin-overlay-rgb) / 0.03);
   overflow: hidden;
   display: flex;
   flex-wrap: wrap;
@@ -305,7 +305,7 @@
   height: 28px;
   font-size: 1.3rem;
   cursor: pointer;
-  color: var(--primary-color, #ff683c);
+  color: var(--admin-accent, #ff683c);
   flex-shrink: 0;
   position: relative;
 }
@@ -326,7 +326,7 @@
 .bpe__editor-body .ProseMirror [data-type="detailsSummary"] {
   font-size: 1.2rem;
   font-weight: 700;
-  color: var(--text-primary, #eaeaea);
+  color: var(--text-primary, light-dark(var(--admin-text), #eaeaea));
   cursor: pointer;
   flex: 1;
 }
@@ -337,8 +337,8 @@
   margin: 0;
   padding: 14px 0 0;
   font-size: 1.02rem;
-  color: #cfcfcf;
-  border-top: 1px solid var(--border-color, #2f2f2f);
+  color: light-dark(var(--admin-text), #cfcfcf);
+  border-top: 1px solid var(--border-color, light-dark(var(--admin-border), #2f2f2f));
 }
 .bpe__editor-body .ProseMirror [data-type="detailsContent"] p {
   margin: 0 0 10px;

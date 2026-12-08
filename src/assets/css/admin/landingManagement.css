@@ -20,7 +20,7 @@
 }
 
 .landing-mgmt__info-banner i {
-  color: var(--accent, light-dark(var(--admin-accent-text), #f97316));
+  color: var(--accent, var(--menro-accent));
   margin-top: 3px;
   flex-shrink: 0;
 }
@@ -65,13 +65,13 @@
   padding: 16px 20px;
   border-radius: 12px;
   border: 1.5px dashed
-    color-mix(in srgb, var(--accent, #f97316) 55%, transparent);
+    color-mix(in srgb, var(--accent, var(--menro-accent)) 55%, transparent);
   background: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--accent, #f97316) 16%, transparent),
-    color-mix(in srgb, var(--accent, #f97316) 6%, transparent)
+    color-mix(in srgb, var(--accent, var(--menro-accent)) 16%, transparent),
+    color-mix(in srgb, var(--accent, var(--menro-accent)) 6%, transparent)
   );
-  color: var(--accent, #f97316);
+  color: var(--accent, var(--menro-accent));
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -86,11 +86,11 @@
 }
 
 .landing-mgmt__hero-image-upload-btn:hover {
-  border-color: var(--accent, #f97316);
+  border-color: var(--accent, var(--menro-accent));
   background: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--accent, #f97316) 24%, transparent),
-    color-mix(in srgb, var(--accent, #f97316) 10%, transparent)
+    color-mix(in srgb, var(--accent, var(--menro-accent)) 24%, transparent),
+    color-mix(in srgb, var(--accent, var(--menro-accent)) 10%, transparent)
   );
 }
 
@@ -112,7 +112,7 @@
 }
 
 .landing-mgmt__hero-image-remove i {
-  color: light-dark(var(--admin-accent-text), #ef4444);
+  color: light-dark(var(--admin-danger-text), #ef4444);
 }
 
 .landing-mgmt__hero-image-remove:hover {
@@ -150,7 +150,7 @@
 }
 
 .landing-mgmt__hero-image-window-label i {
-  color: var(--accent, light-dark(var(--admin-accent-text), #f97316));
+  color: var(--accent, var(--menro-accent));
   font-size: 12px;
 }
 
@@ -339,7 +339,7 @@
 }
 
 .landing-mgmt__save-status--error {
-  color: light-dark(var(--admin-accent-text), #ef4444);
+  color: light-dark(var(--admin-danger-text), #ef4444);
 }
 
 /* ----- Reasons cap hint ----- */
@@ -399,8 +399,8 @@
 }
 
 .landing-mgmt__icon-picker-item:hover {
-  border-color: color-mix(in srgb, var(--accent, #f97316) 55%, transparent);
-  background: color-mix(in srgb, var(--accent, #f97316) 12%, light-dark(var(--admin-surface), #16161c));
+  border-color: color-mix(in srgb, var(--accent, var(--menro-accent)) 55%, transparent);
+  background: color-mix(in srgb, var(--accent, var(--menro-accent)) 12%, light-dark(var(--admin-surface), #16161c));
 }
 
 .landing-mgmt__icon-picker-item:active {
@@ -408,9 +408,9 @@
 }
 
 .landing-mgmt__icon-picker-item.active {
-  border-color: var(--accent, #f97316);
-  background: color-mix(in srgb, var(--accent, #f97316) 20%, light-dark(var(--admin-surface), #16161c));
-  color: var(--accent, #f97316);
+  border-color: var(--accent, var(--menro-accent));
+  background: color-mix(in srgb, var(--accent, var(--menro-accent)) 20%, light-dark(var(--admin-surface), #16161c));
+  color: var(--accent, var(--menro-accent));
 }
 /* ============================================================================
    قرض گرفته بود و اینجا rename و برای #landing-management-view بازنویسی شده.

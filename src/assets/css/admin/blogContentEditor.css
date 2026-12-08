@@ -201,7 +201,7 @@
   }
 }
 .bpe__editor-status--error {
-  color: light-dark(var(--admin-accent-text), #f87171);
+  color: light-dark(var(--admin-danger-text), #f87171);
   font-weight: 600;
 }
 

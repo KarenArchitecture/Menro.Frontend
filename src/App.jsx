@@ -114,7 +114,14 @@ export default function App() {
       <Toaster
         position="top-center"
         containerStyle={{ zIndex: 2000 }}
-        toastOptions={{ style: { fontFamily: "Vazirmatn" } }}
+        toastOptions={{
+          style: {
+            fontFamily: "Vazirmatn",
+            background: "var(--t-surface)",
+            color: "var(--t-text)",
+            border: "1px solid var(--t-border)",
+          },
+        }}
       />
       <AdminNotificationProvider>
         <DrawerStateProvider>

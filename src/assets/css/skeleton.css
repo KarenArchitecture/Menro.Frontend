@@ -153,13 +153,6 @@
 
 /* ===== Shop page skeleton ===== */
 
-/* reserve-only banner block to prevent layout shift */
-.shop-banner-skeleton-reserve {
-    height: 207px;
-    min-height: 207px;
-    max-height: 207px;
-}
-
 /* reserve-only category blocks to keep real layout space */
 .shop-category-reserve {
     width: 100%;
@@ -259,13 +252,6 @@
 
 .menu-card.food-card-skeleton .menu-card__footer {
     justify-content: center;
-}
-
-/* exact reserved heights for shop layout */
-.shop-banner-skeleton-reserve {
-    height: 207px;
-    min-height: 207px;
-    max-height: 207px;
 }
 
 .category-wrap--skeleton {

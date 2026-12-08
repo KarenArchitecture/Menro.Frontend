@@ -25,6 +25,8 @@
     --osm-cream: #FAFAF4;   /* every near-white color */
     --osm-orange: #FF683C;  /* brand orange */
     --osm-green: #55D67B;   /* discount */
+    --osm-rule: rgba(250, 250, 244, 0.08);
+    --osm-on-accent: #FAFAF4;
 }
 
 
@@ -273,8 +275,8 @@
     background-color: var(--osm-surface);
     background-repeat: no-repeat;
     background-image:
-        linear-gradient(var(--osm-surface) 30%, rgba(20, 25, 33, 0)),
-        linear-gradient(rgba(20, 25, 33, 0), var(--osm-surface) 70%),
+        linear-gradient(var(--osm-surface) 30%, transparent),
+        linear-gradient(transparent, var(--osm-surface) 70%),
         radial-gradient(farthest-side at 50% 0, rgba(255, 104, 60, 0.28), rgba(255, 104, 60, 0)),
         radial-gradient(farthest-side at 50% 100%, rgba(255, 104, 60, 0.28), rgba(255, 104, 60, 0));
     background-position: center top, center bottom, center top, center bottom;
@@ -391,7 +393,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
-    border-top: 1px solid rgba(250, 250, 244, 0.08);
+    border-top: 1px solid var(--osm-rule);
     font-size: 12px;
     font-weight: 600;
 }
@@ -442,7 +444,7 @@
     border: none;
     border-radius: 1.2rem;
     background: var(--osm-orange);
-    color: var(--osm-cream);
+    color: var(--osm-on-accent);
     font-size: 1.6rem;
     font-weight: 700;
     cursor: pointer;
@@ -492,4 +494,12 @@
     100% {
         transform: translateX(var(--marquee-distance));
     }
+}
+
+html.theme-light .order-success-modal-root {
+    --osm-surface: var(--t-surface);
+    --osm-cream: var(--t-text);
+    --osm-green: #126444;
+    --osm-rule: var(--t-hairline);
+    --osm-on-accent: #14181f;
 }

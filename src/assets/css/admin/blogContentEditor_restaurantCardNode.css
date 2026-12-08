@@ -179,6 +179,6 @@
 
 .bpe__restaurant-card-refresh-error {
   padding: 0 16px 14px;
-  color: light-dark(var(--admin-accent-text), #f87171);
+  color: light-dark(var(--admin-danger-text), #f87171);
   font-size: 0.8rem;
 }

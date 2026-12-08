@@ -214,5 +214,5 @@
   line-height: 1.8;
 }
 .theme-picker__message--error {
-  color: light-dark(var(--admin-accent-text), #ef7777);
+  color: light-dark(var(--admin-danger-text), #ef7777);
 }

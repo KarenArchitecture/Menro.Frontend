@@ -2025,15 +2025,28 @@ html[data-restaurant-theme-active="true"] .bottom-modal .variant-pill {
   box-shadow: inset 0 0 0 1px var(--rt-border);
 }
 
-/* Skeletons should not flash an unrelated dark background during data load. */
-html[data-restaurant-theme-active="true"] .menu-card.food-card-skeleton,
-html[data-restaurant-theme-active="true"] .shop-banner-skeleton-reserve {
+html[data-restaurant-theme-active="true"] .menu-card.food-card-skeleton {
   background: linear-gradient(135deg, var(--rt-card-start), var(--rt-card-end));
 }
 
-html[data-restaurant-theme-active="true"] .shop-category-reserve,
-html[data-restaurant-theme-active="true"] .menu_nav--skeleton {
+html[data-restaurant-theme-active="true"] :is(.category-wrap--skeleton, .category-sidebar-vertical--skeleton) {
   background: var(--rt-bar-bg);
+}
+
+html[data-restaurant-theme-active="true"] :is(.shop-food-row-skeleton, .menu_nav--skeleton) .skeleton-shimmer {
+  background: color-mix(in srgb, var(--rt-surface), var(--rt-text) 12%);
+}
+
+html[data-restaurant-theme-active="true"] :is(.shop-food-row-skeleton, .menu_nav--skeleton) .skeleton-shimmer::after {
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--rt-text) 14%, transparent), transparent);
+}
+
+html.theme-light:not([data-restaurant-theme-active="true"]) :is(.shop-food-row-skeleton, .menu_nav--skeleton) .skeleton-shimmer {
+  background: color-mix(in srgb, var(--t-surface), var(--t-text) 9%);
+}
+
+html.theme-light:not([data-restaurant-theme-active="true"]) :is(.shop-food-row-skeleton, .menu_nav--skeleton) .skeleton-shimmer::after {
+  background: linear-gradient(90deg, transparent, var(--t-hairline), transparent);
 }
 
 /* Fallback for custom SVG files that are displayed as images instead of

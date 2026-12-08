@@ -267,7 +267,7 @@
 }
 
 .restaurant-mgmt__reject-banner i {
-  color: var(--status-danger, light-dark(var(--admin-accent-text), #ef4444));
+  color: var(--status-danger, light-dark(var(--admin-danger-text), #ef4444));
   margin-top: 2px;
   flex-shrink: 0;
 }

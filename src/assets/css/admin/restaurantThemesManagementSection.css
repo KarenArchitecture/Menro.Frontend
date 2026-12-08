@@ -87,7 +87,7 @@
 }
 
 .rta-stat__icon--inactive {
-  color: light-dark(var(--admin-accent-text), #fbbf24);
+  color: light-dark(var(--admin-warning-text), #fbbf24);
   background: rgba(251, 191, 36, 0.13);
 }
 
@@ -205,7 +205,7 @@
 }
 
 .rta-state--error > i {
-  color: light-dark(var(--admin-accent-text), #f87171);
+  color: light-dark(var(--admin-danger-text), #f87171);
 }
 
 .rta-state--error > span {

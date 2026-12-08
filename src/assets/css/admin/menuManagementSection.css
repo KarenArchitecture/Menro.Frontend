@@ -157,7 +157,7 @@
   border: 1.5px dashed #ff683c;
   border-radius: 10px;
   background: rgba(245, 166, 35, 0.08);
-  color: light-dark(var(--admin-accent-text), #ff683c);
+  color: var(--menro-accent);
   font-size: 14px;
   cursor: pointer;
   transition: background 0.2s;

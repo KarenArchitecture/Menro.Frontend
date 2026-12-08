@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useLayoutEffect } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import usePageStyles from "../hooks/usePageStyles";
@@ -16,15 +16,35 @@ import {
   getRestaurantMenuBySlug,
 } from "../api/restaurants";
 import { getRestaurantCategoriesBySlug } from "../api/foodCategories";
-import { CartProvider, useCart } from "../components/shop/CartContext";
+import { useCart } from "../components/shop/CartContext";
 import { applyTheme } from "../Themes/restaurantThemes";
 import {
-  ShopBannerSkeleton,
   CategoryBarSkeleton,
   ShopMenuSkeleton,
 } from "../components/shop/ShopSkeletons";
 
-function RestaurantContent() {
+function RestaurantLoading() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      style={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        minHeight: "100dvh",
+        padding: 24,
+        backgroundColor: "var(--t-bg, #0c0f14)",
+        color: "var(--t-text, #fafaf4)",
+        fontSize: 14,
+      }}
+    >
+      در حال آماده‌سازی صفحه رستوران...
+    </div>
+  );
+}
+
+function RestaurantContent({ banner, bannerLoading, bannerError }) {
   const navigate = useNavigate();
   const { slug } = useParams();
   const cart = useCart();
@@ -81,11 +101,6 @@ function RestaurantContent() {
     return res.json();
   };
 
-  const {
-    data: banner,
-    isLoading: bannerLoading,
-    isError: bannerError,
-  } = useQuery(restaurantBannerQuery(slug));
   useDocumentTitle(banner?.name || location.state?.restaurantName || "رستوران");
 
   const { data: categories = [] } = useQuery({
@@ -143,7 +158,7 @@ function RestaurantContent() {
       document.body.classList.remove("has-checkout");
     };
   }, [cart.count]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement;
     const hasCustomRestaurantTheme = Boolean(banner?.theme);
 
@@ -188,24 +203,21 @@ function RestaurantContent() {
   }, []);
 
   if (bannerError) return <div>Error loading restaurant data</div>;
+  if (bannerLoading) return <RestaurantLoading />;
 
   return (
     <div>
-      {bannerLoading ? (
-        <ShopBannerSkeleton />
-      ) : (
-        <ShopBanner
-          banner={banner}
-          searchValue={searchQuery}
-          onSearchChange={handleRestaurantSearch}
-          onSearchSubmit={handleRestaurantSearch}
-          onReorderClick={() => setFrequentOpen(true)}
-        />
-      )}
+      <ShopBanner
+        banner={banner}
+        searchValue={searchQuery}
+        onSearchChange={handleRestaurantSearch}
+        onSearchSubmit={handleRestaurantSearch}
+        onReorderClick={() => setFrequentOpen(true)}
+      />
 
       <div id="shop-menu-top" className="res-menu-wrapper">
         {menuLoading ? (
-          <CategoryBarSkeleton count={5} />
+          <CategoryBarSkeleton />
         ) : !menuError && categories.length > 0 ? (
           <FoodCategoryList
             categories={categoriesWithAll}
@@ -277,7 +289,9 @@ function RestaurantContent() {
 }
 
 function RestaurantPage() {
+  const { slug } = useParams();
   const stylesReady = usePageStyles("/shop.css");
+  const bannerQuery = useQuery(restaurantBannerQuery(slug));
 
   // Mark the public shop route. Theme isolation is enabled separately only
   // after RestaurantContent confirms that a custom theme was assigned.
@@ -293,27 +307,16 @@ function RestaurantPage() {
   // Do not mount unstyled restaurant markup: shop.css is loaded dynamically.
   // This minimal placeholder is styled inline, so even the first paint is stable.
   if (!stylesReady) {
-    return (
-      <div
-        role="status"
-        aria-live="polite"
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          minHeight: "100dvh",
-          padding: 24,
-          backgroundColor: "var(--t-bg, #0c0f14)",
-          color: "var(--t-text, #fafaf4)",
-          fontSize: 14,
-        }}
-      >
-        در حال آماده‌سازی صفحه رستوران...
-      </div>
-    );
+    return <RestaurantLoading />;
   }
 
-  return <RestaurantContent />; // CartProvider now lives in App.jsx
+  return (
+    <RestaurantContent
+      banner={bannerQuery.data}
+      bannerLoading={bannerQuery.isLoading}
+      bannerError={bannerQuery.isLoadingError}
+    />
+  );
 }
 
 export default RestaurantPage;

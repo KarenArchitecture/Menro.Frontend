@@ -97,7 +97,7 @@
   border: 1.5px dashed #ff683c;
   border-radius: 10px;
   background: rgba(245, 166, 35, 0.08);
-  color: light-dark(var(--admin-accent-text), #ff683c);
+  color: var(--menro-accent);
   font-size: 14px;
   cursor: pointer;
   transition: background 0.2s;
@@ -260,7 +260,7 @@ input {
   border-radius: 8px;
   background: rgba(245, 166, 35, 0.1);
   border: 1px solid rgba(245, 166, 35, 0.3);
-  color: light-dark(var(--admin-accent-text), #ff683c);
+  color: var(--menro-accent);
   font-size: 13px;
 }
 
@@ -281,7 +281,7 @@ input {
   font-size: 13px;
 }
 #food-modal .discount-preview strong {
-  color: light-dark(var(--admin-accent-text), #ff683c);
+  color: var(--menro-accent);
   font-size: 15px;
 }
 #food-modal .discount-row input[type="text"] {

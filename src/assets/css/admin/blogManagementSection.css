@@ -350,7 +350,7 @@ ul {
   background: rgb(var(--admin-overlay-rgb) / 0.12);
 }
 #blog-management-view .btn-icon.btn-danger {
-  color: light-dark(var(--admin-accent-text), #ef4444);
+  color: light-dark(var(--admin-danger-text), #ef4444);
 }
 #blog-management-view .btn-icon.btn-danger:hover {
   background: rgba(239, 68, 68, 0.15);
@@ -394,7 +394,7 @@ ul {
 }
 
 #blog-management-view .form-error {
-  color: light-dark(var(--admin-accent-text), #f87171);
+  color: light-dark(var(--admin-danger-text), #f87171);
   font-size: 13px;
   margin-top: 4px;
 }
@@ -905,6 +905,6 @@ ul {
 }
 
 .blog-mgmt__author-me {
-  color: var(--accent-color, light-dark(var(--admin-accent-text), #f0a833)); /* رنگ accent سایتت رو جایگزین کن */
+  color: var(--accent-color, var(--menro-accent));
   font-weight: 600;
 }

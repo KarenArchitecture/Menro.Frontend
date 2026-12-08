@@ -682,7 +682,7 @@
 }
 
 .btn-icon.btn-danger {
-  color: light-dark(var(--admin-accent-text), #ef4444);
+  color: light-dark(var(--admin-danger-text), #ef4444);
 }
 
 .btn-icon.btn-danger:hover {
@@ -774,7 +774,7 @@ textarea {
 
 .form-error {
   margin-top: 4px;
-  color: light-dark(var(--admin-accent-text), #f87171);
+  color: light-dark(var(--admin-danger-text), #f87171);
   font-size: 13px;
 }
 
@@ -997,7 +997,7 @@ table td {
 
 .badge-warning {
   background: rgba(245, 158, 11, 0.15);
-  color: light-dark(var(--admin-accent-text), #ff683c);
+  color: var(--menro-accent);
 }
 
 
@@ -1259,7 +1259,7 @@ table td {
   border: none;
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.7);
-  color: light-dark(var(--admin-accent-text), #ff4d4d);
+  color: light-dark(var(--admin-danger-text), #ff4d4d);
   opacity: 0;
   cursor: pointer;
   transition:
@@ -1591,7 +1591,7 @@ table td {
 }
 
 .order-price {
-  color: light-dark(var(--admin-accent-text), #ff683c);
+  color: var(--menro-accent);
   font-weight: 700;
 }
 
@@ -1632,7 +1632,7 @@ table td {
 .status-pending {
   border-color: rgba(249, 115, 22, 0.35);
   background: rgba(249, 115, 22, 0.18);
-  color: light-dark(var(--admin-accent-text), #f97316);
+  color: var(--menro-accent);
 }
 
 .order-bar.status-pending .status-pill {
@@ -1677,7 +1677,7 @@ table td {
 .status-rejected {
   border-color: rgba(239, 68, 68, 0.35);
   background: rgba(239, 68, 68, 0.16);
-  color: light-dark(var(--admin-accent-text), #ef4444);
+  color: light-dark(var(--admin-danger-text), #ef4444);
 }
 
 /* --- جستجوی زنده (dropdown) --- */
@@ -2032,7 +2032,7 @@ table td {
 }
 
 #categories-view .form-error {
-  color: light-dark(var(--admin-accent-text), #ff4d4f);
+  color: light-dark(var(--admin-danger-text), #ff4d4f);
   font-size: 0.85rem;
   line-height: 1.45;
 }
@@ -2122,7 +2122,7 @@ table td {
 
 .category-settings-item .badge-warning {
   background: rgba(245, 158, 11, 0.25);
-  color: light-dark(var(--admin-accent-text), #fbbf24);
+  color: light-dark(var(--admin-warning-text), #fbbf24);
 }
 
 .category-settings-item .actions {
@@ -2348,7 +2348,7 @@ table td {
 }
 
 .youtube-icon {
-  color: light-dark(var(--admin-accent-text), #ff0000);
+  color: light-dark(var(--admin-danger-text), #ff0000);
   font-size: 1.5rem;
 }
 
@@ -2812,7 +2812,7 @@ table td {
 }
 
 #ads-settings-view .field-error {
-  color: light-dark(var(--admin-accent-text), #f97373);
+  color: light-dark(var(--admin-danger-text), #f97373);
 }
 
 #ads-settings-view .field-success {
@@ -2822,7 +2822,7 @@ table td {
 /* --- مودال درخواست تبلیغ --- */
 #ad-request-modal .ad-reject-error {
   margin-top: 6px;
-  color: light-dark(var(--admin-accent-text), #f97373);
+  color: light-dark(var(--admin-danger-text), #f97373);
   font-size: 0.85rem;
 }
 
@@ -2908,7 +2908,7 @@ table td {
 /* --- مودال بررسی رستوران --- */
 #restaurant-review-modal .restaurant-reject-error {
   margin-top: 6px;
-  color: light-dark(var(--admin-accent-text), #f97373);
+  color: light-dark(var(--admin-danger-text), #f97373);
   font-size: 0.85rem;
 }
 

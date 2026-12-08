@@ -181,7 +181,7 @@
 /* --- ads-mgmt__price (was order-price) --- */
 .ads-mgmt .ads-mgmt__price {
   font-weight: 700;
-  color: light-dark(var(--admin-accent-text), #ff683c); /* amber for money */
+  color: var(--menro-accent); /* amber for money */
 }
 
 /* --- ads-mgmt__currency (was order-price .currency) --- */
@@ -212,7 +212,7 @@
 
 /* --- ads-mgmt__status--pending (was status-pending, pill variant) --- */
 .ads-mgmt .ads-mgmt__status--pending {
-  color: light-dark(var(--admin-accent-text), #f97316); /* orange */
+  color: var(--menro-accent); /* orange */
   background: rgba(249, 115, 22, 0.18);
   border-color: rgba(249, 115, 22, 0.35);
 }

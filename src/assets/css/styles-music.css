@@ -610,26 +610,32 @@ html[data-restaurant-music="true"] .music-modal__backdrop {
 }
 
 html[data-restaurant-music="true"] .music-sheet {
-  background: var(--rt-bg, #10151b);
-  color: var(--rt-text, #fafaf4);
-  border-color: var(--rt-border, #1b2026);
+  background: var(--rt-bg, light-dark(var(--t-bg), #10151b));
+  color: var(--rt-text, var(--t-text));
+  border-color: var(--rt-border, light-dark(var(--t-border), #1b2026));
 }
 
 html[data-restaurant-music="true"] .music-sheet__header {
-  background: color-mix(in srgb, var(--rt-bar-bg, #10151b) 96%, transparent);
-  border-bottom-color: var(--rt-border, #1b2026);
+  background: color-mix(in srgb, var(--rt-bar-bg, light-dark(var(--t-surface), #10151b)) 96%, transparent);
+  border-bottom-color: var(--rt-border, light-dark(var(--t-border), #1b2026));
 }
 
 html[data-restaurant-music="true"] .music-sheet__alert--info {
-  color: var(--rt-text, #fafaf4);
+  background: var(--rt-surface, light-dark(var(--t-surface), #161a21));
+  color: var(--rt-text, var(--t-text));
 }
 
-/* This success modal is shared by checkout and music; keep overrides
-   scoped so a restaurant's palette never affects the rest of Menro. */
+html.theme-light .music-sheet__alert--danger {
+  background: #fff1f2;
+  color: #a52232;
+}
+
+/* Keep the restaurant palette on music confirmations. */
 html[data-restaurant-music="true"] .order-success-modal-root {
-  --osm-surface: var(--rt-surface, #141921);
-  --osm-cream: var(--rt-text, #fafaf4);
-  --osm-orange: var(--rt-primary, #ff683c);
+  --osm-surface: var(--rt-surface, light-dark(var(--t-surface), #141921));
+  --osm-cream: var(--rt-text, var(--t-text));
+  --osm-orange: var(--rt-primary, var(--menro-accent));
+  --osm-on-accent: var(--rt-on-primary, light-dark(#14181f, #fafaf4));
 }
 
 html[data-restaurant-music="true"] .music-page__state {

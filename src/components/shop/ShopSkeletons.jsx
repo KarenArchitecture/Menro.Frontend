@@ -1,12 +1,6 @@
 import React from "react";
 import "../../assets/css/skeleton.css";
 
-export function ShopBannerSkeleton() {
-  return (
-    <section className="banner shop-banner-skeleton-reserve" aria-hidden="true" />
-  );
-}
-
 export function CategoryBarSkeleton() {
   return (
     <>

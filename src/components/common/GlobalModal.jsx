@@ -33,18 +33,18 @@ export function ModalProvider({ children }) {
         >
           <div
             style={{
-              background: "#222",
+              background: "var(--t-surface)",
               padding: "24px",
               borderRadius: "8px",
               width: "320px",
-              border: "1px solid #444",
+              border: "1px solid var(--t-border)",
               textAlign: "center",
             }}
           >
             <h4
               style={{
                 margin: "0 0 16px 0",
-                color: "#fafaf4",
+                color: "var(--t-text)",
               }}
             >
               {modal.title}
@@ -52,7 +52,7 @@ export function ModalProvider({ children }) {
 
             <p
               style={{
-                color: "#ccc",
+                color: "var(--t-text)",
                 marginBottom: "24px",
                 fontSize: "14px",
               }}

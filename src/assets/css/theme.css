@@ -45,6 +45,8 @@
    Light values come from the light screenshots.
    ===================================================== */
 :root {
+  --menro-accent: #FF683C;
+  --menro-accent-hover: #E2582F;
   --t-icon-filter: none;
   --t-bg: #0c0f14;
   --t-surface: #13171e;
@@ -63,7 +65,7 @@ html.theme-dark {
 html.theme-light {
   color-scheme: light;
 
-  --t-bg: #ededed; /* page background */
+  --t-bg: #EBEBEB; /* page background */
   --t-surface: #fafafa; /* cards, bars, inputs */
   --t-border: #d3d6db; /* 1px outlines (buttons, pills) */
   --t-hairline: rgba(12, 15, 20, 0.08); /* dividers */
@@ -972,8 +974,6 @@ html.theme-light .profile-logout-btn {
   color: var(--t-text);
 }
 
-html.theme-light .profile-logout-btn svg,
-html.theme-light .profile-logout-btn img,
 html.theme-light .profile-avatar__edit svg,
 html.theme-light .profile-avatar__edit img,
 html.theme-light .profile-avatar__placeholder img {

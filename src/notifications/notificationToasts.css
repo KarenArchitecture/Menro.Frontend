@@ -8,8 +8,9 @@
   gap: 8px;
 }
 .admin-toast {
-  background: #fafaf4;
-  border: 1px solid #ddd;
+  background: var(--t-surface);
+  border: 1px solid var(--t-border);
+  color: var(--t-text);
   border-radius: 10px;
   padding: 12px 14px;
   min-width: 270px;
@@ -23,6 +24,18 @@
   display: flex;
   gap: 8px;
 }
-.admin-toast__primary {
+.admin-toast__actions button {
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--t-border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.admin-toast__actions .admin-toast__primary {
+  background: var(--menro-accent);
+  color: #14181f;
   font-weight: 600;
 }

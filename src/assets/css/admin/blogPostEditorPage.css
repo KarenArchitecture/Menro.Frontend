@@ -259,7 +259,7 @@
 }
 
 .bpe__error {
-  color: light-dark(var(--admin-accent-text), #f87171);
+  color: light-dark(var(--admin-danger-text), #f87171);
   font-size: 0.8rem;
 }
 

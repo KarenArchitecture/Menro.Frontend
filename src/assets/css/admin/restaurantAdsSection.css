@@ -129,7 +129,7 @@
 
 .rad-type-badge--banner {
   background: rgba(245, 158, 11, 0.15);
-  color: light-dark(var(--admin-accent-text), #ff683c);
+  color: var(--menro-accent);
 }
 
 .rad-active-card__text {
@@ -267,7 +267,7 @@
   align-items: flex-start;
   gap: 8px;
   font-size: 0.85rem;
-  color: light-dark(var(--admin-accent-text), #f87171);
+  color: light-dark(var(--admin-danger-text), #f87171);
   background: rgba(239, 68, 68, 0.1);
   border: 1px solid rgba(239, 68, 68, 0.25);
   border-radius: 8px;

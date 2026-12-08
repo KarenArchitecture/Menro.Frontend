@@ -157,7 +157,7 @@
 }
 
 .rtab-delete-btn:hover {
-  color: light-dark(var(--admin-accent-text), #ef4444);
+  color: light-dark(var(--admin-danger-text), #ef4444);
 }
 
 /* ---------- Adding / editing state (input mode) ---------- */

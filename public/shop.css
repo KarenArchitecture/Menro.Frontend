@@ -46,6 +46,37 @@
   --rt-search-bg: #0c0f14; /* banner search bar */
   --rt-search-text: #a5adc0; /* banner search text + placeholder */
   --rt-search-border: transparent; /* banner search outline */
+
+  /* Per-component defaults preserve the pre-theme public shop palette.
+     RestaurantTheme maps these to semantic theme tokens only when assigned. */
+  --rt-rating-color: #bbb;
+  --rt-search-placeholder: #8b93a7;
+  --rt-category-color: #ccc;
+  --rt-category-active: #ff7a32;
+  --rt-menu-nav-hover: #2b3139;
+  --rt-seeall-surface: #1a1f26;
+  --rt-vaction-surface: #1f242b;
+  --rt-pill-border: rgba(255, 255, 255, 0.04);
+  --rt-menu-add-bg: #ff6b35;
+  --rt-menu-add-hover-bg: #e65d2d;
+  --rt-menu-qty-bg: #ff623d;
+  --rt-menu-card-qty-bg: #fafaf4;
+  --rt-menu-card-qty-text: #111;
+  --rt-modal-hero-bg: #101317;
+  --rt-variant-surface: #11161c;
+  --rt-variant-text: #e7eaee;
+  --rt-detail-qty-bg: #ff6a3d;
+  --rt-detail-qty-display-bg: #f3f5f7;
+  --rt-detail-qty-display-text: #0b1015;
+  --rt-addon-muted: #6b7686;
+  --rt-addon-qty-muted: #4a5568;
+  --rt-combo-header-button-bg: #13171e;
+  --rt-checkout-bg: #0f1318;
+  --rt-checkout-meta: #aeaeae;
+  --rt-bottom-nav-bg: #13171e;
+  --rt-nav-inactive: #ccc;
+  --rt-nav-active: #f89c0e;
+  --rt-category-border: #fafaf410;
 }
 
 body.has-checkout {
@@ -294,7 +325,7 @@ footer,
   align-items: center;
   justify-content: center;
   gap: 0.25rem;
-  color: var(--rt-text-muted);
+  color: var(--rt-rating-color);
   font-size: 0.85rem;
 }
 
@@ -336,7 +367,7 @@ footer,
 }
 
 .search-bar--hero input::placeholder {
-  color: var(--rt-search-text);
+  color: var(--rt-search-placeholder);
 }
 
 .search-bar--hero .search-icon {
@@ -397,8 +428,8 @@ footer,
   top: var(--shop-navbar-h);
   z-index: 1000;
   background: var(--rt-bar-bg);
-  border-top: solid 1px var(--rt-border);
-  border-bottom: solid 1px var(--rt-border);
+  border-top: solid 1px var(--rt-category-border);
+  border-bottom: solid 1px var(--rt-category-border);
 }
 
 .category-bar {
@@ -424,7 +455,7 @@ footer,
   background: transparent;
   border: none;
   border-radius: 1.6rem;
-  color: var(--rt-text-muted);
+  color: var(--rt-category-color);
   cursor: pointer;
   white-space: nowrap;
   transition: all 0.25s ease;
@@ -449,9 +480,9 @@ footer,
 
 /* active: orange pill, white icon and text */
 .category-btn.active {
-  background: var(--rt-primary);
+  background: var(--rt-category-active);
   color: var(--rt-on-primary);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--rt-primary) 45%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--rt-category-active) 45%, transparent);
 }
 
 .category-btn.active svg path {
@@ -579,7 +610,7 @@ footer,
 }
 
 .menu_nav-btn:hover {
-  background: color-mix(in srgb, var(--rt-surface), var(--rt-text) 10%);
+  background: var(--rt-menu-nav-hover);
 }
 
 .menu_nav-btn .arrow {
@@ -642,7 +673,7 @@ footer,
   justify-content: center;
   width: 15rem;
   height: 25rem;
-  background: var(--rt-surface);
+  background: var(--rt-seeall-surface);
   border: 0;
   border-radius: 2rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -699,8 +730,8 @@ footer,
   min-width: 0;
   height: 4.2rem;
   padding: 0 1.2rem;
-  background: var(--rt-surface);
-  border: 1px solid var(--rt-border);
+  background: var(--rt-vaction-surface);
+  border: 1px solid var(--rt-pill-border);
   border-radius: 10px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
   color: var(--rt-text);
@@ -917,7 +948,7 @@ footer,
   justify-content: center;
   width: 117px;
   height: 28px;
-  background: var(--rt-primary);
+  background: var(--rt-menu-add-bg);
   border: none;
   border-radius: 10px;
   outline: none;
@@ -930,8 +961,9 @@ footer,
 }
 
 .menu-card__addBtn:hover {
-  filter: brightness(0.9);
-}
+  filter: none;
+
+  background: var(--rt-menu-add-hover-bg);}
 
 /* quantity control: [-] [n] [+] */
 .menu-card__qtyGroup {
@@ -944,7 +976,7 @@ footer,
 .menu-card__qtyBtn {
   width: 35px;
   height: 28px;
-  background-color: var(--rt-primary);
+  background-color: var(--rt-menu-qty-bg);
   border: none;
   border-radius: 10px;
   color: var(--rt-on-primary);
@@ -959,9 +991,9 @@ footer,
   justify-content: center;
   width: 35px;
   height: 28px;
-  background-color: var(--rt-text);
+  background-color: var(--rt-menu-card-qty-bg);
   border-radius: 10px;
-  color: var(--rt-bg);
+  color: var(--rt-menu-card-qty-text);
   font-size: 13px;
   font-weight: 800;
 }
@@ -1041,7 +1073,7 @@ footer,
   display: block;
   width: 100%;
   height: 38vh;
-  background-color: var(--rt-surface);
+  background-color: var(--rt-modal-hero-bg);
   background-repeat: no-repeat;
   object-fit: cover;
   opacity: 0;
@@ -1202,11 +1234,11 @@ footer,
   width: 165px;
   height: 44px;
   padding: 12px 16px;
-  background: var(--rt-surface);
+  background: var(--rt-variant-surface);
   border: 0;
   border-radius: 16px;
-  box-shadow: inset 0 0 0 1px var(--rt-border);
-  color: var(--rt-text);
+  box-shadow: inset 0 0 0 1px var(--rt-pill-border);
+  color: var(--rt-variant-text);
 }
 
 .variant-name {
@@ -1240,10 +1272,10 @@ footer,
   width: 50px;
   height: 44px;
   padding: 0 14px;
-  background: var(--rt-primary);
+  background: var(--rt-detail-qty-bg);
   border: 0;
   border-radius: 10px;
-  box-shadow: 0 4px 10px color-mix(in srgb, var(--rt-primary) 30%, transparent);
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--rt-detail-qty-bg) 30%, transparent);
   color: var(--rt-on-primary);
   font-size: 20px;
   font-weight: 800;
@@ -1257,9 +1289,9 @@ footer,
   width: 50px;
   height: 44px;
   padding: 0 12px;
-  background: var(--rt-text);
+  background: var(--rt-detail-qty-display-bg);
   border-radius: 10px;
-  color: var(--rt-bg);
+  color: var(--rt-detail-qty-display-text);
   font-weight: 800;
 }
 
@@ -1276,10 +1308,10 @@ footer,
   height: 44px;
   margin: auto;
   padding: 10px 14px;
-  background: var(--rt-surface);
+  background: var(--rt-variant-surface);
   border-radius: 14px;
-  box-shadow: inset 0 0 0 1px var(--rt-border);
-  color: var(--rt-text);
+  box-shadow: inset 0 0 0 1px var(--rt-pill-border);
+  color: var(--rt-variant-text);
 }
 
 .addons-list {
@@ -1316,21 +1348,21 @@ footer,
 
 /* quantity 0 -> dim gray text; quantity above 0 -> white text (no background) */
 .addon-name {
-  color: var(--rt-text-muted);
+  color: var(--rt-addon-muted);
   font-size: 12px;
   font-weight: 600;
   transition: color 0.2s;
 }
 
 .addon-amount {
-  color: var(--rt-text-muted);
+  color: var(--rt-addon-muted);
   font-size: 10px;
   font-weight: 700;
   transition: color 0.2s;
 }
 
 .addon-currency {
-  color: var(--rt-text-muted);
+  color: var(--rt-addon-muted);
   font-size: 10px;
   font-weight: 700;
   transition: color 0.2s;
@@ -1351,7 +1383,7 @@ footer,
   align-items: center;
   width: 110px;
   height: 38px;
-  background: var(--rt-surface);
+  background: var(--rt-variant-surface);
   border-radius: 10px;
   overflow-x: auto;
   scroll-behavior: smooth;
@@ -1372,7 +1404,7 @@ footer,
   height: 100%;
   background: transparent;
   border: none;
-  color: var(--rt-text-muted);
+  color: var(--rt-addon-qty-muted);
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -1385,11 +1417,12 @@ footer,
 .addon-qty-item.active-0,
 .addon-qty-item.active-n {
   border-radius: 10px;
-}
+
+  background: var(--rt-detail-qty-bg);}
 
 .addon-qty-item.active-0 {
-  background: var(--rt-text);
-  color: var(--rt-bg);
+  background: var(--rt-detail-qty-display-bg);
+  color: var(--rt-detail-qty-display-text);
 }
 
 .addon-qty-item.active-n {
@@ -1433,7 +1466,7 @@ footer,
   justify-content: center;
   gap: 8px;
   padding: 0.6rem 1.2rem;
-  background-color: var(--rt-surface) !important;
+  background-color: var(--rt-combo-header-button-bg) !important;
   border-radius: 1rem;
   color: var(--rt-text);
   font-size: 1.2rem;
@@ -1510,7 +1543,7 @@ footer,
   z-index: 2500;
   height: var(--checkout-bar-h);
   padding: 10px 12px max(12px, env(safe-area-inset-bottom));
-  background: var(--rt-bar-bg);
+  background: var(--rt-checkout-bg);
   box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
   pointer-events: none; /* only the inner box is clickable */
 }
@@ -1533,7 +1566,7 @@ footer,
   display: flex;
   flex-direction: column;
   gap: 6px;
-  color: var(--rt-text-muted);
+  color: var(--rt-checkout-meta);
 }
 
 .checkout-bar__count {
@@ -1605,7 +1638,7 @@ footer,
   width: 100%;
   height: 5rem;
   padding: 0 1rem;
-  background-color: var(--rt-bar-bg);
+  background-color: var(--rt-bottom-nav-bg);
   box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.5);
   transform: translateY(0);
   transition: transform 0.3s ease;
@@ -1639,12 +1672,12 @@ footer,
   flex-direction: row;
   align-items: center;
   gap: 8px;
-  color: var(--rt-text-muted);
+  color: var(--rt-nav-inactive);
   text-decoration: none;
 }
 
 .nav-item.active {
-  color: var(--rt-primary);
+  color: var(--rt-nav-active);
 }
 
 .nav-icon {
@@ -1735,6 +1768,37 @@ html[data-restaurant-theme-active="true"] {
   --t-text-dim: var(--rt-text-muted);
   --t-border: var(--rt-border);
   --t-hairline: var(--rt-border);
+
+  /* Component-level mappings keep custom themes cohesive without changing
+     the legacy per-component colours when no RestaurantTheme is selected. */
+  --rt-rating-color: var(--rt-text-muted);
+  --rt-search-placeholder: var(--rt-search-text);
+  --rt-category-color: var(--rt-text-muted);
+  --rt-category-active: var(--rt-primary);
+  --rt-menu-nav-hover: color-mix(in srgb, var(--rt-surface), var(--rt-text) 10%);
+  --rt-seeall-surface: var(--rt-surface);
+  --rt-vaction-surface: var(--rt-surface);
+  --rt-pill-border: var(--rt-border);
+  --rt-menu-add-bg: var(--rt-primary);
+  --rt-menu-add-hover-bg: color-mix(in srgb, var(--rt-primary) 90%, black);
+  --rt-menu-qty-bg: var(--rt-primary);
+  --rt-menu-card-qty-bg: var(--rt-text);
+  --rt-menu-card-qty-text: var(--rt-bg);
+  --rt-modal-hero-bg: var(--rt-surface);
+  --rt-variant-surface: var(--rt-surface);
+  --rt-variant-text: var(--rt-text);
+  --rt-detail-qty-bg: var(--rt-primary);
+  --rt-detail-qty-display-bg: var(--rt-text);
+  --rt-detail-qty-display-text: var(--rt-bg);
+  --rt-addon-muted: var(--rt-text-muted);
+  --rt-addon-qty-muted: var(--rt-text-muted);
+  --rt-combo-header-button-bg: var(--rt-surface);
+  --rt-checkout-bg: var(--rt-bar-bg);
+  --rt-checkout-meta: var(--rt-text-muted);
+  --rt-bottom-nav-bg: var(--rt-bar-bg);
+  --rt-nav-inactive: var(--rt-text-muted);
+  --rt-nav-active: var(--rt-primary);
+  --rt-category-border: var(--rt-border);
 }
 
 /* Crucial: mobile .app-shell has its own fixed, opaque background; styling

@@ -1632,7 +1632,7 @@ table td {
 .status-pending {
   border-color: rgba(249, 115, 22, 0.35);
   background: rgba(249, 115, 22, 0.18);
-  color: var(--menro-accent);
+  color: #f97316;
 }
 
 .order-bar.status-pending .status-pill {

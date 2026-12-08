@@ -212,7 +212,7 @@
 
 /* --- ads-mgmt__status--pending (was status-pending, pill variant) --- */
 .ads-mgmt .ads-mgmt__status--pending {
-  color: var(--menro-accent); /* orange */
+  color: #f97316; /* orange */
   background: rgba(249, 115, 22, 0.18);
   border-color: rgba(249, 115, 22, 0.35);
 }

@@ -905,6 +905,6 @@ ul {
 }
 
 .blog-mgmt__author-me {
-  color: var(--accent-color, var(--menro-accent));
+  color: var(--accent-color, #f0a833);
   font-weight: 600;
 }

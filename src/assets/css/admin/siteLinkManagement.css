@@ -86,8 +86,8 @@
   padding: 2px 8px;
   border-radius: 6px;
   font-size: 11px;
-  background: color-mix(in srgb, var(--accent, var(--menro-accent)) 16%, transparent);
-  color: var(--accent, var(--menro-accent));
+  background: color-mix(in srgb, var(--accent, #f97316) 16%, transparent);
+  color: var(--accent, #f97316);
 }
 
 /* ----- Parent select (Header nesting) ----- */
@@ -117,7 +117,7 @@
 .menu-mgmt__checkbox-row input[type="checkbox"] {
   width: 16px;
   height: 16px;
-  accent-color: var(--accent, var(--menro-accent));
+  accent-color: var(--accent, #f97316);
   cursor: pointer;
 }
 
@@ -139,7 +139,7 @@
 }
 
 .menu-mgmt__hamburger-notice i {
-  color: var(--accent, var(--menro-accent));
+  color: var(--accent, #f97316);
   margin-top: 3px;
   flex-shrink: 0;
 }

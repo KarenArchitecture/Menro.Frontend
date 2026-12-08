@@ -1,0 +1,184 @@
+/* Extend the customer layout at the existing desktop navigation breakpoint. */
+@media (min-width: 1024px) {
+  body:has(.customer-shell) {
+    padding: 0;
+  }
+
+  .customer-shell {
+    --customer-width: 1280px;
+    --customer-gutter: clamp(24px, 3vw, 48px);
+    --customer-nav-height: 64px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  /* Reuse the same links, active indicators, cart count and sign-in prompt. */
+  .customer-shell > .mobile-nav {
+    order: -1;
+    position: sticky;
+    inset: 0 auto auto;
+    display: flex;
+    height: var(--customer-nav-height);
+    flex-shrink: 0;
+  }
+
+  .customer-shell > .mobile-nav .mobile-nav-list {
+    position: static;
+    width: min(100%, var(--customer-width));
+    padding-inline: var(--customer-gutter);
+    justify-content: flex-start;
+    gap: clamp(24px, 4vw, 64px);
+    direction: rtl;
+  }
+
+  .customer-shell > .mobile-nav .nav-item {
+    min-height: 44px;
+  }
+
+  .customer-shell > .mobile-nav .nav-item .text {
+    display: inline-block;
+    color: var(--t-text);
+  }
+
+  .customer-shell > .mobile-nav .nav-item.active .text {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .customer-shell > .app-shell__content {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .customer-shell:has(> .mobile-nav) > .app-shell__content {
+    padding-bottom: 0;
+  }
+
+  .customer-shell .header {
+    display: block;
+    padding-inline: var(--customer-gutter);
+  }
+
+  .customer-shell .header__bar,
+  .customer-shell .content {
+    width: min(100%, var(--customer-width));
+    margin-inline: auto;
+  }
+
+  .customer-shell .header__bar {
+    max-width: 760px;
+  }
+
+  .customer-shell .header--sticky {
+    top: var(--customer-nav-height);
+  }
+
+  .customer-shell .content {
+    --page-gutter: var(--customer-gutter);
+    padding-block: 0 40px;
+  }
+
+  .customer-shell .content .carousel-container,
+  .customer-shell .content .single-banner-img {
+    max-height: 410px;
+  }
+
+  .customer-shell .content .single-banner-img {
+    height: auto;
+    aspect-ratio: 4 / 1;
+  }
+
+  .customer-shell .content .cards-container:not(.cards-container--grid),
+  .customer-shell .content .food-cards-container:not(.food-cards-container--search) {
+    gap: 20px;
+    padding-bottom: 10px;
+    scrollbar-width: thin;
+  }
+
+  .customer-shell .content :is(.cards-container, .food-cards-container) .card {
+    margin: 0;
+  }
+
+  .customer-shell .content .cards-container--grid,
+  .customer-shell .content .food-cards-container--search {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 24px;
+  }
+
+  .customer-shell .po-list {
+    width: min(100%, 1080px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  }
+
+  .customer-shell .checkout-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+
+  .customer-shell :is(.favorites-page, .profile-page, .comments-page) {
+    width: min(100%, 960px);
+    margin-inline: auto;
+  }
+
+  .customer-shell .profile-page .single-banner {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  .customer-shell .favorites-grid {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 20px;
+  }
+
+  .customer-shell .auth-screen {
+    align-items: center;
+    padding-inline: var(--customer-gutter);
+  }
+
+  .customer-shell .auth-screen__inner {
+    max-width: 440px;
+  }
+
+  .customer-shell .auth-screen > .auth-home-btn {
+    left: max(24px, calc((100% - 960px) / 2));
+  }
+
+  .customer-shell .auth-screen > .auth-back-btn {
+    right: max(24px, calc((100% - 960px) / 2));
+  }
+
+  .customer-shell :is(.checkout-container, .bills-page-container) {
+    width: min(100%, 960px);
+    margin-inline: auto;
+  }
+
+  .customer-shell :is(.checkout-footer, .checkout-payment-notice, .payment-modal, .bills-footer),
+  body:has(.customer-shell .checkout-container) .aem-modal {
+    width: min(100%, 960px);
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+
+  .customer-shell .bills-page-container {
+    height: 100dvh;
+  }
+
+  .customer-shell .rinfo {
+    --rinfo-max-w: 92rem;
+  }
+
+  .customer-shell :is(.music-page__header, .music-page__content) {
+    max-width: 960px;
+    margin-inline: auto;
+  }
+
+  body:has(.customer-shell .music-page) .music-sheet {
+    max-width: 860px;
+    margin-inline: auto;
+  }
+}

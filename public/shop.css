@@ -2078,3 +2078,36 @@ html[data-restaurant-shop="true"] .vaction-pill .category-icon img {
   height: 1.8rem;
   object-fit: contain;
 }
+
+@media (min-width: 1024px) {
+  html[data-restaurant-shop="true"] :is(.res-menu-wrapper, .navbar, .banner-content) {
+    width: min(100%, 1280px);
+    margin-inline: auto;
+  }
+
+  html[data-restaurant-shop="true"] .navbar {
+    inset-inline: 0;
+  }
+
+  html[data-restaurant-shop="true"] .category-bar {
+    justify-content: flex-start;
+  }
+
+  html[data-restaurant-shop="true"] .food_items.horizontal-scroll {
+    margin-inline: 0;
+    scrollbar-width: thin;
+  }
+
+  html[data-restaurant-shop="true"] .food_items.vertical-scroll {
+    grid-template-columns: repeat(auto-fill, minmax(162px, 1fr));
+  }
+
+  html[data-restaurant-shop="true"] :is(.bottom-modal, .combo-foods-modal) {
+    width: min(100%, 760px);
+    margin-inline: auto;
+  }
+
+  html[data-restaurant-shop="true"] .combo-foods-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}

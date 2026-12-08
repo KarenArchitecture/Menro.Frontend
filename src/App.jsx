@@ -1,3 +1,4 @@
+import "./assets/css/customer-desktop.css";
 // src/App.jsx
 import { Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
@@ -52,14 +53,14 @@ import RestaurantInfoPage from "./pages/RestaurantInfoPage";
 
 // --- Page wrapper for 3D depth animation ---
 // (defined ONCE, at module scope, outside App)
-function PageWrapper({ children, hideMobileNav, removePadding }) {
+function PageWrapper({ children, hideMobileNav, removePadding, customerLayout }) {
   const { isDrawerOpen } = useDrawerState();
 
   return (
     <>
       <div className={`page-background ${isDrawerOpen ? "is-visible" : ""}`} />
 
-      <div className={`app-shell ${isDrawerOpen ? "app-shell--shifted" : ""}`}>
+      <div className={`app-shell ${customerLayout ? "customer-shell" : ""} ${isDrawerOpen ? "app-shell--shifted" : ""}`}>
         <div
           className="app-shell__content"
           style={{ paddingBottom: removePadding ? "0px" : undefined }}
@@ -103,6 +104,8 @@ export default function App() {
     "/change-password", "/profile/edit", "/register-restaurant",
   ];
   const isAuthRoute = authRoutes.includes(pathname.toLowerCase().replace(/\/+$/, ""));
+  const customerLayout = isAuthRoute ||
+    /^\/(home|restaurants?|foods|orders|comments|favorites|checkout|profile|restaurant-status)(\/|$)/i.test(pathname);
   const hideMobileNav =
     isAuthRoute || pathname === "/" ||
     (NAV_HIDE_PREFIXES.some((prefix) => pathname.startsWith(prefix)) &&
@@ -134,6 +137,7 @@ export default function App() {
             <ScrollToTop />
             <PendingPaymentBanner />
             <PageWrapper
+              customerLayout={customerLayout}
               hideMobileNav={hideMobileNav}
               removePadding={removePadding}
             >

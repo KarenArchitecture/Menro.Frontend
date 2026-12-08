@@ -1,9 +1,14 @@
-name: Restaurant themes frontend build
+name: Menro frontend CI
 
 on:
   push:
     branches:
+      - master
+      - light-darkModeFix14050917
       - feature/restaurant-themes
+  pull_request:
+    branches:
+      - master
   workflow_dispatch:
 
 permissions:
@@ -11,19 +16,26 @@ permissions:
 
 jobs:
   verify:
-    name: Build and lint theme module
+    name: Frontend build, lint, and whitespace checks
     runs-on: windows-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
+
       - name: Install dependencies
         run: npm ci
+
+      - name: Lint entire frontend
+        run: npm run lint
+
       - name: Production build
         run: npm run build
-      - name: Lint theme admin files
-        run: npx eslint src/api/adminRestaurantThemesAxios.js src/api/adminRestaurantThemes.js src/components/admin/RestaurantThemesManagementSection.jsx
+
+      - name: Check patch whitespace
+        run: git diff --check

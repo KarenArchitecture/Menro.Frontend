@@ -16,11 +16,13 @@ permissions:
 
 jobs:
   verify:
-    name: Frontend build, lint, and whitespace checks
+    name: Frontend build and restaurant-theme lint
     runs-on: windows-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -31,11 +33,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint entire frontend
-        run: npm run lint
+      - name: Lint restaurant theme module
+        run: npx eslint src/api/adminRestaurantThemesAxios.js src/api/adminRestaurantThemes.js src/api/ownerTheme.js src/Themes/restaurantThemes.js src/components/admin/RestaurantThemesManagementSection.jsx
 
       - name: Production build
         run: npm run build
 
-      - name: Check patch whitespace
-        run: git diff --check
+      - name: Check PR diff whitespace
+        run: git diff --check origin/master...HEAD

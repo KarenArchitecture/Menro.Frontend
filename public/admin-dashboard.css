@@ -91,7 +91,7 @@
 .dashboard-container h3 { font-size: 1.25rem; }
 .dashboard-container h4 { font-size: 1.125rem; }
 .dashboard-container h5 { font-size: 1rem; }
-.dashboard-container h6 { font-size: 0.875rem; }
+.dashboard-container h6 { font-size: max(0.875rem, var(--admin-mobile-small-text, 0px)); }
 
 .dashboard-container p,
 .dashboard-container li {
@@ -99,7 +99,7 @@
 }
 
 .dashboard-container small {
-  font-size: 0.875rem;
+  font-size: max(0.875rem, var(--admin-mobile-small-text, 0px));
 }
 
 .dashboard-container button,
@@ -206,7 +206,7 @@
   margin-top: 15px;
   padding: 10px 25px;
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
   text-transform: uppercase;
 }
 
@@ -274,7 +274,7 @@
 .admin-sidebar__group-chevron {
   flex-shrink: 0;
   color: var(--text-muted, light-dark(var(--admin-muted), #a1a1aa));
-  font-size: 11px;
+  font-size: max(11px, var(--admin-mobile-small-text, 0px));
   transition: transform 0.25s ease;
 }
 
@@ -463,7 +463,7 @@
   border-radius: 10px;
   background: light-dark(var(--admin-surface), #151a22);
   color: light-dark(var(--admin-text), #fafaf4);
-  font-size: 13px;
+  font-size: max(13px, var(--admin-mobile-small-text, 0px));
   font-weight: 600;
   cursor: pointer;
   transition: 0.2s;
@@ -690,7 +690,7 @@
 }
 
 .btn-sm {
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
 }
 
 
@@ -775,7 +775,7 @@ textarea {
 .form-error {
   margin-top: 4px;
   color: light-dark(var(--admin-danger-text), #f87171);
-  font-size: 13px;
+  font-size: max(13px, var(--admin-mobile-small-text, 0px));
 }
 
 /* --- Input + button در یک ردیف --- */
@@ -867,7 +867,7 @@ table td {
 .status-chip {
   padding: 4px 15px;
   border-radius: 12px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
   font-weight: 700;
 }
 
@@ -915,7 +915,7 @@ table td {
   margin-top: -4px;
   margin-bottom: 14px;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: max(13px, var(--admin-mobile-small-text, 0px));
   text-align: center;
 }
 
@@ -991,7 +991,7 @@ table td {
   border-radius: 999px;
   background: rgb(var(--admin-overlay-rgb) / 0.08);
   color: var(--text, light-dark(var(--admin-text), #fafaf4));
-  font-size: 11px;
+  font-size: max(11px, var(--admin-mobile-small-text, 0px));
   line-height: 1.6;
 }
 
@@ -1443,7 +1443,7 @@ table td {
   border-radius: 999px;
   background: rgb(var(--admin-overlay-rgb) / 0.06);
   color: light-dark(var(--admin-text), #e5e7eb);
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
@@ -1488,7 +1488,7 @@ table td {
   border-radius: 10px;
   background: rgb(var(--admin-overlay-rgb) / 0.04);
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   white-space: nowrap;
 }
 
@@ -1514,7 +1514,7 @@ table td {
 
 .orders-tabs .btn {
   padding: 8px 14px;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   white-space: nowrap;
 }
 
@@ -1566,7 +1566,7 @@ table td {
   align-items: center;
   gap: 8px;
   color: light-dark(var(--admin-muted), #94a3b8);
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
 }
 
 .order-bar__preview {
@@ -1574,7 +1574,7 @@ table td {
   margin-top: 2px;
   overflow: hidden;
   color: light-dark(var(--admin-muted), #94a3b8);
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -1623,7 +1623,7 @@ table td {
   padding: 4px 10px;
   border: 1px solid transparent;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
   font-weight: 700;
   white-space: nowrap;
 }
@@ -1694,7 +1694,7 @@ table td {
   right: 12px;
   transform: translateY(-50%);
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   pointer-events: none;
 }
 
@@ -1746,7 +1746,7 @@ table td {
   background: transparent;
   color: var(--text-primary);
   font: inherit;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   text-align: right;
   cursor: pointer;
 }
@@ -1767,7 +1767,7 @@ table td {
 .admin-search-dropdown__empty {
   padding: 14px;
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   text-align: center;
 }
 
@@ -1801,7 +1801,7 @@ table td {
   border-radius: 8px;
   background: rgba(245, 158, 11, 0.1);
   color: var(--admin-accent);
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
 }
 
 .order-modal-header__actions {
@@ -1825,7 +1825,7 @@ table td {
   border-radius: 7px;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   font-weight: 600;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -1939,7 +1939,7 @@ table td {
 }
 
 .tag .fa-plus {
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
 }
 
 .tag-icon svg {
@@ -2021,7 +2021,7 @@ table td {
 #categories-view .cat-lock {
   margin-right: 6px;
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
 }
 
 /* خطاهای فرم */
@@ -2033,7 +2033,7 @@ table td {
 
 #categories-view .form-error {
   color: light-dark(var(--admin-danger-text), #ff4d4f);
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   line-height: 1.45;
 }
 
@@ -2117,7 +2117,7 @@ table td {
   padding: 3px 7px;
   border-radius: 5px;
   background: rgb(var(--admin-overlay-rgb) / 0.1);
-  font-size: 11px;
+  font-size: max(11px, var(--admin-mobile-small-text, 0px));
 }
 
 .category-settings-item .badge-warning {
@@ -2339,7 +2339,7 @@ table td {
 
 .song-info .song-artist {
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
 }
 
 .spotify-icon {
@@ -2808,7 +2808,7 @@ table td {
 /* --- پیام‌های فیلد --- */
 #ads-settings-view .field-message {
   margin-top: 6px;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
 }
 
 #ads-settings-view .field-error {
@@ -2823,7 +2823,7 @@ table td {
 #ad-request-modal .ad-reject-error {
   margin-top: 6px;
   color: light-dark(var(--admin-danger-text), #f97373);
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
 }
 
 /* --- Responsive --- */
@@ -2909,7 +2909,7 @@ table td {
 #restaurant-review-modal .restaurant-reject-error {
   margin-top: 6px;
   color: light-dark(var(--admin-danger-text), #f97373);
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
 }
 
 .restaurant-description {
@@ -2926,13 +2926,13 @@ table td {
 }
 
 .addons-title {
-  font-size: 13px;
+  font-size: max(13px, var(--admin-mobile-small-text, 0px));
   font-weight: bold;
 }
 
 .addons-empty {
   margin-top: 6px;
-  font-size: 12px;
+  font-size: max(12px, var(--admin-mobile-small-text, 0px));
   opacity: 0.7;
 }
 
@@ -3106,5 +3106,60 @@ table td {
   .dashboard-container .input-group-inline input[type="text"] {
     flex-basis: 100%;
     min-inline-size: 0;
+  }
+}
+
+.admin-account {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.admin-account__trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-light);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.admin-account__trigger svg,
+.dashboard-container .admin-theme-toggle {
+  flex-shrink: 0;
+}
+
+.admin-account__dropdown {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  min-inline-size: max-content;
+  padding: 4px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-light);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 16%);
+}
+
+.admin-account__dropdown button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.admin-account__dropdown button:hover {
+  background: rgb(var(--admin-overlay-rgb) / 8%);
+}
+
+@media (max-width: 767px) {
+  .dashboard-container {
+    --admin-mobile-small-text: 14px;
   }
 }

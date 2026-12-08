@@ -1,4 +1,5 @@
-import { Moon, Sun } from "lucide-react";
+import { useRef, useState } from "react";
+import { ChevronDown, Moon, Sun } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 // import SearchBar from "../common/SearchBar"; // 🔕 Search disabled for now
 import { useAuth } from "../../context/AuthContext";
@@ -20,7 +21,9 @@ export default function AdminHeader({
   const { isLight, toggleTheme } = useTheme();
   const navigate = useNavigate();
   // Admin profile
-  const { user, avatarUrl } = useAuth();
+  const { user, avatarUrl, logout } = useAuth();
+  const [accountOpen, setAccountOpen] = useState(false);
+  const accountButton = useRef(null);
   const displayName = user?.fullName || "کاربر ناشناس";
   const displayAvatar = avatarUrl || "/images/avatar-placeholder.png";
   // موزیک‌پلیر و خرید اشتراک فقط مخصوص Owner (نه Admin، نه بقیه‌ی نقش‌ها)
@@ -114,18 +117,45 @@ export default function AdminHeader({
         >
           {isLight ? <Moon size={18} aria-hidden /> : <Sun size={18} aria-hidden />}
         </button>
-        <span title={displayName}>
-          {isLoading ? "در حال بارگذاری..." : <>خوش آمدید، {displayName}</>}
-        </span>
-
-        <img
-          src={displayAvatar}
-          alt={`تصویر ${displayName}`}
-          className="user-avatar"
-          onError={(e) => {
-            e.currentTarget.src = "/images/profile-default.jpg";
+        <div
+          className="admin-account"
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setAccountOpen(false);
           }}
-        />
+          onKeyDown={(event) => {
+            if (event.key !== "Escape" || !accountOpen) return;
+            event.stopPropagation();
+            setAccountOpen(false);
+            accountButton.current?.focus();
+          }}
+        >
+          <button
+            ref={accountButton}
+            type="button"
+            className="admin-account__trigger"
+            aria-expanded={accountOpen}
+            aria-controls="admin-account-actions"
+            onClick={() => setAccountOpen((open) => !open)}
+          >
+            <img
+              src={displayAvatar}
+              alt=""
+              className="user-avatar"
+              onError={(event) => {
+                event.currentTarget.src = "/images/profile-default.jpg";
+              }}
+            />
+            <span title={displayName}>
+              {isLoading ? "در حال بارگذاری..." : <>خوش آمدید، {displayName}</>}
+            </span>
+            <ChevronDown size={16} aria-hidden="true" />
+          </button>
+          <div id="admin-account-actions" className="admin-account__dropdown" hidden={!accountOpen}>
+            <button type="button" onClick={() => { setAccountOpen(false); logout("/home"); }}>
+              خروج از حساب
+            </button>
+          </div>
+        </div>
 
         {/*  Mobile search icon disabled for now */}
         {/*

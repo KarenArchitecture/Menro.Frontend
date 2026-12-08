@@ -19,7 +19,8 @@
   margin-top: 8px;
   padding: 14px 16px;
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.9);
+  background: light-dark(var(--admin-surface-raised), rgba(15, 23, 42, 0.9));
+  color: var(--text-primary);
   border: 1px solid light-dark(rgb(20 24 31 / 0.06), rgba(248, 250, 252, 0.06));
 }
 
@@ -39,7 +40,7 @@
 
 .subscription-box__hint {
   margin-top: 6px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
   opacity: 0.7;
 }
 
@@ -64,7 +65,7 @@
 }
 
 .restaurant-status-pill {
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
   font-weight: 700;
   padding: 5px 14px;
   border-radius: 999px;
@@ -93,7 +94,7 @@
   margin-top: 12px;
   padding: 12px 14px;
   border-radius: 10px;
-  font-size: 0.88rem;
+  font-size: max(0.88rem, var(--admin-mobile-small-text, 0px));
   color: light-dark(var(--admin-danger-text), #f87171);
   background: rgba(239, 68, 68, 0.1);
   border: 1px solid rgba(239, 68, 68, 0.25);
@@ -165,7 +166,7 @@
 }
 
 .image-field .image-placeholder {
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   opacity: 0.7;
 }
 
@@ -179,7 +180,7 @@
   display: block;
   margin-top: -6px;
   margin-bottom: 10px;
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--admin-mobile-small-text, 0px));
   font-weight: 400;
   color: var(--text-secondary, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
 }
@@ -281,7 +282,7 @@
 /* ===== Slug (restaurant URL) field ===== */
 .slug-label-hint {
   margin-right: 6px;
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--admin-mobile-small-text, 0px));
   font-weight: 400;
   color: var(--text-secondary, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
 }
@@ -311,7 +312,7 @@
   display: flex;
   align-items: center;
   padding: 0 12px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
   color: var(--text-muted, light-dark(var(--admin-muted), #888));
   background: rgb(var(--admin-overlay-rgb) / 0.03);
   border-inline-end: 1px solid var(--border-color);
@@ -340,7 +341,7 @@
   background: rgba(245, 158, 11, 0.12);
   color: var(--admin-accent);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease;
@@ -360,7 +361,7 @@
   align-items: center;
   gap: 6px;
   margin-top: 6px;
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--admin-mobile-small-text, 0px));
 }
 
 .slug-status--ok {
@@ -433,7 +434,7 @@
   justify-content: center;
   padding: 0 16px;
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   letter-spacing: 0.5px;
   color: var(--admin-accent);
   background: rgba(245, 158, 11, 0.1);
@@ -484,7 +485,7 @@
   align-items: center;
   gap: 8px;
   color: var(--auth-muted);
-  font-size: 13px;
+  font-size: max(13px, var(--admin-mobile-small-text, 0px));
   text-align: center;
   padding: 0 12px;
 }
@@ -506,7 +507,7 @@
   border-radius: 10px;
   background: var(--auth-accent-soft);
   color: var(--auth-accent);
-  font-size: 13px;
+  font-size: max(13px, var(--admin-mobile-small-text, 0px));
   font-family: inherit;
   cursor: pointer;
   transition: background 0.2s;
@@ -526,7 +527,7 @@
   border-radius: 10px;
   background: transparent;
   color: var(--auth-error);
-  font-size: 13px;
+  font-size: max(13px, var(--admin-mobile-small-text, 0px));
   font-family: inherit;
   cursor: pointer;
   transition: background 0.2s;
@@ -559,7 +560,7 @@
   background: rgba(245, 158, 11, 0.12);
   color: var(--admin-accent);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease;
@@ -588,7 +589,7 @@
   margin-inline-start: auto;
   padding: 6px 12px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
   font-variant-numeric: tabular-nums;
   color: var(--text-secondary, rgb(var(--admin-overlay-rgb) / 0.6));
   background: rgb(var(--admin-overlay-rgb) / 0.05);
@@ -621,7 +622,7 @@
   gap: 8px;
   padding: 8px 16px;
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--admin-mobile-small-text, 0px));
   white-space: nowrap;
   color: light-dark(var(--admin-text), #fff);
   background: rgba(15, 23, 42, 0.85);
@@ -651,12 +652,12 @@
 }
 
 .location-error {
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--admin-mobile-small-text, 0px));
   color: light-dark(var(--admin-danger-text), #ef4444);
 }
 
 .location-help {
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--admin-mobile-small-text, 0px));
   color: var(--text-secondary, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
 }
 
@@ -699,7 +700,8 @@
   margin-top: 8px;
   padding: 14px 16px;
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.9);
+  background: light-dark(var(--admin-surface-raised), rgba(15, 23, 42, 0.9));
+  color: var(--text-primary);
   border: 1px solid light-dark(rgb(20 24 31 / 0.06), rgba(248, 250, 252, 0.06));
 }
 
@@ -719,7 +721,7 @@
 
 .subscription-box__hint {
   margin-top: 6px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
   opacity: 0.7;
 }
 
@@ -744,7 +746,7 @@
 }
 
 .restaurant-status-pill {
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
   font-weight: 700;
   padding: 5px 14px;
   border-radius: 999px;
@@ -773,7 +775,7 @@
   margin-top: 12px;
   padding: 12px 14px;
   border-radius: 10px;
-  font-size: 0.88rem;
+  font-size: max(0.88rem, var(--admin-mobile-small-text, 0px));
   color: light-dark(var(--admin-danger-text), #f87171);
   background: rgba(239, 68, 68, 0.1);
   border: 1px solid rgba(239, 68, 68, 0.25);
@@ -845,7 +847,7 @@
 }
 
 .image-field .image-placeholder {
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   opacity: 0.7;
 }
 
@@ -859,7 +861,7 @@
   display: block;
   margin-top: -6px;
   margin-bottom: 10px;
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--admin-mobile-small-text, 0px));
   font-weight: 400;
   color: var(--text-secondary, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
 }
@@ -961,7 +963,7 @@
 /* ===== Slug (restaurant URL) field ===== */
 .slug-label-hint {
   margin-right: 6px;
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--admin-mobile-small-text, 0px));
   font-weight: 400;
   color: var(--text-secondary, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
 }
@@ -991,7 +993,7 @@
   display: flex;
   align-items: center;
   padding: 0 12px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
   color: var(--text-muted, light-dark(var(--admin-muted), #888));
   background: rgb(var(--admin-overlay-rgb) / 0.03);
   border-inline-end: 1px solid var(--border-color);
@@ -1020,7 +1022,7 @@
   background: rgba(245, 158, 11, 0.12);
   color: var(--admin-accent);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease;
@@ -1040,7 +1042,7 @@
   align-items: center;
   gap: 6px;
   margin-top: 6px;
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--admin-mobile-small-text, 0px));
 }
 
 .slug-status--ok {
@@ -1113,7 +1115,7 @@
   justify-content: center;
   padding: 0 16px;
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   letter-spacing: 0.5px;
   color: var(--admin-accent);
   background: rgba(245, 158, 11, 0.1);
@@ -1164,7 +1166,7 @@
   align-items: center;
   gap: 8px;
   color: var(--auth-muted);
-  font-size: 13px;
+  font-size: max(13px, var(--admin-mobile-small-text, 0px));
   text-align: center;
   padding: 0 12px;
 }
@@ -1186,7 +1188,7 @@
   border-radius: 10px;
   background: var(--auth-accent-soft);
   color: var(--auth-accent);
-  font-size: 13px;
+  font-size: max(13px, var(--admin-mobile-small-text, 0px));
   font-family: inherit;
   cursor: pointer;
   transition: background 0.2s;
@@ -1206,7 +1208,7 @@
   border-radius: 10px;
   background: transparent;
   color: var(--auth-error);
-  font-size: 13px;
+  font-size: max(13px, var(--admin-mobile-small-text, 0px));
   font-family: inherit;
   cursor: pointer;
   transition: background 0.2s;
@@ -1239,7 +1241,7 @@
   background: rgba(245, 158, 11, 0.12);
   color: var(--admin-accent);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease;
@@ -1268,7 +1270,7 @@
   margin-inline-start: auto;
   padding: 6px 12px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
   font-variant-numeric: tabular-nums;
   color: var(--text-secondary, rgb(var(--admin-overlay-rgb) / 0.6));
   background: rgb(var(--admin-overlay-rgb) / 0.05);
@@ -1301,7 +1303,7 @@
   gap: 8px;
   padding: 8px 16px;
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--admin-mobile-small-text, 0px));
   white-space: nowrap;
   color: light-dark(var(--admin-text), #fff);
   background: rgba(15, 23, 42, 0.85);
@@ -1323,12 +1325,12 @@
 }
 
 .location-error {
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--admin-mobile-small-text, 0px));
   color: light-dark(var(--admin-danger-text), #ef4444);
 }
 
 .location-help {
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--admin-mobile-small-text, 0px));
   color: var(--text-secondary, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
 }
 
@@ -1367,7 +1369,7 @@
   justify-content: center;
   gap: 10px;
   cursor: default;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   color: var(--text-secondary, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
 }
 
@@ -1386,7 +1388,7 @@
 .location-search__icon {
   position: absolute;
   inset-inline-start: 14px;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   color: var(--text-secondary, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
   pointer-events: none;
 }
@@ -1394,7 +1396,7 @@
 .location-search__spinner {
   position: absolute;
   inset-inline-end: 14px;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   color: var(--admin-accent);
 }
 
@@ -1439,11 +1441,11 @@
 }
 
 .location-search__results strong {
-  font-size: 0.88rem;
+  font-size: max(0.88rem, var(--admin-mobile-small-text, 0px));
 }
 
 .location-search__results span {
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--admin-mobile-small-text, 0px));
   opacity: 0.65;
 }
 
@@ -1466,7 +1468,7 @@
   gap: 8px;
   flex: 1;
   min-width: 200px;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
 }
 
 .location-address-suggest__text i {

@@ -1,3 +1,4 @@
+import LoadingSpinner from "../components/common/LoadingSpinner";
 // src/pages/RestaurantInfoPage.jsx
 // Restaurant info page (opened from the "i" button in ShopBanner).
 import { lazy, Suspense, useEffect, useState } from "react";
@@ -158,8 +159,9 @@ function RestaurantInfoPage() {
 
   if (status === "loading" || (status === "ready" && bannerPending)) {
     return (
-      <div className="rinfo rinfo-state" {...themeProps} dir="rtl" role="status">
-        در حال بارگذاری...
+      <div className="rinfo rinfo-loading" {...themeProps} dir="rtl" role="status">
+        <LoadingSpinner />
+        <span>در حال بارگذاری</span>
       </div>
     );
   }

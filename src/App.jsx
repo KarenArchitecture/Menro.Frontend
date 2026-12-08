@@ -98,12 +98,17 @@ export default function App() {
     "/subscriptions",
   ];
 
+  const authRoutes = [
+    "/login", "/register", "/forgot-password", "/change-phone",
+    "/change-password", "/profile/edit", "/register-restaurant",
+  ];
+  const isAuthRoute = authRoutes.includes(pathname.toLowerCase().replace(/\/+$/, ""));
   const hideMobileNav =
-    pathname === "/" ||
+    isAuthRoute || pathname === "/" ||
     (NAV_HIDE_PREFIXES.some((prefix) => pathname.startsWith(prefix)) &&
       !pathname.startsWith("/restaurants"));
 
-  const removePadding = NO_PADDING_PREFIXES.some((prefix) =>
+  const removePadding = isAuthRoute || NO_PADDING_PREFIXES.some((prefix) =>
     pathname.startsWith(prefix),
   );
 

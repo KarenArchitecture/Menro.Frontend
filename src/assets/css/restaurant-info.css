@@ -519,3 +519,26 @@
   color: var(--rt-on-primary, #fafaf4);
   border-radius: var(--rt-radius-button, 1.2rem);
 }
+
+.rinfo-loading {
+  min-block-size: 100dvh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  font-size: 16px;
+}
+
+.rinfo-loading .spinner-container {
+  min-height: 0;
+}
+
+.rinfo-loading .loading-spinner {
+  border-top-color: var(--rinfo-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rinfo-loading .loading-spinner {
+    animation: none;
+  }
+}

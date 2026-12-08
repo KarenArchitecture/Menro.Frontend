@@ -148,10 +148,26 @@ function RestaurantContent() {
       document.body.classList.remove("has-checkout");
     };
   }, [cart.count]);
-  useEffect(
-    () => applyTheme(document.documentElement, banner?.theme),
-    [banner?.theme],
-  );
+  useEffect(() => {
+    const root = document.documentElement;
+    const hasCustomRestaurantTheme = Boolean(banner?.theme);
+
+    // Only an explicitly assigned RestaurantTheme should isolate the shop
+    // from the user's global light/dark mode. A null theme keeps the legacy
+    // site-wide light/dark appearance.
+    if (hasCustomRestaurantTheme) {
+      root.dataset.restaurantThemeActive = "true";
+    } else {
+      delete root.dataset.restaurantThemeActive;
+    }
+
+    const removeTheme = applyTheme(root, banner?.theme);
+
+    return () => {
+      removeTheme?.();
+      delete root.dataset.restaurantThemeActive;
+    };
+  }, [banner?.theme]);
 
   useEffect(() => {
     const checkIfNearBottom = () => {
@@ -268,8 +284,8 @@ function RestaurantContent() {
 function RestaurantPage() {
   const stylesReady = usePageStyles("/shop.css");
 
-  // The restaurant palette has priority over the site's global light/dark
-  // theme, including the fixed mobile .app-shell that covers the <body>.
+  // Mark the public shop route. Theme isolation is enabled separately only
+  // after RestaurantContent confirms that a custom theme was assigned.
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.restaurantShop = "true";
@@ -292,8 +308,8 @@ function RestaurantPage() {
           alignItems: "center",
           minHeight: "100dvh",
           padding: 24,
-          backgroundColor: "var(--rt-bg, #0c0f14)",
-          color: "var(--rt-text, #fafaf4)",
+          backgroundColor: "var(--t-bg, #0c0f14)",
+          color: "var(--t-text, #fafaf4)",
           fontSize: 14,
         }}
       >

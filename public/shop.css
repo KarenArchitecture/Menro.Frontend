@@ -90,16 +90,16 @@ body {
  * public restaurant page is painted exclusively from its --rt-* palette.
  * Keep the shared app shell in sync because it covers the body on mobile.
  */
-html[data-restaurant-shop="true"],
-html[data-restaurant-shop="true"] body,
-html[data-restaurant-shop="true"] .app-shell,
-html[data-restaurant-shop="true"] .app-shell__content,
-html[data-restaurant-shop="true"] .page-background {
+html[data-restaurant-theme-active="true"],
+html[data-restaurant-theme-active="true"] body,
+html[data-restaurant-theme-active="true"] .app-shell,
+html[data-restaurant-theme-active="true"] .app-shell__content,
+html[data-restaurant-theme-active="true"] .page-background {
   background: var(--rt-bg);
   color: var(--rt-text);
 }
 
-html[data-restaurant-shop="true"] .app-shell--shifted {
+html[data-restaurant-theme-active="true"] .app-shell--shifted {
   border-color: var(--rt-border);
 }
 

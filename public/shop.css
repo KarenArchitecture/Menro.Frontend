@@ -84,6 +84,25 @@ body {
   overflow-y: visible;
 }
 
+/*
+ * Restaurant theme isolation.
+ * The site-wide light/dark mode remains active in ThemeContext, but the
+ * public restaurant page is painted exclusively from its --rt-* palette.
+ * Keep the shared app shell in sync because it covers the body on mobile.
+ */
+html[data-restaurant-shop="true"],
+html[data-restaurant-shop="true"] body,
+html[data-restaurant-shop="true"] .app-shell,
+html[data-restaurant-shop="true"] .app-shell__content,
+html[data-restaurant-shop="true"] .page-background {
+  background: var(--rt-bg);
+  color: var(--rt-text);
+}
+
+html[data-restaurant-shop="true"] .app-shell--shifted {
+  border-color: var(--rt-border);
+}
+
 /* set on <body> while any modal is open */
 .modal-open {
   overflow: hidden !important;

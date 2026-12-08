@@ -499,11 +499,10 @@
    CSS variable fallbacks preserve the original dark look until loading
    completes and when no theme is selected.
    ================================================================ */
-html[data-restaurant-music="true"] {
-  --t-bg: var(--rt-bg, #0b0f14);
-  --t-surface: var(--rt-surface, #141a22);
-  --t-text: var(--rt-text, #fafaf4);
-}
+/*
+ * Keep restaurant palette tokens (--rt-*) separate from global site tokens
+ * (--t-*). Music page selectors below consume --rt-* directly.
+ */
 
 /* The mobile app uses an opaque fixed app shell, so body alone is not
    sufficient. This selector outranks the platform-wide light-mode rules. */
@@ -515,6 +514,10 @@ html[data-restaurant-music="true"] .page-background,
 html.theme-light[data-restaurant-music="true"] .app-shell {
   background-color: var(--rt-bg, #0b0f14);
   color: var(--rt-text, #fafaf4);
+}
+
+html[data-restaurant-music="true"] .app-shell--shifted {
+  border-color: var(--rt-border, #1b2026);
 }
 
 html[data-restaurant-music="true"] .music-page {

@@ -148,10 +148,26 @@ function RestaurantContent() {
       document.body.classList.remove("has-checkout");
     };
   }, [cart.count]);
-  useEffect(
-    () => applyTheme(document.documentElement, banner?.themeId),
-    [banner?.themeId],
-  );
+  useEffect(() => {
+    const root = document.documentElement;
+    const hasCustomRestaurantTheme = Boolean(banner?.theme);
+
+    // Only an explicitly assigned RestaurantTheme should isolate the shop
+    // from the user's global light/dark mode. A null theme keeps the legacy
+    // site-wide light/dark appearance.
+    if (hasCustomRestaurantTheme) {
+      root.dataset.restaurantThemeActive = "true";
+    } else {
+      delete root.dataset.restaurantThemeActive;
+    }
+
+    const removeTheme = applyTheme(root, banner?.theme);
+
+    return () => {
+      removeTheme?.();
+      delete root.dataset.restaurantThemeActive;
+    };
+  }, [banner?.theme]);
 
   useEffect(() => {
     const checkIfNearBottom = () => {
@@ -266,7 +282,42 @@ function RestaurantContent() {
 }
 
 function RestaurantPage() {
-  usePageStyles("/shop.css");
+  const stylesReady = usePageStyles("/shop.css");
+
+  // Mark the public shop route. Theme isolation is enabled separately only
+  // after RestaurantContent confirms that a custom theme was assigned.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.restaurantShop = "true";
+
+    return () => {
+      delete root.dataset.restaurantShop;
+    };
+  }, []);
+
+  // Do not mount unstyled restaurant markup: shop.css is loaded dynamically.
+  // This minimal placeholder is styled inline, so even the first paint is stable.
+  if (!stylesReady) {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          minHeight: "100dvh",
+          padding: 24,
+          backgroundColor: "var(--t-bg, #0c0f14)",
+          color: "var(--t-text, #fafaf4)",
+          fontSize: 14,
+        }}
+      >
+        در حال آماده‌سازی صفحه رستوران...
+      </div>
+    );
+  }
+
   return <RestaurantContent />; // CartProvider now lives in App.jsx
 }
 

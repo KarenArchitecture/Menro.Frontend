@@ -41,7 +41,7 @@ function getServerOrigin() {
         return `${serverOrigin}${withSlash.replace(/^\/api\/public/i, "")}`;
     }
 
-    if (withSlash.startsWith("/img/")) {
+    if (withSlash.startsWith("/img/") || withSlash.startsWith("/media/")) {
         return `${serverOrigin}${withSlash}`;
     }
 

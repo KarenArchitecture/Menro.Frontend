@@ -30,10 +30,11 @@ const toPersianDigits = (value) => {
 const AddonScrollPicker = ({ value = 0, onChange, max = 99 }) => {
   const scrollRef = useRef(null);
   const numbers = Array.from({ length: max + 1 }, (_, i) => i);
+  if (value > max) numbers.push(value);
 
   useEffect(() => {
     if (scrollRef.current) {
-      const activeChild = scrollRef.current.children[value];
+      const activeChild = scrollRef.current.children[Math.min(value, max + 1)];
       if (activeChild) {
         activeChild.scrollIntoView({
           behavior: "smooth",
@@ -42,7 +43,7 @@ const AddonScrollPicker = ({ value = 0, onChange, max = 99 }) => {
         });
       }
     }
-  }, [value]);
+  }, [value, max]);
 
   return (
     <div className="addon-qty-scroll" ref={scrollRef} dir="ltr">
@@ -375,7 +376,6 @@ function ItemDetailModal({ item, onClose, onSelectComboFood }) {
                                       onChange={(newQty) =>
                                         handleAddonQtyChange(v, line, a.id, newQty)
                                       }
-                                      max={10}
                                     />
                                   </div>
                                 </div>

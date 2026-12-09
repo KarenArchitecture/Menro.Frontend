@@ -78,10 +78,12 @@ function RestaurantContent({ banner, bannerLoading, bannerError }) {
 
       if (topAnchor) {
         const navH = document.querySelector(".navbar")?.offsetHeight ?? 0;
+        const mainNavHeight = document.querySelector(".customer-nav")?.offsetHeight ?? 0;
         const y =
           topAnchor.getBoundingClientRect().top +
           window.pageYOffset -
           navH -
+          mainNavHeight -
           12;
 
         window.scrollTo({

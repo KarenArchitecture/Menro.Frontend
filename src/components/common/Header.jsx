@@ -1,3 +1,4 @@
+import useCustomerWideLayout from "../../hooks/useCustomerWideLayout";
 // src/components/common/Header.jsx
 import React, { useState } from "react";
 import SearchBar from "./SearchBar";
@@ -30,6 +31,7 @@ function Header({
   initialQuery = "",
 }) {
   // متن نوار جستجو اینجا نگه داشته می‌شود تا با زدن «برگشت» پاک شود
+  const isWide = useCustomerWideLayout();
   const [searchText, setSearchText] = useState(initialQuery);
 
   const handleBack = () => {
@@ -56,13 +58,13 @@ function Header({
         {isSearchActive ? (
           <button
             type="button"
-            className="header__hamburger"
+            className="header__hamburger header__back"
             aria-label="بازگشت"
             onClick={handleBack}
           >
             <BackArrowIcon />
           </button>
-        ) : (
+        ) : !isWide && (
           <MenuDrawer
             onSearch={handleDrawerSearch}
             trigger={

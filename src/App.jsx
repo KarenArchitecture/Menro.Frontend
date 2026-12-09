@@ -1,3 +1,6 @@
+import { useEffect } from "react";
+import CustomerNav from "./components/common/CustomerNav";
+import useCustomerWideLayout from "./hooks/useCustomerWideLayout";
 import "./assets/css/customer-desktop.css";
 // src/App.jsx
 import { Routes, Route, useLocation } from "react-router-dom";
@@ -53,14 +56,22 @@ import RestaurantInfoPage from "./pages/RestaurantInfoPage";
 
 // --- Page wrapper for 3D depth animation ---
 // (defined ONCE, at module scope, outside App)
-function PageWrapper({ children, hideMobileNav, removePadding, customerLayout }) {
-  const { isDrawerOpen } = useDrawerState();
+function PageWrapper({ children, hideMobileNav, removePadding, customerLayout, showCustomerNav }) {
+  const { isDrawerOpen, setDrawerOpen } = useDrawerState();
+  const isWide = useCustomerWideLayout();
+  const showWideNav = isWide && showCustomerNav;
+  const drawerOpen = isDrawerOpen && !(isWide && customerLayout);
+
+  useEffect(() => {
+    if (isWide && customerLayout) setDrawerOpen(false);
+  }, [isWide, customerLayout, setDrawerOpen]);
 
   return (
     <>
-      <div className={`page-background ${isDrawerOpen ? "is-visible" : ""}`} />
+      <div className={`page-background ${drawerOpen ? "is-visible" : ""}`} />
 
-      <div className={`app-shell ${customerLayout ? "customer-shell" : ""} ${isDrawerOpen ? "app-shell--shifted" : ""}`}>
+      <div className={`app-shell ${customerLayout ? "customer-shell" : ""} ${showWideNav ? "customer-shell--with-nav" : ""} ${drawerOpen ? "app-shell--shifted" : ""}`}>
+        {showWideNav && <CustomerNav />}
         <div
           className="app-shell__content"
           style={{ paddingBottom: removePadding ? "0px" : undefined }}
@@ -68,7 +79,7 @@ function PageWrapper({ children, hideMobileNav, removePadding, customerLayout })
           {children}
         </div>
 
-        {!hideMobileNav && <MobileNav />}
+        {!hideMobileNav && !(isWide && customerLayout) && <MobileNav />}
       </div>
     </>
   );
@@ -105,7 +116,7 @@ export default function App() {
   ];
   const isAuthRoute = authRoutes.includes(pathname.toLowerCase().replace(/\/+$/, ""));
   const customerLayout = isAuthRoute ||
-    /^\/(home|restaurants?|foods|orders|comments|favorites|checkout|profile|restaurant-status)(\/|$)/i.test(pathname);
+    /^\/(home|restaurants?|foods|orders|comments|favorites|checkout|profile|restaurant-status|unauthorized|not-found)(\/|$)/i.test(pathname);
   const hideMobileNav =
     isAuthRoute || pathname === "/" ||
     (NAV_HIDE_PREFIXES.some((prefix) => pathname.startsWith(prefix)) &&
@@ -138,6 +149,7 @@ export default function App() {
             <PendingPaymentBanner />
             <PageWrapper
               customerLayout={customerLayout}
+              showCustomerNav={customerLayout && !isAuthRoute}
               hideMobileNav={hideMobileNav}
               removePadding={removePadding}
             >

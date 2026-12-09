@@ -2079,7 +2079,7 @@ html[data-restaurant-shop="true"] .vaction-pill .category-icon img {
   object-fit: contain;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   html[data-restaurant-shop="true"] :is(.res-menu-wrapper, .navbar, .banner-content) {
     width: min(100%, 1280px);
     margin-inline: auto;
@@ -2087,6 +2087,11 @@ html[data-restaurant-shop="true"] .vaction-pill .category-icon img {
 
   html[data-restaurant-shop="true"] .navbar {
     inset-inline: 0;
+    top: var(--customer-nav-height);
+  }
+
+  html[data-restaurant-shop="true"] .category-wrap {
+    top: calc(var(--shop-navbar-h) + var(--customer-nav-height));
   }
 
   html[data-restaurant-shop="true"] .category-bar {

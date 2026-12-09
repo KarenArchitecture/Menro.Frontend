@@ -117,6 +117,7 @@ export default function App() {
   const isAuthRoute = authRoutes.includes(pathname.toLowerCase().replace(/\/+$/, ""));
   const customerLayout = isAuthRoute ||
     /^\/(home|restaurants?|foods|orders|comments|favorites|checkout|profile|restaurant-status|unauthorized|not-found)(\/|$)/i.test(pathname);
+  const isRestaurantFlow = pathname.startsWith("/restaurant/");
   const hideMobileNav =
     isAuthRoute || pathname === "/" ||
     (NAV_HIDE_PREFIXES.some((prefix) => pathname.startsWith(prefix)) &&
@@ -149,7 +150,7 @@ export default function App() {
             <PendingPaymentBanner />
             <PageWrapper
               customerLayout={customerLayout}
-              showCustomerNav={customerLayout && !isAuthRoute}
+              showCustomerNav={customerLayout && !isAuthRoute && !isRestaurantFlow}
               hideMobileNav={hideMobileNav}
               removePadding={removePadding}
             >

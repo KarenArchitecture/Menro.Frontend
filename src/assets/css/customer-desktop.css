@@ -33,7 +33,9 @@
 
   .customer-nav {
     position: sticky;
-    top: 0;
+    inset-block-start: 0;
+    align-self: stretch;
+    flex: 0 0 auto;
     z-index: 1100;
     background: var(--t-surface);
     box-shadow: 0 1px 0 var(--t-border);
@@ -342,7 +344,10 @@
   }
 
   .customer-shell .profile-page .single-banner-img {
-    height: clamp(180px, 22vw, 300px);
+    /* Keep each uploaded profile ad at its native aspect ratio. */
+    height: auto;
+    aspect-ratio: auto;
+    max-height: none;
   }
 
   .customer-shell .favorites-grid {

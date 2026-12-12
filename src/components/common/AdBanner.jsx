@@ -101,7 +101,8 @@ export default function AdBanner({
     const el = rootRef.current;
     if (isStatic || !el || !adId || !impressionToken) return;
 
-    const viewRatio = 0.6;
+    // MRC display viewability baseline: at least 50% in view for one second.
+    const viewRatio = 0.5;
     const viewMs = 1000;
     let timer = null;
     let inView = false;

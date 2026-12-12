@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - master
+      - 14050921-ad_upgrade
       - light-darkModeFix14050917
       - feature/restaurant-themes
   pull_request:

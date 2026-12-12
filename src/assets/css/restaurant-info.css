@@ -478,3 +478,67 @@
   isolation: isolate; /* z-indexهای داخلی Leaflet روی پین و آدرس نیفتن */
   pointer-events: none; /* کلیک به دکمه‌ی rinfo-map برسه */
 }
+
+/* The public menu and info page use the same saved restaurant palette. */
+.rinfo[data-restaurant-theme] {
+  --rinfo-bg: var(--rt-bg, #0c0f14);
+  --rinfo-text: var(--rt-text, #fafaf4);
+  --rinfo-muted: var(--rt-text-muted, #a5adc0);
+  --rinfo-accent: var(--rt-primary, #ff683c);
+  --rinfo-card-bg: var(--rt-surface, #13171e);
+  --rinfo-card-border: var(--rt-border, #1e2228);
+  --rinfo-box-top: var(--rt-card-start, var(--rt-surface-alt, #262b33));
+  --rinfo-box-bottom: var(--rt-card-end, var(--rt-surface, #161b20));
+  --rinfo-box-border: var(--rt-border, #2b3037);
+}
+
+.rinfo[data-restaurant-theme] .rinfo-nav-box {
+  background: linear-gradient(180deg, var(--rt-hero-btn-start, var(--rinfo-box-top)),
+    var(--rt-hero-btn-end, var(--rinfo-box-bottom)));
+}
+
+.rinfo-socials__link svg [stroke="#FAFAF4"],
+.rinfo[data-restaurant-theme] .rinfo-icon-btn svg [stroke="#FAFAF4"] {
+  stroke: var(--rinfo-text);
+}
+
+.rinfo[data-restaurant-theme] [stroke="#FF683C"] {
+  stroke: var(--rinfo-accent);
+}
+
+.rinfo[data-restaurant-theme] [fill="#FF683C"] {
+  fill: var(--rinfo-accent);
+}
+
+.rinfo[data-restaurant-theme] .rinfo-bar {
+  background: var(--rt-bar-bg, var(--rinfo-card-bg));
+}
+
+.rinfo[data-restaurant-theme] :is(.rinfo-enter, .rinfo-cart-badge) {
+  background: var(--rinfo-accent);
+  color: var(--rt-on-primary, #fafaf4);
+  border-radius: var(--rt-radius-button, 1.2rem);
+}
+
+.rinfo-loading {
+  min-block-size: 100dvh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  font-size: 16px;
+}
+
+.rinfo-loading .spinner-container {
+  min-height: 0;
+}
+
+.rinfo-loading .loading-spinner {
+  border-top-color: var(--rinfo-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rinfo-loading .loading-spinner {
+    animation: none;
+  }
+}

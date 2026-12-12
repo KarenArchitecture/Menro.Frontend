@@ -17,7 +17,7 @@
   margin-bottom: 0;
   text-align: right;
   font-size: 0.9rem;
-  color: var(--text-secondary, rgba(255, 255, 255, 0.6));
+  color: var(--text-secondary, rgb(var(--admin-overlay-rgb) / 0.6));
 }
 
 .rtab-count-badge {
@@ -27,7 +27,7 @@
   padding: 6px 14px;
   border-radius: 999px;
   background: rgba(245, 158, 11, 0.12);
-  color: var(--primary-color, #ff683c);
+  color: var(--admin-accent, #ff683c);
   font-weight: 700;
   font-size: 0.85rem;
   white-space: nowrap;
@@ -55,8 +55,8 @@
   min-height: 120px;
   padding: 18px 14px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgb(var(--admin-overlay-rgb) / 0.04);
+  border: 1px solid rgb(var(--admin-overlay-rgb) / 0.08);
   transition:
     border-color 0.15s ease,
     transform 0.15s ease,
@@ -66,7 +66,7 @@
 /* ---------- Add card ---------- */
 .rtab-card--add {
   cursor: pointer;
-  color: var(--text-secondary, #bbb);
+  color: var(--text-secondary, light-dark(var(--admin-muted), #bbb));
   background: transparent;
   border: 1.5px dashed rgba(245, 158, 11, 0.4);
   font-family: inherit;
@@ -75,13 +75,13 @@
 
 .rtab-card--add i {
   font-size: 1.3rem;
-  color: var(--primary-color, #ff683c);
+  color: var(--admin-accent, #ff683c);
 }
 
 .rtab-card--add:hover {
   border-color: var(--primary-color, #ff683c);
   background: rgba(245, 158, 11, 0.06);
-  color: var(--text-primary, #eaeaea);
+  color: var(--text-primary, light-dark(var(--admin-text), #eaeaea));
   transform: translateY(-2px);
 }
 
@@ -99,14 +99,14 @@
   align-items: center;
   justify-content: center;
   background: rgba(245, 158, 11, 0.14);
-  color: var(--primary-color, #ff683c);
+  color: var(--admin-accent, #ff683c);
   font-size: 1.05rem;
 }
 
 .rtab-card__label {
   font-weight: 700;
   font-size: 0.95rem;
-  color: var(--text-primary, #eaeaea);
+  color: var(--text-primary, light-dark(var(--admin-text), #eaeaea));
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -157,7 +157,7 @@
 }
 
 .rtab-delete-btn:hover {
-  color: #ef4444;
+  color: light-dark(var(--admin-danger-text), #ef4444);
 }
 
 /* ---------- Adding / editing state (input mode) ---------- */
@@ -170,11 +170,11 @@
 
 .rtab-input {
   width: 100%;
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid var(--border-color, #3a3a3a);
+  background: light-dark(rgb(20 24 31 / 0.04), rgba(0, 0, 0, 0.25));
+  border: 1px solid var(--border-color, light-dark(var(--admin-border), #3a3a3a));
   border-radius: 8px;
   padding: 8px 10px;
-  color: var(--text-primary, #eaeaea);
+  color: var(--text-primary, light-dark(var(--admin-text), #eaeaea));
   font-family: inherit;
   font-size: 0.9rem;
   text-align: center;
@@ -193,11 +193,11 @@
 }
 
 .rtab-confirm-btn {
-  color: #10b981;
+  color: light-dark(var(--admin-success-text), #10b981);
 }
 
 .rtab-cancel-btn {
-  color: var(--text-muted, #888);
+  color: var(--text-muted, light-dark(var(--admin-muted), #888));
 }
 
 /* ---------- Responsive ---------- */

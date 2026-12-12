@@ -4,7 +4,7 @@
   align-items: flex-start;
   gap: 0.4rem;
   width: min(92vw, 400px);
-  background: #141921; /* solid — هرچی زیرش هست رو کامل می‌پوشونه */
+  background: var(--t-surface);
   border: 1px solid rgba(255, 104, 60, 0.35);
   border-radius: 1.2rem;
   padding: 1.2rem 1.6rem;
@@ -15,14 +15,14 @@
 
 .pending-payment-banner__title {
   display: block;
-  color: #ff683c;
+  color: var(--menro-accent);
   font-size: 1.3rem;
   font-weight: 800;
 }
 
 .pending-payment-banner__text {
   display: block;
-  color: #e5e7eb;
+  color: var(--t-text);
   font-size: 1.15rem;
   line-height: 1.7;
 }

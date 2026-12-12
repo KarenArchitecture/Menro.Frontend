@@ -16,7 +16,7 @@
   margin: 4px 0 0;
   text-align: right;
   font-size: 0.9rem;
-  color: var(--text-secondary, rgba(255, 255, 255, 0.6));
+  color: var(--text-secondary, rgb(var(--admin-overlay-rgb) / 0.6));
 }
 
 .qrc-count-badge {
@@ -26,7 +26,7 @@
   padding: 6px 14px;
   border-radius: 999px;
   background: rgba(245, 158, 11, 0.12);
-  color: var(--primary-color, #ff683c);
+  color: var(--admin-accent, #ff683c);
   font-weight: 700;
   font-size: 0.85rem;
   white-space: nowrap;
@@ -46,8 +46,8 @@
   gap: 14px;
   padding: 18px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgb(var(--admin-overlay-rgb) / 0.04);
+  border: 1px solid rgb(var(--admin-overlay-rgb) / 0.08);
 }
 
 /* زمینه‌ی QR همیشه سفید است (quiet zone) */
@@ -73,8 +73,8 @@
   gap: 8px;
   padding: 6px 6px 6px 10px;
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid var(--border-color, #3a3a3a);
+  background: light-dark(rgb(20 24 31 / 0.04), rgba(0, 0, 0, 0.25));
+  border: 1px solid var(--border-color, light-dark(var(--admin-border), #3a3a3a));
 }
 
 .qrc-link {
@@ -84,7 +84,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 0.78rem;
-  color: var(--text-secondary, #bbb);
+  color: var(--text-secondary, light-dark(var(--admin-muted), #bbb));
 }
 
 /* ---------- Settings ---------- */
@@ -103,7 +103,7 @@
 .qrc-field__label {
   font-weight: 700;
   font-size: 0.9rem;
-  color: var(--text-primary, #eaeaea);
+  color: var(--text-primary, light-dark(var(--admin-text), #eaeaea));
 }
 
 .qrc-swatches {
@@ -116,7 +116,7 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.15);
+  border: 2px solid rgb(var(--admin-overlay-rgb) / 0.15);
   cursor: pointer;
   transition:
     transform 0.15s ease,
@@ -137,8 +137,8 @@
   align-self: flex-start;
   padding: 3px;
   border-radius: 10px;
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid var(--border-color, #3a3a3a);
+  background: light-dark(rgb(20 24 31 / 0.04), rgba(0, 0, 0, 0.25));
+  border: 1px solid var(--border-color, light-dark(var(--admin-border), #3a3a3a));
 }
 
 .qrc-segmented__btn {
@@ -146,7 +146,7 @@
   border: none;
   border-radius: 8px;
   background: transparent;
-  color: var(--text-secondary, #bbb);
+  color: var(--text-secondary, light-dark(var(--admin-muted), #bbb));
   font-family: inherit;
   font-size: 0.88rem;
   cursor: pointer;
@@ -157,7 +157,7 @@
 
 .qrc-segmented__btn--active {
   background: rgba(245, 158, 11, 0.16);
-  color: var(--primary-color, #ff683c);
+  color: var(--admin-accent, #ff683c);
   font-weight: 700;
 }
 
@@ -166,7 +166,7 @@
   align-items: center;
   gap: 10px;
   font-size: 0.9rem;
-  color: var(--text-primary, #eaeaea);
+  color: var(--text-primary, light-dark(var(--admin-text), #eaeaea));
   cursor: pointer;
 }
 
@@ -179,7 +179,7 @@
 .qrc-toggle em {
   font-style: normal;
   font-size: 0.8rem;
-  color: var(--text-muted, #888);
+  color: var(--text-muted, light-dark(var(--admin-muted), #888));
 }
 
 .qrc-toggle--disabled {
@@ -203,7 +203,7 @@
   border-radius: 10px;
   border: 1px solid rgba(245, 158, 11, 0.4);
   background: transparent;
-  color: var(--primary-color, #ff683c);
+  color: var(--admin-accent, #ff683c);
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 700;
@@ -247,7 +247,7 @@
   margin: 0;
   font-size: 0.82rem;
   line-height: 1.7;
-  color: var(--text-muted, #888);
+  color: var(--text-muted, light-dark(var(--admin-muted), #888));
 }
 
 .qrc-tip i {
@@ -260,7 +260,7 @@
   flex-direction: column;
   gap: 16px;
   padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgb(var(--admin-overlay-rgb) / 0.08);
 }
 
 .qrc-tables__head {
@@ -288,8 +288,8 @@
   gap: 10px;
   padding: 16px 14px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgb(var(--admin-overlay-rgb) / 0.04);
+  border: 1px solid rgb(var(--admin-overlay-rgb) / 0.08);
   transition: border-color 0.15s ease;
 }
 
@@ -305,7 +305,7 @@
   align-items: center;
   justify-content: center;
   background: rgba(245, 158, 11, 0.14);
-  color: var(--primary-color, #ff683c);
+  color: var(--admin-accent, #ff683c);
   font-size: 1.05rem;
 }
 
@@ -316,7 +316,7 @@
   white-space: nowrap;
   font-weight: 700;
   font-size: 0.95rem;
-  color: var(--text-primary, #eaeaea);
+  color: var(--text-primary, light-dark(var(--admin-text), #eaeaea));
 }
 
 /* ---------- Responsive ---------- */
@@ -355,8 +355,8 @@
   justify-content: center;
   padding: 14px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgb(var(--admin-overlay-rgb) / 0.04);
+  border: 1px solid rgb(var(--admin-overlay-rgb) / 0.08);
 }
 
 .qrc-card-preview img {
@@ -371,11 +371,11 @@
 .qrc-input {
   width: 100%;
   max-width: 420px;
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid var(--border-color, #3a3a3a);
+  background: light-dark(rgb(20 24 31 / 0.04), rgba(0, 0, 0, 0.25));
+  border: 1px solid var(--border-color, light-dark(var(--admin-border), #3a3a3a));
   border-radius: 8px;
   padding: 9px 12px;
-  color: var(--text-primary, #eaeaea);
+  color: var(--text-primary, light-dark(var(--admin-text), #eaeaea));
   font-family: inherit;
   font-size: 0.9rem;
 }

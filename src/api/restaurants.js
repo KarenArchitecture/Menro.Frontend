@@ -23,6 +23,13 @@ export const getRandomRestaurants = () =>
 export const getRestaurantBannerBySlug = (slug) =>
   publicAxios.get(`${RESTAURANT_URL}/${slug}/banner`).then((r) => r.data);
 
+export const restaurantBannerQuery = (slug) => ({
+  queryKey: ["restaurantBanner", slug],
+  queryFn: () => getRestaurantBannerBySlug(slug),
+  enabled: Boolean(slug),
+  refetchOnWindowFocus: false,
+});
+
 export const getRestaurantInfoBySlug = (slug) =>
   publicAxios.get(`${RESTAURANT_URL}/${slug}/info`).then((r) => r.data);
 

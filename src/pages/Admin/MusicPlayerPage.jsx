@@ -181,7 +181,7 @@ export default function MusicPlayerPage() {
      RENDER
   ------------------------------------------------------------------- */
   return (
-    <div className="admin-page">
+    <div className="admin-page admin-music-page">
       <MusicHeader />
 
       <div className="admin-content">

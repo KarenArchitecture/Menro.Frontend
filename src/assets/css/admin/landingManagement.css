@@ -9,14 +9,14 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgb(var(--admin-overlay-rgb) / 0.04);
+  border: 1px solid rgb(var(--admin-overlay-rgb) / 0.08);
   border-radius: 10px;
   padding: 12px 16px;
   margin-bottom: 18px;
   font-size: 13px;
   line-height: 1.9;
-  color: var(--text-muted, #a1a1aa);
+  color: var(--text-muted, light-dark(var(--admin-muted), #a1a1aa));
 }
 
 .landing-mgmt__info-banner i {
@@ -28,22 +28,22 @@
 .landing-mgmt__field-title {
   font-size: 14px;
   font-weight: 600;
-  color: var(--text-primary, #f4f4f5);
+  color: var(--text-primary, light-dark(var(--admin-text), #f4f4f5));
   margin-bottom: 4px;
 }
 
 .landing-mgmt__section-spacer {
   margin-top: 28px;
   padding-top: 20px;
-  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  border-top: 1px dashed rgb(var(--admin-overlay-rgb) / 0.08);
 }
 
 .landing-mgmt__hero-preview {
   margin-top: 14px;
   padding: 22px;
   border-radius: 12px;
-  background: #0f0f13;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: light-dark(var(--admin-surface), #0f0f13);
+  border: 1px solid rgb(var(--admin-overlay-rgb) / 0.06);
   font-size: 20px;
   font-weight: 700;
   text-align: center;
@@ -106,17 +106,17 @@
   padding: 0;
   border: none;
   background: none;
-  color: var(--text-muted, #a1a1aa);
+  color: var(--text-muted, light-dark(var(--admin-muted), #a1a1aa));
   font-size: 12.5px;
   cursor: pointer;
 }
 
 .landing-mgmt__hero-image-remove i {
-  color: #ef4444;
+  color: light-dark(var(--admin-danger-text), #ef4444);
 }
 
 .landing-mgmt__hero-image-remove:hover {
-  color: var(--text-primary, #f4f4f5);
+  color: var(--text-primary, light-dark(var(--admin-text), #f4f4f5));
 }
 
 .landing-mgmt__hero-image-previews {
@@ -146,7 +146,7 @@
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: var(--text-muted, #a1a1aa);
+  color: var(--text-muted, light-dark(var(--admin-muted), #a1a1aa));
 }
 
 .landing-mgmt__hero-image-window-label i {
@@ -159,8 +159,8 @@
   width: 100%;
   border-radius: 16px;
   overflow: hidden;
-  background: #0f0f13;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: light-dark(var(--admin-surface), #0f0f13);
+  border: 1px solid rgb(var(--admin-overlay-rgb) / 0.08);
 }
 
 .landing-mgmt__hero-image-window--laptop .landing-mgmt__hero-image-frame {
@@ -187,7 +187,7 @@
   justify-content: center;
   gap: 8px;
   font-size: 12.5px;
-  color: var(--text-muted, #a1a1aa);
+  color: var(--text-muted, light-dark(var(--admin-muted), #a1a1aa));
 }
 
 .landing-mgmt__hero-image-placeholder i {
@@ -259,14 +259,14 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.15);
+  border: 2px solid rgb(var(--admin-overlay-rgb) / 0.15);
   background: var(--preset-color);
   cursor: pointer;
   padding: 0;
 }
 
 .landing-mgmt__color-preset:hover {
-  border-color: rgba(255, 255, 255, 0.5);
+  border-color: rgb(var(--admin-overlay-rgb) / 0.5);
 }
 
 /* ----- FAQ list ----- */
@@ -278,8 +278,8 @@
 }
 
 .landing-mgmt__faq-row {
-  background: #16161c;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: light-dark(var(--admin-surface), #16161c);
+  border: 1px solid rgb(var(--admin-overlay-rgb) / 0.06);
   border-radius: 10px;
   padding: 14px 16px;
 }
@@ -291,7 +291,7 @@
   gap: 10px;
   background: none;
   border: none;
-  color: var(--text-primary, #f4f4f5);
+  color: var(--text-primary, light-dark(var(--admin-text), #f4f4f5));
   font-size: 14px;
   font-weight: 600;
   text-align: right;
@@ -301,7 +301,7 @@
 
 .landing-mgmt__faq-chevron {
   font-size: 12px;
-  color: var(--text-muted, #a1a1aa);
+  color: var(--text-muted, light-dark(var(--admin-muted), #a1a1aa));
   flex-shrink: 0;
 }
 
@@ -310,14 +310,14 @@
   padding-right: 22px;
   font-size: 13px;
   line-height: 1.9;
-  color: var(--text-muted, #a1a1aa);
+  color: var(--text-muted, light-dark(var(--admin-muted), #a1a1aa));
   white-space: pre-wrap;
 }
 
 .landing-mgmt__faq-actions {
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px dashed rgba(255, 255, 255, 0.06);
+  border-top: 1px dashed rgb(var(--admin-overlay-rgb) / 0.06);
   justify-content: flex-start;
 }
 
@@ -335,18 +335,18 @@
 }
 
 .landing-mgmt__save-status--success {
-  color: #22c55e;
+  color: light-dark(var(--admin-success-text), #22c55e);
 }
 
 .landing-mgmt__save-status--error {
-  color: #ef4444;
+  color: light-dark(var(--admin-danger-text), #ef4444);
 }
 
 /* ----- Reasons cap hint ----- */
 
 .landing-mgmt__limit-hint {
   font-size: 12.5px;
-  color: var(--text-muted, #a1a1aa);
+  color: var(--text-muted, light-dark(var(--admin-muted), #a1a1aa));
 }
 
 /* ----- Icon row: make room for the "انتخاب از لیست" button ----- */
@@ -387,9 +387,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #16161c;
-  color: #f4f4f5;
+  border: 1px solid rgb(var(--admin-overlay-rgb) / 0.08);
+  background: light-dark(var(--admin-surface), #16161c);
+  color: light-dark(var(--admin-text), #f4f4f5);
   font-size: 16px;
   cursor: pointer;
   transition:
@@ -400,7 +400,7 @@
 
 .landing-mgmt__icon-picker-item:hover {
   border-color: color-mix(in srgb, var(--accent, #f97316) 55%, transparent);
-  background: color-mix(in srgb, var(--accent, #f97316) 12%, #16161c);
+  background: color-mix(in srgb, var(--accent, #f97316) 12%, light-dark(var(--admin-surface), #16161c));
 }
 
 .landing-mgmt__icon-picker-item:active {
@@ -409,7 +409,7 @@
 
 .landing-mgmt__icon-picker-item.active {
   border-color: var(--accent, #f97316);
-  background: color-mix(in srgb, var(--accent, #f97316) 20%, #16161c);
+  background: color-mix(in srgb, var(--accent, #f97316) 20%, light-dark(var(--admin-surface), #16161c));
   color: var(--accent, #f97316);
 }
 /* ============================================================================
@@ -426,14 +426,14 @@
 }
 #landing-management-view .landing-mgmt__char-count {
   font-size: 11px;
-  color: var(--text-muted, rgba(255, 255, 255, 0.5));
+  color: var(--text-muted, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.5)));
   font-variant-numeric: tabular-nums;
 }
 
 /* زیرمتن توضیحات هر «دلیل» زیر عنوانش در لیست چرا منرو؟ */
 #landing-management-view .landing-mgmt__reason-subtitle {
   display: block;
-  color: var(--text-muted, rgba(255, 255, 255, 0.55));
+  color: var(--text-muted, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
   font-size: 12px;
   word-break: break-word;
 }

@@ -17,7 +17,6 @@ export default function MusicPlayerHeader() {
       message: "آیا از خروج مطمئن هستید؟",
       confirmText: "خروج",
       cancelText: "انصراف",
-      danger: true,
     });
 
     if (!ok) return;
@@ -41,7 +40,7 @@ export default function MusicPlayerHeader() {
         direction: "rtl",
       }}
     >
-      <button onClick={handleGoAdmin} className="mp-header__power-btn">
+      <button type="button" onClick={handleGoAdmin} className="mp-header__power-btn" aria-label="خروج از موزیک پلیر">
         <FaPowerOff size={35} />
       </button>
     </header>

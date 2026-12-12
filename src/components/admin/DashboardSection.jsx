@@ -7,7 +7,7 @@ import useDocumentTitle from "../../hooks/useDocumentTitle";
 
 export default function DashboardSection() {
   useDocumentTitle("داشبورد");
-  const { notify, confirmModal } = useGlobalUI();
+  const { notify } = useGlobalUI();
   const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -25,7 +25,7 @@ export default function DashboardSection() {
     };
 
     loadDashboard();
-  }, []);
+  }, [notify]);
 
   const formatTomans = (n) =>
     (Number(n) || 0).toLocaleString("fa-IR") + " تومان";
@@ -43,17 +43,7 @@ export default function DashboardSection() {
       <div className="panels-section">
         <div className="top-panel">
           <Panel title="درآمد کل" className="summary-panel">
-            <div
-              style={{
-                background: "rgba(255,255,255,.04)",
-                border: "1px solid rgba(255,255,255,.08)",
-                borderRadius: 12,
-                padding: 16,
-                display: "flex",
-                alignItems: "center",
-                gap: 12,
-              }}
-            >
+            <div className="dashboard-stat">
               <i
                 className="fas fa-dollar-sign"
                 style={{ color: "#ff683c", fontSize: 22 }}
@@ -68,26 +58,8 @@ export default function DashboardSection() {
           </Panel>
 
           <Panel title="آمار امروز" className="today-panel">
-            <div
-              className="today-stats-box"
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: 16,
-              }}
-            >
-              <div
-                className="today-stat"
-                style={{
-                  background: "rgba(255,255,255,.04)",
-                  border: "1px solid rgba(255,255,255,.08)",
-                  borderRadius: 12,
-                  padding: 16,
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 12,
-                }}
-              >
+            <div className="today-stats-box">
+              <div className="dashboard-stat">
                 <i
                   className="fas fa-shopping-basket"
                   style={{ color: "#10b981", fontSize: 22 }}
@@ -102,18 +74,7 @@ export default function DashboardSection() {
                 </div>
               </div>
 
-              <div
-                className="today-stat"
-                style={{
-                  background: "rgba(255,255,255,.04)",
-                  border: "1px solid rgba(255,255,255,.08)",
-                  borderRadius: 12,
-                  padding: 16,
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 12,
-                }}
-              >
+              <div className="dashboard-stat">
                 <i
                   className="fas fa-coins"
                   style={{ color: "#ff683c", fontSize: 22 }}
@@ -132,7 +93,6 @@ export default function DashboardSection() {
         <Panel
           title="نمودار فروش ماهانه"
           className="chart-panel"
-          style={{ gridColumn: "1 / -1" }}
         >
           <div className="chart-container">
             <LineChart

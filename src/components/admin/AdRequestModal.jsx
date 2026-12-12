@@ -182,8 +182,8 @@ export default function AdRequestModal({
               marginBottom: 16,
               borderRadius: 10,
               overflow: "hidden",
-              border: "1px solid rgba(255,255,255,0.08)",
-              background: "rgba(255,255,255,0.02)",
+              border: "1px solid rgb(var(--admin-overlay-rgb) / 0.08)",
+              background: "rgb(var(--admin-overlay-rgb) / 0.02)",
             }}
           >
             {request.imageUrl ? (
@@ -219,7 +219,7 @@ export default function AdRequestModal({
                 marginTop: 6,
                 padding: 10,
                 borderRadius: 8,
-                background: "rgba(255,255,255,0.03)",
+                background: "rgb(var(--admin-overlay-rgb) / 0.03)",
                 fontSize: 14,
                 lineHeight: 1.7,
               }}
@@ -261,8 +261,8 @@ export default function AdRequestModal({
                   padding: "10px 12px",
                   borderRadius: 8,
                   border: "1px solid rgba(248,113,113,0.6)",
-                  background: "rgba(0,0,0,0.45)",
-                  color: "#fafaf4",
+                  background: "light-dark(var(--admin-surface), rgba(0,0,0,0.45))",
+                  color: "var(--text-primary)",
                   fontSize: 14,
                 }}
               />

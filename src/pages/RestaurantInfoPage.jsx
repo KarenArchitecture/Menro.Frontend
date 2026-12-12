@@ -1,10 +1,14 @@
+import LoadingSpinner from "../components/common/LoadingSpinner";
 // src/pages/RestaurantInfoPage.jsx
 // Restaurant info page (opened from the "i" button in ShopBanner).
-// STATIC VERSION: all data comes from STATIC_INFO below. In the next step the
-// object is replaced by the API response of GET /api/public/restaurant/{slug}/info.
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
-import { getRestaurantInfoBySlug } from "../api/restaurants";
+import { useQuery } from "@tanstack/react-query";
+import {
+  getRestaurantInfoBySlug,
+  restaurantBannerQuery,
+} from "../api/restaurants";
+import { themeToCssVars } from "../Themes/restaurantThemes";
 import useDocumentTitle from "../hooks/useDocumentTitle";
 import useImageWithFallback from "../hooks/useImageWithFallback";
 import resolveFileUrl from "../utils/resolveFileUrl";
@@ -29,7 +33,6 @@ const RestaurantMapView = lazy(
 );
 import "../assets/css/restaurant-info.css";
 
-/* ---------------- static data (temporary) ---------------- */
 // "02:00" → "2:00" (مطابق طراحی: «۱۲:۰۰ تا ۲:۰۰»)
 const formatTime = (t) => (t ? t.replace(/^0([1-9]:)/, "$1") : "");
 
@@ -109,6 +112,14 @@ function RestaurantInfoPage() {
   const navigate = useNavigate();
   const { slug } = useParams();
   const cart = useCart();
+  const { data: banner, isPending: bannerPending } = useQuery({
+    ...restaurantBannerQuery(slug),
+    retry: false,
+  });
+  const restaurantTheme = banner?.theme;
+  const themeProps = restaurantTheme
+    ? { "data-restaurant-theme": "", style: themeToCssVars(restaurantTheme) }
+    : {};
 
   const [info, setInfo] = useState(null);
   const [status, setStatus] = useState("loading"); // loading | ready | notfound | error
@@ -146,17 +157,18 @@ function RestaurantInfoPage() {
 
   if (status === "notfound") return <Navigate to="/not-found" replace />;
 
-  if (status === "loading") {
+  if (status === "loading" || (status === "ready" && bannerPending)) {
     return (
-      <div className="rinfo rinfo-state" dir="rtl" role="status">
-        در حال بارگذاری...
+      <div className="rinfo rinfo-loading" {...themeProps} dir="rtl" role="status">
+        <LoadingSpinner />
+        <span>در حال بارگذاری</span>
       </div>
     );
   }
 
   if (status === "error" || !info) {
     return (
-      <div className="rinfo rinfo-state" dir="rtl">
+      <div className="rinfo rinfo-state" {...themeProps} dir="rtl">
         <p>دریافت اطلاعات رستوران با خطا مواجه شد</p>
         <button type="button" onClick={() => setReloadKey((k) => k + 1)}>
           تلاش دوباره
@@ -178,7 +190,7 @@ function RestaurantInfoPage() {
   const hasHours = Boolean(info.openTime && info.closeTime);
 
   return (
-    <div className="rinfo" dir="rtl">
+    <div className="rinfo" {...themeProps} dir="rtl">
       {/* ---------- hero (banner image + back / cart) ---------- */}
       <header
         className="rinfo-hero"
@@ -304,16 +316,16 @@ function RestaurantInfoPage() {
         {/* ---------- socials ---------- */}
         {socials.length > 0 && (
           <ul className="rinfo-socials">
-            {socials.map(({ key, label, Icon }) => (
-              <li key={key} className="rinfo-socials__item">
+            {socials.map((social) => (
+              <li key={social.key} className="rinfo-socials__item">
                 <a
                   className="rinfo-socials__link"
-                  href={info.socials[key]}
+                  href={info.socials[social.key]}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={label}
+                  aria-label={social.label}
                 >
-                  <Icon />
+                  <social.Icon />
                 </a>
               </li>
             ))}

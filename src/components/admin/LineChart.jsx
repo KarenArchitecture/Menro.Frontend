@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
+import { useTheme } from "../../context/ThemeContext";
 import {
   Chart,
   LineController,
@@ -22,11 +23,12 @@ Chart.register(
 
 export default function LineChart({ labels, datasetLabel, data, colorConfig }) {
   const canvasRef = useRef(null);
-  const chartRef = useRef(null);
+  const { isLight } = useTheme();
 
   useEffect(() => {
     if (!canvasRef.current) return;
     const ctx = canvasRef.current.getContext("2d");
+    const tickColor = isLight ? "#505d6e" : "#888";
 
     const gradient = ctx.createLinearGradient(0, 0, 0, 300);
     gradient.addColorStop(0, colorConfig.gradientStart);
@@ -58,35 +60,28 @@ export default function LineChart({ labels, datasetLabel, data, colorConfig }) {
         scales: {
           y: {
             beginAtZero: true,
-            ticks: { color: "#888" },
-            grid: { color: "#2f2f2f" },
+            ticks: { color: tickColor },
+            grid: { color: isLight ? "#d9dfe6" : "#2f2f2f" },
           },
-          x: { ticks: { color: "#888" }, grid: { display: false } },
+          x: { ticks: { color: tickColor }, grid: { display: false } },
         },
         plugins: {
           legend: { display: false },
-          tooltip: { backgroundColor: "#1E1E1E", padding: 10, cornerRadius: 8 },
+          tooltip: {
+            backgroundColor: isLight ? "#fff" : "#1e1e1e",
+            titleColor: isLight ? "#171e29" : "#fff",
+            bodyColor: isLight ? "#171e29" : "#fff",
+            borderColor: isLight ? "#cbd2db" : "transparent",
+            borderWidth: 1,
+            padding: 10,
+            cornerRadius: 8,
+          },
         },
       },
     });
 
-    chartRef.current = chart;
-
-    // Resize when parent size changes (after CSS injection/tab switch/etc.)
-    const ro = new ResizeObserver(() => {
-      chart.resize();
-    });
-    ro.observe(canvasRef.current.parentElement);
-
-    // Nudge once after mount to catch late style injection
-    setTimeout(() => chart.resize(), 0);
-
-    return () => {
-      ro.disconnect();
-      chart.destroy();
-      chartRef.current = null;
-    };
-  }, [labels, datasetLabel, data, colorConfig]);
+    return () => chart.destroy();
+  }, [labels, datasetLabel, data, colorConfig, isLight]);
 
   return <canvas ref={canvasRef} className="chart-canvas" />;
 }

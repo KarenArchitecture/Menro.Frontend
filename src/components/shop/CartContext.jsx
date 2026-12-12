@@ -149,12 +149,11 @@ export function CartProvider({ children }) {
       const key = keyOf(foodId, variantId);
       const wasPending = key in overridesRef.current;
       lastErrorRef.current = null;
-      overridesRef.current = { ...overridesRef.current, [key]: { quantity, addons, meta: { ...meta, foodId, variantId } } };
+      const previousMeta = overridesRef.current[key]?.meta;
+      const override = { quantity, addons, meta: { ...previousMeta, ...meta, foodId, variantId } };
+      overridesRef.current = { ...overridesRef.current, [key]: override };
 
-      setOverrides((prev) => ({
-        ...prev,
-        [key]: { quantity, addons, meta: { ...meta, foodId, variantId } },
-      }));
+      setOverrides((prev) => ({ ...prev, [key]: override }));
       if (!wasPending) setPendingCount((c) => c + 1);
 
       if (inFlightRef.current[key]) {
@@ -240,44 +239,28 @@ export function CartProvider({ children }) {
         map.delete(key);
         return;
       }
-      if (existing) {
-        const chosenAddons = ov.addons || [];
-        map.set(key, {
-          ...existing,
-          quantity: ov.quantity,
-          addons: chosenAddons,
-          // keep the per-addon quantities (read by the addons modal) in sync
-          // with the local edit, so the picker updates instantly
-          availableAddons: (existing.availableAddons || []).map((a) => {
-            const chosen = chosenAddons.find(
-              (x) => x.foodAddonId === a.foodAddonId,
-            );
-            return { ...a, quantity: chosen ? chosen.quantity : 0 };
-          }),
-          unitPrice: (existing.unitPrice - (existing.addons || []).reduce((sum, a) => sum + (a.extraPrice || 0) * a.quantity, 0))
-            + chosenAddons.reduce((sum, a) => sum + (existing.availableAddons.find(x => x.foodAddonId === a.foodAddonId)?.extraPrice || 0) * a.quantity, 0),
-          lineTotal: ((existing.unitPrice - (existing.addons || []).reduce((sum, a) => sum + (a.extraPrice || 0) * a.quantity, 0))
-            + chosenAddons.reduce((sum, a) => sum + (existing.availableAddons.find(x => x.foodAddonId === a.foodAddonId)?.extraPrice || 0) * a.quantity, 0)) * ov.quantity,
-        });
-      } else {
-        const unitPrice = ov.meta.unitPrice || 0;
-        map.set(key, {
-          id: `optimistic:${key}`,
-          foodId: ov.meta.foodId,
-          foodName: ov.meta.foodName || "",
-          imageUrl: ov.meta.imageUrl || null,
-          variantId: ov.meta.variantId,
-          variantName: ov.meta.variantName || "",
-          isDefaultVariant: ov.meta.isDefaultVariant ?? true,
-          quantity: ov.quantity,
-          unitPrice,
-          lineTotal: unitPrice * ov.quantity,
-          addons: ov.addons || [],
-          availableAddons: ov.meta.availableAddons || [],
-          rating: ov.meta.rating,
-          voters: ov.meta.voters,
-        });
-      }
+      const line = existing ?? { id: `optimistic:${key}`, ...ov.meta };
+      const availableAddons = (line.availableAddons ?? []).map((addon) => {
+        const selected = ov.addons.find((entry) => entry.foodAddonId === addon.foodAddonId);
+        return { ...addon, quantity: selected?.quantity ?? 0 };
+      });
+      const addons = ov.addons.map((selected) => ({
+        ...availableAddons.find((addon) => addon.foodAddonId === selected.foodAddonId),
+        ...selected,
+      }));
+      const addonsTotal = addons.reduce(
+        (sum, addon) => sum + (addon.extraPrice ?? 0) * addon.quantity,
+        0,
+      );
+      const unitPrice = line.unitPrice ?? 0;
+      map.set(key, {
+        ...line,
+        quantity: ov.quantity,
+        unitPrice,
+        lineTotal: unitPrice * ov.quantity + addonsTotal,
+        addons,
+        availableAddons,
+      });
     });
 
     return Array.from(map.values());

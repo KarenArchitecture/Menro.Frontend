@@ -6,14 +6,14 @@
   border-radius: 16px;
   overflow: hidden;
   border: none;
-  background: #1a1a1a;
+  background: light-dark(var(--admin-surface), #1a1a1a);
 }
 
 .bpe__restaurant-card-banner {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 1;
-  background: #141414;
+  background: light-dark(var(--admin-surface), #141414);
 }
 
 .bpe__restaurant-card-banner-img {
@@ -43,7 +43,7 @@
   right: 10px;
   background: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(2px);
-  color: var(--primary-color, #ff683c);
+  color: var(--admin-accent, #ff683c);
   font-size: 0.72rem;
   font-weight: 600;
   padding: 4px 10px;
@@ -59,7 +59,7 @@
   border-radius: 50%;
   border: none;
   background: rgba(0, 0, 0, 0.55);
-  color: #eee;
+  color: light-dark(var(--admin-text), #eee);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -79,12 +79,12 @@
   height: 64px;
   border-radius: 50%;
   overflow: hidden;
-  border: 3px solid #1a1a1a;
-  background: #222;
+  border: 3px solid light-dark(var(--admin-border), #1a1a1a);
+  background: light-dark(var(--admin-surface-raised), #222);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #777;
+  color: light-dark(var(--admin-muted), #777);
 }
 .bpe__restaurant-card-logo img {
   width: 100%;
@@ -106,7 +106,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--primary-color, #ff683c);
+  color: var(--admin-accent, #ff683c);
   font-weight: 700;
   font-size: 0.95rem;
   white-space: nowrap;
@@ -115,7 +115,7 @@
   font-size: 0.85rem;
 }
 .bpe__restaurant-card-voters {
-  color: var(--text-muted, #888);
+  color: var(--text-muted, light-dark(var(--admin-muted), #888));
   font-weight: 400;
   font-size: 0.85rem;
 }
@@ -126,21 +126,21 @@
   align-items: baseline;
   gap: 8px;
   min-width: 0;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgb(var(--admin-overlay-rgb) / 0.06);
   padding: 6px 14px;
   border-radius: 999px;
 }
 .bpe__restaurant-card-name {
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--text-primary, #eaeaea);
+  color: var(--text-primary, light-dark(var(--admin-text), #eaeaea));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .bpe__restaurant-card-category {
   font-size: 0.85rem;
-  color: var(--text-muted, #888);
+  color: var(--text-muted, light-dark(var(--admin-muted), #888));
   white-space: nowrap;
 }
 
@@ -158,7 +158,7 @@
   border-radius: 50%;
   border: none;
   background: rgba(0, 0, 0, 0.55);
-  color: #eee;
+  color: light-dark(var(--admin-text), #eee);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -179,6 +179,6 @@
 
 .bpe__restaurant-card-refresh-error {
   padding: 0 16px 14px;
-  color: #f87171;
+  color: light-dark(var(--admin-danger-text), #f87171);
   font-size: 0.8rem;
 }

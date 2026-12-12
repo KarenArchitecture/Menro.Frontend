@@ -75,7 +75,7 @@
     width: 3.4rem;
     height: 3.4rem;
     min-width: 3.4rem;
-    background: #13171e !important;
+    background: light-dark(var(--aem-surface), #13171e) !important;
     border: none;
     border-radius: 1rem;
     cursor: pointer;
@@ -274,7 +274,7 @@
     align-items: center;
     width: calc(var(--u) * 11.4);
     height: calc(var(--u) * 3.8);
-    background: #11161c;
+    background: light-dark(var(--aem-surface-deep), #11161c);
     border-radius: var(--u);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -318,4 +318,17 @@
 .aem-qty-item.active-n {
     background: var(--aem-accent);
     color: var(--aem-text);
+}
+
+html.theme-light .aem-modal {
+    --aem-bg: var(--t-bg);
+    --aem-surface: var(--t-surface);
+    --aem-surface-deep: var(--t-bg);
+    --aem-line: var(--t-hairline);
+    --aem-text: var(--t-text);
+    --aem-text-soft: var(--t-text-muted);
+}
+
+html.theme-light .aem-back-btn svg path {
+    stroke: var(--aem-text);
 }

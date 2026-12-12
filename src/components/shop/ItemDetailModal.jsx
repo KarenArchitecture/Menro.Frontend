@@ -30,10 +30,11 @@ const toPersianDigits = (value) => {
 const AddonScrollPicker = ({ value = 0, onChange, max = 99 }) => {
   const scrollRef = useRef(null);
   const numbers = Array.from({ length: max + 1 }, (_, i) => i);
+  if (value > max) numbers.push(value);
 
   useEffect(() => {
     if (scrollRef.current) {
-      const activeChild = scrollRef.current.children[value];
+      const activeChild = scrollRef.current.children[Math.min(value, max + 1)];
       if (activeChild) {
         activeChild.scrollIntoView({
           behavior: "smooth",
@@ -42,7 +43,7 @@ const AddonScrollPicker = ({ value = 0, onChange, max = 99 }) => {
         });
       }
     }
-  }, [value]);
+  }, [value, max]);
 
   return (
     <div className="addon-qty-scroll" ref={scrollRef} dir="ltr">
@@ -134,116 +135,44 @@ function ItemDetailModal({ item, onClose, onSelectComboFood }) {
     ? item.variants
     : [{ id: null, name: "", price: item.basePrice ?? item.price, isDefault: true, addons: item.addons || [] }], [item]);
 
-  const [selectedAddonsByVar, setSelectedAddonsByVar] = useState({});
-  const initializedVariants = useRef(new Set());
-
-  useEffect(() => {
-    initializedVariants.current = new Set();
-    setSelectedAddonsByVar({});
-  }, [item?.id]);
-
-  useEffect(() => {
-    variations.forEach((v) => {
-      if (initializedVariants.current.has(v.id)) return;
-      const cartItem = cart.getVariantItem(item.id, v.id);
-      if (cartItem) {
-        const map = {};
-        cartItem.addons.forEach((a) => {
-          map[a.foodAddonId] = a.quantity;
-        });
-        setSelectedAddonsByVar((prev) => ({ ...prev, [v.id]: map }));
-      }
-      initializedVariants.current.add(v.id);
-    });
-  }, [variations, cart, item?.id]);
-
-  const addonsByVar = useMemo(() => {
-    const map = {};
-    variations.forEach((v) => {
-      map[v.id] =
-        v.addons?.map((a) => ({
-          id: a.id,
-          name: a.name,
-          price: a.extraPrice,
-        })) || [];
-    });
-    return map;
-  }, [variations]);
-
   const fmt = (n) => (Number(n) || 0).toLocaleString("fa-IR");
 
-  const addonsToPayload = (variantId) =>
-    Object.entries(selectedAddonsByVar[variantId] || {})
-      .filter(([, qty]) => qty > 0)
-      .map(([foodAddonId, qty]) => ({
-        foodAddonId: Number(foodAddonId),
-        quantity: qty,
-      }));
-
-  const addonsTotalFor = (variantId) =>
-    Object.entries(selectedAddonsByVar[variantId] || {}).reduce(
-      (sum, [addonId, qty]) => {
-        const addon = addonsByVar[variantId]?.find(
-          (a) => a.id === Number(addonId),
-        );
-        return sum + (addon?.price || 0) * qty;
-      },
-      0,
-    );
-
-  const setVariantQty = (variantId, newQty) => {
-    const v = variations.find((vv) => vv.id === variantId);
+  const updateLine = (variant, quantity, addons) => {
     cart.setItem({
       foodId: item.id,
-      variantId,
-      quantity: Math.max(0, newQty),
-      addons: addonsToPayload(variantId),
+      variantId: variant.id,
+      quantity,
+      addons,
       meta: {
         foodName: item.name,
         imageUrl: item.imageUrl,
-        variantName: v?.name || "",
-        unitPrice: Number(v?.price || 0) + addonsTotalFor(variantId),
-        isDefaultVariant: v?.isDefault === true,
+        variantName: variant.name,
+        unitPrice: Number(variant.price || 0),
+        isDefaultVariant: variant.isDefault === true,
+        availableAddons: (variant.addons ?? []).map((addon) => ({
+          foodAddonId: addon.id,
+          name: addon.name,
+          extraPrice: addon.extraPrice,
+        })),
       },
     });
   };
 
-  // Addons belong to a variant, not the food itself. If the variant hasn't
-  // been added to the cart yet (qty === 0), there is nothing to attach the
-  // addon to — block the change and tell the person why, instead of
-  // silently updating local UI state that never reaches the cart.
-  const handleAddonQtyChange = (variantId, addon, newQty) => {
-    const existingQty = cart.getVariantItem(item.id, variantId)?.quantity ?? 0;
+  const setVariantQty = (variant, line, quantity) =>
+    updateLine(variant, Math.max(0, quantity), quantity > 0 ? (line?.addons ?? []) : []);
 
-    if (existingQty <= 0) {
+  const handleAddonQtyChange = (variant, line, addonId, newQty) => {
+    if (!line?.quantity) {
       showError(
         "ابتدا غذا را به سبد خرید اضافه کنید تا بتوانید مخلفات آن را انتخاب کنید.",
       );
       return;
     }
 
-    setSelectedAddonsByVar((prev) => {
-      const current = { ...(prev[variantId] || {}) };
-      if (newQty <= 0) delete current[addon.id];
-      else current[addon.id] = newQty;
-      return { ...prev, [variantId]: current };
-    });
+    const addons = line.addons.filter((addon) => addon.foodAddonId !== addonId);
+    if (newQty > 0) addons.push({ foodAddonId: addonId, quantity: newQty });
 
-    const nextAddons = { ...(selectedAddonsByVar[variantId] || {}) };
-    if (newQty <= 0) delete nextAddons[addon.id];
-    else nextAddons[addon.id] = newQty;
-
-    cart.setItem({
-      foodId: item.id,
-      variantId,
-      quantity: existingQty,
-      addons: Object.entries(nextAddons)
-        .filter(([, q]) => q > 0)
-        .map(([foodAddonId, q]) => ({
-          foodAddonId: Number(foodAddonId),
-          quantity: q,
-        })),
-    });
+    updateLine(variant, line.quantity, addons);
   };
 
   /* ---------- open/close animation ---------- */
@@ -375,9 +304,10 @@ function ItemDetailModal({ item, onClose, onSelectComboFood }) {
               </div>
 
               {variations.map((v) => {
-                const qty = cart.getVariantItem(item.id, v.id)?.quantity ?? 0;
-                const addons = addonsByVar[v.id] || [];
-                const unitPrice = Number(v.price || 0) + addonsTotalFor(v.id);
+                const line = cart.getVariantItem(item.id, v.id);
+                const qty = line?.quantity ?? 0;
+                const addons = v.addons ?? [];
+                const price = line?.lineTotal ?? v.price;
                 const isVariantAdded = qty > 0;
 
                 return (
@@ -386,7 +316,7 @@ function ItemDetailModal({ item, onClose, onSelectComboFood }) {
                       <div className="variant-pill">
                         <span className="variant-name">{v.name}{v.isAvailable === false ? " (ناموجود)" : ""}</span>
                         <span className="variant-price">
-                          {fmt(unitPrice)}{" "}
+                          {fmt(price)}{" "}
                           <span className="variant-currency">تومان</span>
                         </span>
                       </div>
@@ -395,7 +325,7 @@ function ItemDetailModal({ item, onClose, onSelectComboFood }) {
                         <button
                           className="qty-btn"
                           disabled={v.isAvailable === false}
-                          onClick={() => setVariantQty(v.id, qty + 1)}
+                          onClick={() => setVariantQty(v, line, qty + 1)}
                         >
                           +
                         </button>
@@ -404,7 +334,7 @@ function ItemDetailModal({ item, onClose, onSelectComboFood }) {
                         </span>
                         <button
                           className="qty-btn"
-                          onClick={() => setVariantQty(v.id, qty - 1)}
+                          onClick={() => setVariantQty(v, line, qty - 1)}
                         >
                           −
                         </button>
@@ -421,9 +351,8 @@ function ItemDetailModal({ item, onClose, onSelectComboFood }) {
                         <ul className="addons-list">
                           {addons.map((a) => {
                             const currentQty =
-                              selectedAddonsByVar[v.id]?.[a.id] || 0;
-                            const displayPrice =
-                              currentQty === 0 ? a.price : a.price * currentQty;
+                              line?.addons.find((addon) => addon.foodAddonId === a.id)?.quantity ?? 0;
+                            const displayPrice = a.extraPrice * (currentQty || 1);
 
                             return (
                               <li
@@ -445,9 +374,8 @@ function ItemDetailModal({ item, onClose, onSelectComboFood }) {
                                     <AddonScrollPicker
                                       value={currentQty}
                                       onChange={(newQty) =>
-                                        handleAddonQtyChange(v.id, a, newQty)
+                                        handleAddonQtyChange(v, line, a.id, newQty)
                                       }
-                                      max={10}
                                     />
                                   </div>
                                 </div>

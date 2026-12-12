@@ -10,7 +10,6 @@ const formatIR = (n) => Number(n || 0).toLocaleString("fa-IR");
 
 export default function CheckoutFooter({
   total,
-  items = [],
   discount = 0,
   onConfirm,
   restaurantId,
@@ -135,7 +134,7 @@ export default function CheckoutFooter({
             : it.foodName,
           hasAddons: it.hasAddons,
           quantity: it.quantity,
-          unitPrice: it.unitPrice,
+          lineTotal: it.lineTotal ?? it.unitPrice,
         })),
         total: result.totalPrice,
       });

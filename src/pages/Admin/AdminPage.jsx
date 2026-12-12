@@ -48,7 +48,7 @@ import ownerRestaurantAxios from "../../api/ownerRestaurantAxios";
 import { useQuery } from "@tanstack/react-query";
 import { getOwnerComments } from "../../api/ownerComments";
 import { useAuth } from "../../context/AuthContext";
-import { useGlobalUI } from "../../components/common/GlobalUI";
+import "../../assets/css/admin/palette.css";
 
 export default function AdminPage() {
   useDocumentTitle("پنل مدیریت");
@@ -68,7 +68,7 @@ export default function AdminPage() {
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [hasNewRequest, setHasNewRequest] = useState(false);
-  const [restaurantId, setRestaurantId] = useState();
+  const [, setRestaurantId] = useState();
 
   const isOwner = (user?.roles || []).some((r) => r.toLowerCase() === "owner");
   const isAdmin = (user?.roles || []).some((r) => r.toLowerCase() === "admin");
@@ -204,7 +204,7 @@ export default function AdminPage() {
       />
 
       <main className="main-content">
-        <AdminHeader userName="کاربر ادمین" onHamburger={toggleSidebar} />
+        <AdminHeader onHamburger={toggleSidebar} sidebarOpen={sidebarOpen} />
 
         <section className="content-view active">{renderActiveView()}</section>
       </main>

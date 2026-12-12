@@ -413,3 +413,35 @@
     opacity: 0.95;
   }
 }
+
+html.theme-light .protected-action-backdrop {
+  background: rgba(12, 15, 20, 0.45);
+}
+
+html.theme-light .protected-action-modal {
+  background: var(--t-surface);
+  border-color: var(--t-border);
+  box-shadow: 0 18px 40px rgba(12, 15, 20, 0.2);
+}
+
+html.theme-light :is(.protected-action-close, .protected-action-later, .protected-action-icon) {
+  background: var(--t-hairline);
+  color: var(--t-text);
+}
+
+html.theme-light :is(.protected-action-close, .protected-action-later):hover {
+  background: color-mix(in srgb, var(--t-text) 12%, transparent);
+}
+
+html.theme-light .protected-action-title {
+  color: var(--t-text);
+}
+
+html.theme-light .protected-action-description {
+  color: var(--t-text-muted);
+}
+
+html.theme-light .protected-action-login {
+  background: var(--menro-accent);
+  color: var(--t-text);
+}

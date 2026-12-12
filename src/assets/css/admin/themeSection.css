@@ -23,7 +23,7 @@
 /* --- Grid --- */
 .theme-picker__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
   gap: 16px;
   min-width: 0;
   margin: 0;
@@ -214,5 +214,5 @@
   line-height: 1.8;
 }
 .theme-picker__message--error {
-  color: #ef7777;
+  color: light-dark(var(--admin-danger-text), #ef7777);
 }

@@ -20,23 +20,11 @@
 /* --- Fonts --- */
 @import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap");
 
-/* --- Color tokens (shared design tokens used throughout the dashboard) --- */
-:root {
-  --primary-color: #ff683c;
-  --primary-color-dark: #e2582f;
-  --bg-dark: #121212;
-  --bg-light: #1e1e1e;
-  --border-color: #2f2f2f;
-  --text-primary: #eaeaea;
-  --text-secondary: #bbb;
-  --text-muted: #888;
-  --status-active: #10b981;
-  --status-danger: #ef4444;
-
+.blog-mgmt {
   /* Used by .mh-input / .blog-mgmt__search-submit (originally scoped to
      .music-hub elsewhere in admin-dashboard.css); defined here at :root so
      the blog search box renders identically without that ancestor class. */
-  --mh-border: rgba(255, 255, 255, 0.09);
+  --mh-border: rgb(var(--admin-overlay-rgb) / 0.09);
   --mh-accent: var(--primary-color, #ff683c);
 }
 
@@ -150,7 +138,7 @@ ul {
 }
 
 #blog-management-view .content-tab-link.active {
-  color: var(--primary-color);
+  color: var(--admin-accent);
   border-bottom-color: var(--primary-color);
 }
 
@@ -235,11 +223,11 @@ ul {
   background-color: var(--primary-color-dark);
 }
 #blog-management-view .btn-secondary {
-  background-color: #333;
+  background-color: light-dark(var(--admin-surface-raised), #333);
   color: var(--text-secondary);
 }
 #blog-management-view .btn-secondary:hover {
-  background-color: #444;
+  background-color: light-dark(var(--admin-surface-raised), #444);
 }
 #blog-management-view .btn-icon {
   background: none;
@@ -266,8 +254,8 @@ ul {
 #blog-management-view .input-group input[type="file"] {
   width: 100%;
   padding: 12px;
-  background-color: #252525;
-  border: 1px solid #333;
+  background-color: light-dark(var(--admin-surface-raised), #252525);
+  border: 1px solid light-dark(var(--admin-border), #333);
   border-radius: 8px;
   color: var(--text-primary);
   box-sizing: border-box;
@@ -288,8 +276,8 @@ ul {
 #blog-management-view textarea {
   width: 100%;
   padding: 12px;
-  background-color: #252525;
-  border: 1px solid #333;
+  background-color: light-dark(var(--admin-surface-raised), #252525);
+  border: 1px solid light-dark(var(--admin-border), #333);
   border-radius: 8px;
   color: var(--text-primary);
   box-sizing: border-box;
@@ -324,7 +312,7 @@ ul {
 }
 #blog-management-view .modal {
   width: min(720px, 92vw);
-  background: #1b1b1b;
+  background: light-dark(var(--admin-surface), #1b1b1b);
   border: 1px solid var(--border-color);
   border-radius: 10px;
   padding: 16px;
@@ -355,21 +343,21 @@ ul {
   border-radius: 6px;
   border: none;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgb(var(--admin-overlay-rgb) / 0.06);
   transition: background 0.15s ease;
 }
 #blog-management-view .btn-icon:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgb(var(--admin-overlay-rgb) / 0.12);
 }
 #blog-management-view .btn-icon.btn-danger {
-  color: #ef4444;
+  color: light-dark(var(--admin-danger-text), #ef4444);
 }
 #blog-management-view .btn-icon.btn-danger:hover {
   background: rgba(239, 68, 68, 0.15);
 }
 
 #blog-management-view .modal {
-  background: var(--card-bg, #161b22);
+  background: var(--card-bg, light-dark(var(--admin-surface), #161b22));
   border-radius: 12px;
   padding: 20px;
   max-width: 600px;
@@ -398,15 +386,15 @@ ul {
 #blog-management-view .form-vertical input[type="text"],
 #blog-management-view .form-vertical input[type="file"] {
   width: 100%;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgb(var(--admin-overlay-rgb) / 0.06);
+  border: 1px solid rgb(var(--admin-overlay-rgb) / 0.1);
   border-radius: 8px;
   padding: 8px 10px;
-  color: #fafaf4;
+  color: light-dark(var(--admin-text), #fafaf4);
 }
 
 #blog-management-view .form-error {
-  color: #f87171;
+  color: light-dark(var(--admin-danger-text), #f87171);
   font-size: 13px;
   margin-top: 4px;
 }
@@ -415,12 +403,12 @@ ul {
   height: 36px;
   border-radius: 10px;
   padding: 0 12px;
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text, #fafaf4);
+  border: 1px solid var(--border, rgb(var(--admin-overlay-rgb) / 0.12));
+  background: rgb(var(--admin-overlay-rgb) / 0.05);
+  color: var(--text, light-dark(var(--admin-text), #fafaf4));
 }
 #blog-management-view .btn:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgb(var(--admin-overlay-rgb) / 0.08);
 }
 #blog-management-view .btn-primary {
   border-color: transparent;
@@ -437,7 +425,7 @@ ul {
 }
 #blog-management-view .btn-danger {
   background: rgba(220, 38, 38, 0.15);
-  color: #fca5a5;
+  color: light-dark(var(--admin-danger-text), #fca5a5);
   border-color: rgba(220, 38, 38, 0.25);
 }
 #blog-management-view .btn-danger:hover {
@@ -447,7 +435,7 @@ ul {
 /* --- Custom icon list (reused for the display-categories list) --- */
 #blog-management-view .custom-icons-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 10px;
 }
 #blog-management-view .custom-icon-row {
@@ -455,9 +443,9 @@ ul {
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--border, rgb(var(--admin-overlay-rgb) / 0.08));
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgb(var(--admin-overlay-rgb) / 0.02);
 }
 #blog-management-view .custom-icon-row .icon {
   width: 36px;
@@ -466,8 +454,8 @@ ul {
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: rgb(var(--admin-overlay-rgb) / 0.05);
+  border: 1px solid var(--border, rgb(var(--admin-overlay-rgb) / 0.08));
 }
 #blog-management-view .custom-icon-row img {
   width: 22px;
@@ -476,7 +464,7 @@ ul {
 }
 #blog-management-view .custom-icon-row .name {
   flex: 1 1 auto;
-  color: var(--text, #fafaf4);
+  color: var(--text, light-dark(var(--admin-text), #fafaf4));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -498,7 +486,7 @@ ul {
 
 /* --- Empty / loading hint --- */
 #blog-management-view .empty-hint {
-  color: #94a3b8;
+  color: light-dark(var(--admin-muted), #94a3b8);
   background: rgba(148, 163, 184, 0.12);
   border: 1px dashed rgba(148, 163, 184, 0.35);
   border-radius: 12px;
@@ -514,7 +502,7 @@ ul {
   padding: 0 14px;
   border-radius: 10px;
   border: 1px solid var(--mh-border);
-  background: rgba(0, 0, 0, 0.25);
+  background: light-dark(rgb(20 24 31 / 0.04), rgba(0, 0, 0, 0.25));
   color: var(--text-primary);
   outline: none;
   font: inherit;
@@ -562,7 +550,7 @@ ul {
   height: 80px;
   border-radius: 10px;
   overflow: hidden;
-  background: #1a1f27;
+  background: light-dark(var(--admin-surface-raised), #1a1f27);
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -580,7 +568,7 @@ ul {
 }
 
 .blog-mgmt__category-empty {
-  color: #9ca3af; /* خاکستری کم‌رنگ، هم‌خانواده با رنگ‌های خنثی/muted رایج */
+  color: light-dark(var(--admin-muted), #9ca3af); /* خاکستری کم‌رنگ، هم‌خانواده با رنگ‌های خنثی/muted رایج */
   font-style: italic;
   font-size: 0.85em;
 }
@@ -619,12 +607,12 @@ ul {
 }
 #blog-management-view .blog-mgmt__cat-name strong {
   display: block;
-  color: var(--text, #fafaf4);
+  color: var(--text, light-dark(var(--admin-text), #fafaf4));
   word-break: break-word;
 }
 #blog-management-view .blog-mgmt__cat-subtitle {
   display: block;
-  color: var(--text-muted, rgba(255, 255, 255, 0.55));
+  color: var(--text-muted, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
   font-size: 12px;
   word-break: break-word;
 }
@@ -633,7 +621,7 @@ ul {
   height: 32px;
   border-radius: 8px;
   background: var(--cat-color, #5a302f);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgb(var(--admin-overlay-rgb) / 0.15);
   flex: 0 0 auto;
 }
 
@@ -646,7 +634,7 @@ ul {
 }
 #blog-management-view .blog-mgmt__char-count {
   font-size: 11px;
-  color: var(--text-muted, rgba(255, 255, 255, 0.5));
+  color: var(--text-muted, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.5)));
   font-variant-numeric: tabular-nums;
 }
 /* ---------- Add/update post modal ---------- */
@@ -655,9 +643,9 @@ ul {
   max-width: 100%;
   aspect-ratio: 16 / 9;
   margin: 0 auto 10px;
-  border: 1px solid #333;
+  border: 1px solid light-dark(var(--admin-border), #333);
   border-radius: 12px;
-  background: #1c1c1c;
+  background: light-dark(var(--admin-surface), #1c1c1c);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -674,7 +662,7 @@ ul {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  color: #666;
+  color: light-dark(var(--admin-muted), #666);
   font-size: 13px;
 }
 #blog-management-view .blog-mgmt__cover-placeholder i {
@@ -710,7 +698,7 @@ ul {
   border: 2px solid var(--bg-light);
 }
 #blog-management-view .blog-mgmt__posts-scroll::-webkit-scrollbar-thumb:hover {
-  background: #3a3a3a;
+  background: light-dark(var(--admin-surface-raised), #3a3a3a);
 }
 
 @media (max-width: 720px) {
@@ -776,7 +764,7 @@ ul {
   border: 2px solid var(--bg-light);
 }
 #blog-management-view .blog-mgmt__tags-scroll::-webkit-scrollbar-thumb:hover {
-  background: #3a3a3a;
+  background: light-dark(var(--admin-surface-raised), #3a3a3a);
 }
 
 @media (max-width: 720px) {
@@ -803,14 +791,14 @@ ul {
   padding: 10px 14px;
   border: 1px solid var(--border-color);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgb(var(--admin-overlay-rgb) / 0.02);
   transition:
     border-color 0.15s ease,
     background 0.15s ease;
 }
 #blog-management-view .blog-mgmt__admin-tag-item:hover {
   border-color: rgba(245, 158, 11, 0.35);
-  background: rgba(255, 255, 255, 0.035);
+  background: rgb(var(--admin-overlay-rgb) / 0.035);
 }
 #blog-management-view .blog-mgmt__admin-tag-right {
   display: flex;
@@ -819,7 +807,7 @@ ul {
   min-width: 0;
 }
 #blog-management-view .blog-mgmt__tag-hash {
-  color: var(--primary-color);
+  color: var(--admin-accent);
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -862,7 +850,7 @@ ul {
   margin: 0;
   border-radius: 6px;
   border: 1.5px solid var(--border-color);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgb(var(--admin-overlay-rgb) / 0.03);
   position: relative;
   cursor: pointer;
   transition:
@@ -883,7 +871,7 @@ ul {
   margin: auto;
   width: 5px;
   height: 9px;
-  border: solid #171310;
+  border: solid light-dark(var(--admin-border), #171310);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg) translate(-1px, -1.5px);
 }
@@ -917,6 +905,6 @@ ul {
 }
 
 .blog-mgmt__author-me {
-  color: var(--accent-color, #f0a833); /* رنگ accent سایتت رو جایگزین کن */
+  color: var(--accent-color, #f0a833);
   font-weight: 600;
 }

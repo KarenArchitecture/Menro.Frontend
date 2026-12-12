@@ -5,17 +5,34 @@
 
 .gui-toast-stack,
 .gui-modal-backdrop {
-  --gui-primary: var(--primary-color, #ff683c);
-  --gui-primary-dark: var(--primary-color-dark, #e2582f);
+  --gui-primary: var(--menro-accent);
+  --gui-primary-dark: var(--menro-accent-hover);
   --gui-bg: var(--bg-light, #1e1e1e);
   --gui-border: var(--border-color, #2f2f2f);
   --gui-text: var(--text-primary, #eaeaea);
   --gui-text-muted: var(--text-muted, #888);
   --gui-success: var(--status-active, #10b981);
   --gui-danger: var(--status-danger, #ef4444);
-  --gui-warning: #ff683c;
+  --gui-warning: var(--menro-accent);
+  --gui-ghost: rgba(255, 255, 255, 0.05);
+  --gui-hover: rgba(255, 255, 255, 0.09);
+  --gui-backdrop: rgba(0, 0, 0, 0.7);
   --gui-info: #38bdf8;
   font-family: "Vazirmatn", sans-serif;
+}
+
+html.theme-light :is(.gui-toast-stack, .gui-modal-backdrop) {
+  --gui-bg: var(--t-surface);
+  --gui-border: var(--t-border);
+  --gui-text: var(--t-text);
+  --gui-text-muted: var(--t-text-muted);
+  --gui-success: #126444;
+  --gui-danger: #a52232;
+  --gui-warning: #865207;
+  --gui-info: #23558e;
+  --gui-ghost: var(--t-hairline);
+  --gui-hover: color-mix(in srgb, var(--t-text) 12%, transparent);
+  --gui-backdrop: rgba(12, 15, 20, 0.45);
 }
 
 /* ==========================================================================
@@ -44,6 +61,7 @@
   background: var(--gui-bg);
   border: 1px solid var(--gui-border);
   border-inline-start: 3px solid var(--gui-info);
+  color: var(--gui-text);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
   animation: gui-toast-in 0.22s ease;
 }
@@ -126,7 +144,7 @@
 }
 
 .gui-toast__close:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--gui-hover);
   color: var(--gui-text);
 }
 
@@ -151,7 +169,7 @@
   position: fixed;
   inset: 0;
   z-index: 10001;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--gui-backdrop);
   backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
@@ -248,12 +266,12 @@
 }
 
 .gui-btn--ghost {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--gui-ghost);
   border: 1px solid var(--gui-border);
   color: var(--gui-text);
 }
 .gui-btn--ghost:hover {
-  background: rgba(255, 255, 255, 0.09);
+  background: var(--gui-hover);
 }
 
 /* ==========================================================================

@@ -35,7 +35,7 @@ export default function CommentModal({
     return (
       <span style={{ letterSpacing: 2, direction: "ltr", display: "inline-block" }}>
         <span style={{ color: "#ff683c" }}>{"★".repeat(r)}</span>
-        <span style={{ color: "rgba(255,255,255,0.2)" }}>
+        <span style={{ color: "rgb(var(--admin-overlay-rgb) / 0.2)" }}>
           {"★".repeat(5 - r)}
         </span>
       </span>
@@ -142,7 +142,7 @@ export default function CommentModal({
                 marginTop: 6,
                 padding: 10,
                 borderRadius: 8,
-                background: "rgba(255,255,255,0.03)",
+                background: "rgb(var(--admin-overlay-rgb) / 0.03)",
                 fontSize: 14,
                 lineHeight: 1.7,
               }}
@@ -196,8 +196,8 @@ export default function CommentModal({
                     padding: "10px 12px",
                     borderRadius: 8,
                     border: "1px solid rgba(245,158,11,0.6)",
-                    background: "rgba(0,0,0,0.45)",
-                    color: "#fafaf4",
+                    background: "light-dark(var(--admin-surface), rgba(0,0,0,0.45))",
+                    color: "var(--text-primary)",
                     fontSize: 14,
                   }}
                 />
@@ -223,8 +223,8 @@ export default function CommentModal({
                     padding: "10px 12px",
                     borderRadius: 8,
                     border: "1px solid rgba(248,113,113,0.6)",
-                    background: "rgba(0,0,0,0.45)",
-                    color: "#fafaf4",
+                    background: "light-dark(var(--admin-surface), rgba(0,0,0,0.45))",
+                    color: "var(--text-primary)",
                     fontSize: 14,
                   }}
                 />

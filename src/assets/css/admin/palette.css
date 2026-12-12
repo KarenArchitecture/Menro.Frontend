@@ -1,0 +1,39 @@
+:root {
+  --admin-overlay-rgb: 255 255 255;
+  --admin-bg: var(--t-bg);
+  --admin-surface: #fff;
+  --admin-surface-raised: #e9edf2;
+  --admin-border: #cbd2db;
+  --admin-text: #171e29;
+  --admin-muted: #505d6e;
+  --admin-danger-text: #a52232;
+  --admin-success-text: #126444;
+  --admin-warning-text: #865207;
+  --admin-info-text: #23558e;
+}
+
+html.theme-light {
+  --admin-overlay-rgb: 20 24 31;
+}
+
+:where(.dashboard-container, .bpe, .admin-music-page) {
+  --primary-color: var(--menro-accent);
+  --primary-color-dark: var(--menro-accent-hover);
+  --bg-dark: light-dark(var(--admin-bg), #121212);
+  --bg-light: light-dark(var(--admin-surface), #1e1e1e);
+  --border-color: light-dark(var(--admin-border), #2f2f2f);
+  --text-primary: light-dark(var(--admin-text), #eaeaea);
+  --text-secondary: light-dark(var(--admin-muted), #bbb);
+  --text-muted: light-dark(var(--admin-muted), #888);
+  --status-active: light-dark(var(--admin-success-text), #10b981);
+  --status-danger: light-dark(var(--admin-danger-text), #ef4444);
+  --admin-accent: var(--menro-accent);
+
+  color: var(--text-primary);
+  background: var(--bg-dark);
+}
+
+.admin-music-page {
+  min-height: 100dvh;
+  padding: clamp(12px, 3vw, 32px);
+}

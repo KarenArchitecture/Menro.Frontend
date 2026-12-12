@@ -52,3 +52,12 @@
         transform: translateY(0);
     }
 }
+
+html.theme-light .toast-item {
+    background: var(--t-surface);
+    color: var(--t-text);
+    box-shadow: var(--t-shadow);
+}
+
+html.theme-light .toast-success i { color: #126444; }
+html.theme-light .toast-error i { color: #a52232; }

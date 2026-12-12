@@ -19,8 +19,9 @@
   margin-top: 8px;
   padding: 14px 16px;
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(248, 250, 252, 0.06);
+  background: light-dark(var(--admin-surface-raised), rgba(15, 23, 42, 0.9));
+  color: var(--text-primary);
+  border: 1px solid light-dark(rgb(20 24 31 / 0.06), rgba(248, 250, 252, 0.06));
 }
 
 .subscription-box__title {
@@ -39,7 +40,7 @@
 
 .subscription-box__hint {
   margin-top: 6px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
   opacity: 0.7;
 }
 
@@ -60,11 +61,11 @@
 
 .restaurant-profile-panel .view-header h3 i,
 .subscription-box__title i {
-  color: var(--primary-color);
+  color: var(--admin-accent);
 }
 
 .restaurant-status-pill {
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
   font-weight: 700;
   padding: 5px 14px;
   border-radius: 999px;
@@ -73,17 +74,17 @@
 
 .restaurant-status-pill--approved {
   background: rgba(16, 185, 129, 0.14);
-  color: #10b981;
+  color: light-dark(var(--admin-success-text), #10b981);
 }
 
 .restaurant-status-pill--pending {
   background: rgba(245, 158, 11, 0.14);
-  color: #ff683c;
+  color: var(--menro-accent);
 }
 
 .restaurant-status-pill--rejected {
   background: rgba(239, 68, 68, 0.14);
-  color: #ef4444;
+  color: light-dark(var(--admin-danger-text), #ef4444);
 }
 
 .restaurant-reject-banner {
@@ -93,8 +94,8 @@
   margin-top: 12px;
   padding: 12px 14px;
   border-radius: 10px;
-  font-size: 0.88rem;
-  color: #f87171;
+  font-size: max(0.88rem, var(--admin-mobile-small-text, 0px));
+  color: light-dark(var(--admin-danger-text), #f87171);
   background: rgba(239, 68, 68, 0.1);
   border: 1px solid rgba(239, 68, 68, 0.25);
 }
@@ -165,7 +166,7 @@
 }
 
 .image-field .image-placeholder {
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   opacity: 0.7;
 }
 
@@ -179,9 +180,9 @@
   display: block;
   margin-top: -6px;
   margin-bottom: 10px;
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--admin-mobile-small-text, 0px));
   font-weight: 400;
-  color: var(--text-secondary, rgba(255, 255, 255, 0.55));
+  color: var(--text-secondary, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
 }
 
 @media (max-width: 900px) {
@@ -236,8 +237,8 @@
   border: 1px solid var(--border-color);
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.02),
-    rgba(0, 0, 0, 0.15)
+    rgb(var(--admin-overlay-rgb) / 0.02),
+    light-dark(rgb(20 24 31 / 0.04), rgba(0, 0, 0, 0.15))
   );
   color: var(--text-primary);
   font-size: 1rem;
@@ -262,7 +263,7 @@
   background: linear-gradient(
     135deg,
     rgba(245, 158, 11, 0.12),
-    rgba(0, 0, 0, 0.2)
+    light-dark(rgb(20 24 31 / 0.04), rgba(0, 0, 0, 0.2))
   );
   transform: translateY(-1px);
 }
@@ -281,9 +282,9 @@
 /* ===== Slug (restaurant URL) field ===== */
 .slug-label-hint {
   margin-right: 6px;
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--admin-mobile-small-text, 0px));
   font-weight: 400;
-  color: var(--text-secondary, rgba(255, 255, 255, 0.55));
+  color: var(--text-secondary, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
 }
 
 .slug-input-group {
@@ -294,8 +295,8 @@
   overflow: hidden;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.02),
-    rgba(0, 0, 0, 0.15)
+    rgb(var(--admin-overlay-rgb) / 0.02),
+    light-dark(rgb(20 24 31 / 0.04), rgba(0, 0, 0, 0.15))
   );
   transition:
     border-color 0.18s ease,
@@ -311,9 +312,9 @@
   display: flex;
   align-items: center;
   padding: 0 12px;
-  font-size: 0.8rem;
-  color: var(--text-muted, #888);
-  background: rgba(255, 255, 255, 0.03);
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
+  color: var(--text-muted, light-dark(var(--admin-muted), #888));
+  background: rgb(var(--admin-overlay-rgb) / 0.03);
   border-inline-end: 1px solid var(--border-color);
   white-space: nowrap;
   direction: ltr;
@@ -338,9 +339,9 @@
   border: none;
   border-inline-start: 1px solid var(--border-color);
   background: rgba(245, 158, 11, 0.12);
-  color: var(--primary-color);
+  color: var(--admin-accent);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease;
@@ -360,15 +361,15 @@
   align-items: center;
   gap: 6px;
   margin-top: 6px;
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--admin-mobile-small-text, 0px));
 }
 
 .slug-status--ok {
-  color: #10b981;
+  color: light-dark(var(--admin-success-text), #10b981);
 }
 
 .slug-status--taken {
-  color: #ef4444;
+  color: light-dark(var(--admin-danger-text), #ef4444);
 }
 
 /* ===== Section headings (used above each grouped part of the form) ===== */
@@ -383,7 +384,7 @@
 }
 
 .form-section-heading i {
-  color: var(--primary-color);
+  color: var(--admin-accent);
 }
 
 /* first heading in the form sits right after the identity fields,
@@ -401,8 +402,8 @@
   overflow: hidden;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.02),
-    rgba(0, 0, 0, 0.15)
+    rgb(var(--admin-overlay-rgb) / 0.02),
+    light-dark(rgb(20 24 31 / 0.04), rgba(0, 0, 0, 0.15))
   );
   transition:
     border-color 0.18s ease,
@@ -433,9 +434,9 @@
   justify-content: center;
   padding: 0 16px;
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   letter-spacing: 0.5px;
-  color: var(--primary-color);
+  color: var(--admin-accent);
   background: rgba(245, 158, 11, 0.1);
   border-inline-start: 1px solid var(--border-color);
 }
@@ -484,7 +485,7 @@
   align-items: center;
   gap: 8px;
   color: var(--auth-muted);
-  font-size: 13px;
+  font-size: max(13px, var(--admin-mobile-small-text, 0px));
   text-align: center;
   padding: 0 12px;
 }
@@ -506,7 +507,7 @@
   border-radius: 10px;
   background: var(--auth-accent-soft);
   color: var(--auth-accent);
-  font-size: 13px;
+  font-size: max(13px, var(--admin-mobile-small-text, 0px));
   font-family: inherit;
   cursor: pointer;
   transition: background 0.2s;
@@ -526,7 +527,7 @@
   border-radius: 10px;
   background: transparent;
   color: var(--auth-error);
-  font-size: 13px;
+  font-size: max(13px, var(--admin-mobile-small-text, 0px));
   font-family: inherit;
   cursor: pointer;
   transition: background 0.2s;
@@ -557,9 +558,9 @@
   border: 1px solid var(--border-color);
   border-radius: 10px;
   background: rgba(245, 158, 11, 0.12);
-  color: var(--primary-color);
+  color: var(--admin-accent);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease;
@@ -576,7 +577,7 @@
 
 .location-btn--danger {
   background: transparent;
-  color: #ef4444;
+  color: light-dark(var(--admin-danger-text), #ef4444);
   border-color: rgba(239, 68, 68, 0.4);
 }
 
@@ -588,10 +589,10 @@
   margin-inline-start: auto;
   padding: 6px 12px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
   font-variant-numeric: tabular-nums;
-  color: var(--text-secondary, rgba(255, 255, 255, 0.6));
-  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary, rgb(var(--admin-overlay-rgb) / 0.6));
+  background: rgb(var(--admin-overlay-rgb) / 0.05);
 }
 
 .location-map-wrapper {
@@ -606,7 +607,7 @@
   border: 1px solid var(--border-color);
   overflow: hidden;
   direction: ltr;
-  background: #1a1d24;
+  background: light-dark(var(--admin-surface-raised), #1a1d24);
   cursor: crosshair;
 }
 
@@ -621,9 +622,9 @@
   gap: 8px;
   padding: 8px 16px;
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--admin-mobile-small-text, 0px));
   white-space: nowrap;
-  color: #fff;
+  color: light-dark(var(--admin-text), #fff);
   background: rgba(15, 23, 42, 0.85);
   backdrop-filter: blur(4px);
   pointer-events: none;
@@ -640,7 +641,7 @@
   cursor: grab;
   background: none;
   border: none;
-  color: var(--primary-color);
+  color: var(--admin-accent);
   font-size: 34px;
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
 }
@@ -651,13 +652,13 @@
 }
 
 .location-error {
-  font-size: 0.82rem;
-  color: #ef4444;
+  font-size: max(0.82rem, var(--admin-mobile-small-text, 0px));
+  color: light-dark(var(--admin-danger-text), #ef4444);
 }
 
 .location-help {
-  font-size: 0.78rem;
-  color: var(--text-secondary, rgba(255, 255, 255, 0.55));
+  font-size: max(0.78rem, var(--admin-mobile-small-text, 0px));
+  color: var(--text-secondary, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
 }
 
 .social-grid {
@@ -666,7 +667,7 @@
 
 .social-grid .input-group label i {
   margin-inline-end: 4px;
-  color: var(--primary-color);
+  color: var(--admin-accent);
 }
 
 @media (max-width: 900px) {
@@ -699,8 +700,9 @@
   margin-top: 8px;
   padding: 14px 16px;
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(248, 250, 252, 0.06);
+  background: light-dark(var(--admin-surface-raised), rgba(15, 23, 42, 0.9));
+  color: var(--text-primary);
+  border: 1px solid light-dark(rgb(20 24 31 / 0.06), rgba(248, 250, 252, 0.06));
 }
 
 .subscription-box__title {
@@ -719,7 +721,7 @@
 
 .subscription-box__hint {
   margin-top: 6px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
   opacity: 0.7;
 }
 
@@ -740,11 +742,11 @@
 
 .restaurant-profile-panel .view-header h3 i,
 .subscription-box__title i {
-  color: var(--primary-color);
+  color: var(--admin-accent);
 }
 
 .restaurant-status-pill {
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
   font-weight: 700;
   padding: 5px 14px;
   border-radius: 999px;
@@ -753,17 +755,17 @@
 
 .restaurant-status-pill--approved {
   background: rgba(16, 185, 129, 0.14);
-  color: #10b981;
+  color: light-dark(var(--admin-success-text), #10b981);
 }
 
 .restaurant-status-pill--pending {
   background: rgba(245, 158, 11, 0.14);
-  color: #ff683c;
+  color: var(--menro-accent);
 }
 
 .restaurant-status-pill--rejected {
   background: rgba(239, 68, 68, 0.14);
-  color: #ef4444;
+  color: light-dark(var(--admin-danger-text), #ef4444);
 }
 
 .restaurant-reject-banner {
@@ -773,8 +775,8 @@
   margin-top: 12px;
   padding: 12px 14px;
   border-radius: 10px;
-  font-size: 0.88rem;
-  color: #f87171;
+  font-size: max(0.88rem, var(--admin-mobile-small-text, 0px));
+  color: light-dark(var(--admin-danger-text), #f87171);
   background: rgba(239, 68, 68, 0.1);
   border: 1px solid rgba(239, 68, 68, 0.25);
 }
@@ -845,7 +847,7 @@
 }
 
 .image-field .image-placeholder {
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   opacity: 0.7;
 }
 
@@ -859,9 +861,9 @@
   display: block;
   margin-top: -6px;
   margin-bottom: 10px;
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--admin-mobile-small-text, 0px));
   font-weight: 400;
-  color: var(--text-secondary, rgba(255, 255, 255, 0.55));
+  color: var(--text-secondary, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
 }
 
 @media (max-width: 900px) {
@@ -916,8 +918,8 @@
   border: 1px solid var(--border-color);
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.02),
-    rgba(0, 0, 0, 0.15)
+    rgb(var(--admin-overlay-rgb) / 0.02),
+    light-dark(rgb(20 24 31 / 0.04), rgba(0, 0, 0, 0.15))
   );
   color: var(--text-primary);
   font-size: 1rem;
@@ -942,7 +944,7 @@
   background: linear-gradient(
     135deg,
     rgba(245, 158, 11, 0.12),
-    rgba(0, 0, 0, 0.2)
+    light-dark(rgb(20 24 31 / 0.04), rgba(0, 0, 0, 0.2))
   );
   transform: translateY(-1px);
 }
@@ -961,9 +963,9 @@
 /* ===== Slug (restaurant URL) field ===== */
 .slug-label-hint {
   margin-right: 6px;
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--admin-mobile-small-text, 0px));
   font-weight: 400;
-  color: var(--text-secondary, rgba(255, 255, 255, 0.55));
+  color: var(--text-secondary, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
 }
 
 .slug-input-group {
@@ -974,8 +976,8 @@
   overflow: hidden;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.02),
-    rgba(0, 0, 0, 0.15)
+    rgb(var(--admin-overlay-rgb) / 0.02),
+    light-dark(rgb(20 24 31 / 0.04), rgba(0, 0, 0, 0.15))
   );
   transition:
     border-color 0.18s ease,
@@ -991,9 +993,9 @@
   display: flex;
   align-items: center;
   padding: 0 12px;
-  font-size: 0.8rem;
-  color: var(--text-muted, #888);
-  background: rgba(255, 255, 255, 0.03);
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
+  color: var(--text-muted, light-dark(var(--admin-muted), #888));
+  background: rgb(var(--admin-overlay-rgb) / 0.03);
   border-inline-end: 1px solid var(--border-color);
   white-space: nowrap;
   direction: ltr;
@@ -1018,9 +1020,9 @@
   border: none;
   border-inline-start: 1px solid var(--border-color);
   background: rgba(245, 158, 11, 0.12);
-  color: var(--primary-color);
+  color: var(--admin-accent);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease;
@@ -1040,15 +1042,15 @@
   align-items: center;
   gap: 6px;
   margin-top: 6px;
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--admin-mobile-small-text, 0px));
 }
 
 .slug-status--ok {
-  color: #10b981;
+  color: light-dark(var(--admin-success-text), #10b981);
 }
 
 .slug-status--taken {
-  color: #ef4444;
+  color: light-dark(var(--admin-danger-text), #ef4444);
 }
 
 /* ===== Section headings (used above each grouped part of the form) ===== */
@@ -1063,7 +1065,7 @@
 }
 
 .form-section-heading i {
-  color: var(--primary-color);
+  color: var(--admin-accent);
 }
 
 /* first heading in the form sits right after the identity fields,
@@ -1081,8 +1083,8 @@
   overflow: hidden;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.02),
-    rgba(0, 0, 0, 0.15)
+    rgb(var(--admin-overlay-rgb) / 0.02),
+    light-dark(rgb(20 24 31 / 0.04), rgba(0, 0, 0, 0.15))
   );
   transition:
     border-color 0.18s ease,
@@ -1113,9 +1115,9 @@
   justify-content: center;
   padding: 0 16px;
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   letter-spacing: 0.5px;
-  color: var(--primary-color);
+  color: var(--admin-accent);
   background: rgba(245, 158, 11, 0.1);
   border-inline-start: 1px solid var(--border-color);
 }
@@ -1164,7 +1166,7 @@
   align-items: center;
   gap: 8px;
   color: var(--auth-muted);
-  font-size: 13px;
+  font-size: max(13px, var(--admin-mobile-small-text, 0px));
   text-align: center;
   padding: 0 12px;
 }
@@ -1186,7 +1188,7 @@
   border-radius: 10px;
   background: var(--auth-accent-soft);
   color: var(--auth-accent);
-  font-size: 13px;
+  font-size: max(13px, var(--admin-mobile-small-text, 0px));
   font-family: inherit;
   cursor: pointer;
   transition: background 0.2s;
@@ -1206,7 +1208,7 @@
   border-radius: 10px;
   background: transparent;
   color: var(--auth-error);
-  font-size: 13px;
+  font-size: max(13px, var(--admin-mobile-small-text, 0px));
   font-family: inherit;
   cursor: pointer;
   transition: background 0.2s;
@@ -1237,9 +1239,9 @@
   border: 1px solid var(--border-color);
   border-radius: 10px;
   background: rgba(245, 158, 11, 0.12);
-  color: var(--primary-color);
+  color: var(--admin-accent);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease;
@@ -1256,7 +1258,7 @@
 
 .location-btn--danger {
   background: transparent;
-  color: #ef4444;
+  color: light-dark(var(--admin-danger-text), #ef4444);
   border-color: rgba(239, 68, 68, 0.4);
 }
 
@@ -1268,10 +1270,10 @@
   margin-inline-start: auto;
   padding: 6px 12px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--admin-mobile-small-text, 0px));
   font-variant-numeric: tabular-nums;
-  color: var(--text-secondary, rgba(255, 255, 255, 0.6));
-  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary, rgb(var(--admin-overlay-rgb) / 0.6));
+  background: rgb(var(--admin-overlay-rgb) / 0.05);
 }
 
 .location-map-wrapper {
@@ -1286,7 +1288,7 @@
   border: 1px solid var(--border-color);
   overflow: hidden;
   direction: ltr;
-  background: #1a1d24;
+  background: light-dark(var(--admin-surface-raised), #1a1d24);
   cursor: crosshair;
 }
 
@@ -1301,9 +1303,9 @@
   gap: 8px;
   padding: 8px 16px;
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--admin-mobile-small-text, 0px));
   white-space: nowrap;
-  color: #fff;
+  color: light-dark(var(--admin-text), #fff);
   background: rgba(15, 23, 42, 0.85);
   backdrop-filter: blur(4px);
   pointer-events: none;
@@ -1312,7 +1314,7 @@
 .location-pin {
   background: none;
   border: none;
-  color: var(--primary-color);
+  color: var(--admin-accent);
   font-size: 34px;
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
 }
@@ -1323,13 +1325,13 @@
 }
 
 .location-error {
-  font-size: 0.82rem;
-  color: #ef4444;
+  font-size: max(0.82rem, var(--admin-mobile-small-text, 0px));
+  color: light-dark(var(--admin-danger-text), #ef4444);
 }
 
 .location-help {
-  font-size: 0.78rem;
-  color: var(--text-secondary, rgba(255, 255, 255, 0.55));
+  font-size: max(0.78rem, var(--admin-mobile-small-text, 0px));
+  color: var(--text-secondary, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
 }
 
 .social-grid {
@@ -1338,7 +1340,7 @@
 
 .social-grid .input-group label i {
   margin-inline-end: 4px;
-  color: var(--primary-color);
+  color: var(--admin-accent);
 }
 
 @media (max-width: 900px) {
@@ -1367,8 +1369,8 @@
   justify-content: center;
   gap: 10px;
   cursor: default;
-  font-size: 0.85rem;
-  color: var(--text-secondary, rgba(255, 255, 255, 0.55));
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
+  color: var(--text-secondary, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
 }
 
 .location-map--disabled i {
@@ -1386,16 +1388,16 @@
 .location-search__icon {
   position: absolute;
   inset-inline-start: 14px;
-  font-size: 0.85rem;
-  color: var(--text-secondary, rgba(255, 255, 255, 0.55));
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
+  color: var(--text-secondary, light-dark(rgb(20 24 31 / 0.56), rgba(255, 255, 255, 0.55)));
   pointer-events: none;
 }
 
 .location-search__spinner {
   position: absolute;
   inset-inline-end: 14px;
-  font-size: 0.85rem;
-  color: var(--primary-color);
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
+  color: var(--admin-accent);
 }
 
 .location-search__input {
@@ -1439,11 +1441,11 @@
 }
 
 .location-search__results strong {
-  font-size: 0.88rem;
+  font-size: max(0.88rem, var(--admin-mobile-small-text, 0px));
 }
 
 .location-search__results span {
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--admin-mobile-small-text, 0px));
   opacity: 0.65;
 }
 
@@ -1456,7 +1458,7 @@
   gap: 10px;
   padding: 10px 14px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(var(--admin-overlay-rgb) / 0.04);
   border: 1px solid var(--border-color);
 }
 
@@ -1466,11 +1468,11 @@
   gap: 8px;
   flex: 1;
   min-width: 200px;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--admin-mobile-small-text, 0px));
 }
 
 .location-address-suggest__text i {
-  color: var(--primary-color);
+  color: var(--admin-accent);
 }
 
 /* keep Neshan's controls readable on the dark theme */

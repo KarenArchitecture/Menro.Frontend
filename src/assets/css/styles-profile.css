@@ -36,7 +36,7 @@
     border: none;
 
     background: #0c0f14;
-    color: #fafaf4;
+    color: #f0f0f0;
 
     display: flex;
     align-items: center;
@@ -46,6 +46,8 @@
 }
 
 .profile-logout-btn svg {
+    width: 24px;
+    height: 24px;
 }
 
 @media (hover: hover) {
@@ -220,7 +222,7 @@
 /* Container */
 .profile-actions {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
 
     margin-top: 32px;
@@ -243,7 +245,7 @@
         box-shadow 0.2s ease;
     height: 15rem;
     border-radius: 6rem;
-    width: 10rem;
+    width: min(100%, 10rem);
 }
 
 /* Icon */

@@ -40,7 +40,7 @@ export function isThemeExcluded(pathname) {
 }
 
 // colour of the browser / status bar on phones
-const BROWSER_BAR_COLOR = { dark: "#0c0f14", light: "#ededed" };
+const BROWSER_BAR_COLOR = { dark: "#0c0f14", light: "#EBEBEB" };
 
 const ThemeContext = createContext({
   theme: "dark",

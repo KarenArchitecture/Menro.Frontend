@@ -585,8 +585,10 @@ html.theme-light:not([data-restaurant-theme-active="true"]) .combo-foods-header_
   color: var(--t-text);
 }
 
+/* Match the shop sheet selector specificity as well: shop.css is loaded later. */
 html.theme-light:not([data-restaurant-theme-active="true"]) .variant-block,
-html.theme-light:not([data-restaurant-theme-active="true"]) .variant-row {
+html.theme-light:not([data-restaurant-theme-active="true"]) .variant-row,
+html.theme-light:not([data-restaurant-theme-active="true"]) .bottom-modal .variant-row {
   background: transparent;
   box-shadow: none;
 }

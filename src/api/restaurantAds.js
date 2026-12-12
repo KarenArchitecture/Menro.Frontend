@@ -1,4 +1,10 @@
 import publicAxios from "./publicAxios";
+import { createAuthenticatedAxios } from "./createAuthenticatedAxios";
+
+const impressionAxios = createAuthenticatedAxios({
+    baseURL: `${import.meta.env.VITE_API_URL}/public`,
+    requireAuth: false,
+});
 
 const RESTAURANT_URL = "/restaurant";
 
@@ -11,7 +17,7 @@ export const getFeaturedRestaurants = (take = 10) =>
 
 // exclude = AdIds (RestaurantAd.Id)
 export const getRandomAdBanner = async (excludeAdIds = []) => {
-    const res = await publicAxios.get(`${RESTAURANT_URL}/ad-banner/random`, {
+    const res = await impressionAxios.get(`${RESTAURANT_URL}/ad-banner/random`, {
         params: {
         exclude: excludeAdIds.length ? excludeAdIds.join(",") : undefined,
         },
@@ -22,9 +28,8 @@ export const getRandomAdBanner = async (excludeAdIds = []) => {
     return res.data;
 };
 
-// AdId only
-export const postAdImpression = (adId) =>
-    publicAxios.post(`${RESTAURANT_URL}/ad-banner/${adId}/impression`);
+export const postAdImpression = (adId, token) =>
+    impressionAxios.post(`${RESTAURANT_URL}/ad-banner/${adId}/impression`, { token });
 
 export const postAdClick = (adId) =>
     publicAxios.post(`${RESTAURANT_URL}/ad-banner/${adId}/click`);

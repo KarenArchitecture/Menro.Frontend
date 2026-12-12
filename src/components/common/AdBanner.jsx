@@ -12,41 +12,10 @@ import { Link } from "react-router-dom";
 import SmartImage from "./SmartImage";
 import { BannerSkeleton } from "../home/HomeSkeletons";
 import BackIcon from "../icons/BackIcon";
+import { useAuth } from "../../context/AuthContext";
 import "../../assets/css/styles-adbanner.css";
 
-// Exclude list for banners (page-scope memory) -> AdIds
-if (!window.__menroBannerExcludeAdIds) window.__menroBannerExcludeAdIds = [];
-
-// ✅ GLOBAL DEDUPE (AdId) - survives remounts in this tab
-const IMPRESSION_STORE_KEY = "__menro_impressed_adIds_v1";
-
-// init global Set from sessionStorage once
-if (!window.__menroImpressedAdIds) {
-  let seed = [];
-  try {
-    seed = JSON.parse(sessionStorage.getItem(IMPRESSION_STORE_KEY) || "[]");
-    if (!Array.isArray(seed)) seed = [];
-  } catch {
-    seed = [];
-  }
-  window.__menroImpressedAdIds = new Set(seed);
-}
-
-function markImpressed(adId) {
-  window.__menroImpressedAdIds.add(adId);
-  try {
-    sessionStorage.setItem(
-      IMPRESSION_STORE_KEY,
-      JSON.stringify(Array.from(window.__menroImpressedAdIds)),
-    );
-  } catch {
-    // ignore storage errors
-  }
-}
-
-function hasImpressed(adId) {
-  return window.__menroImpressedAdIds.has(adId);
-}
+const excludedAdsByAccount = new Map();
 
 // Simple lock/queue to prevent concurrent banners from picking same AdId
 let _bannerQueue = Promise.resolve();
@@ -87,8 +56,11 @@ export default function AdBanner({
 }) {
   const isStatic = !!imageSrc || !!title || !!subtitle || !!href;
 
+  const { user, loading: authLoading } = useAuth();
+  const accountId = user?.id ?? null;
+
   const { mutate: sendImpression } = useMutation({
-    mutationFn: (adId) => postAdImpression(adId),
+    mutationFn: ({ adId, token }) => postAdImpression(adId, token),
   });
 
   const { mutate: sendClick } = useMutation({
@@ -101,23 +73,19 @@ export default function AdBanner({
     isError,
     refetch,
   } = useQuery({
-    queryKey: ["adBannerRandom", slotKey ?? "default"],
-    enabled: !isStatic && !!slotKey,
+    queryKey: ["adBannerRandom", accountId, slotKey ?? "default"],
+    enabled: !isStatic && !!slotKey && !authLoading,
 
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
-    refetchOnMount: false,
-    staleTime: Infinity,
+    staleTime: 90 * 60 * 1000,
 
     queryFn: () =>
       withBannerLock(async () => {
-        const excludes = window.__menroBannerExcludeAdIds || [];
-        const res = await getRandomAdBanner(excludes);
-
-        // res can be null (204)
-        if (res?.adId && !window.__menroBannerExcludeAdIds.includes(res.adId)) {
-          window.__menroBannerExcludeAdIds.push(res.adId);
-        }
+        const excludes = excludedAdsByAccount.get(accountId) ?? new Set();
+        excludedAdsByAccount.set(accountId, excludes);
+        const res = await getRandomAdBanner([...excludes]);
+        if (res?.adId) excludes.add(res.adId);
         return res;
       }),
   });
@@ -126,70 +94,52 @@ export default function AdBanner({
 
   // Impression tracking
   const rootRef = useRef(null);
-  const firedRef = useRef(false);
+  const adId = ad?.adId;
+  const impressionToken = ad?.impressionToken;
 
   useEffect(() => {
-    firedRef.current = false;
-  }, [ad?.adId]);
-
-  useEffect(() => {
-    if (isStatic) return;
-    if (!ad?.adId) return;
-
-    // ✅ GLOBAL DEDUPE per AdId
-    if (hasImpressed(ad.adId)) {
-      firedRef.current = true;
-      return;
-    }
-
     const el = rootRef.current;
-    if (!el) return;
+    if (isStatic || !el || !adId || !impressionToken) return;
 
-    const VIEW_RATIO = 0.6;
-    const VIEW_MS = 1000;
+    const viewRatio = 0.6;
+    const viewMs = 1000;
     let timer = null;
+    let inView = false;
+    let reported = false;
 
-    const clearTimer = () => {
-      if (timer) {
+    function updateTimer() {
+      if (!inView || document.visibilityState !== "visible") {
         clearTimeout(timer);
         timer = null;
+        return;
       }
-    };
+      if (reported || timer !== null) return;
 
-    const io = new IntersectionObserver(
+      timer = setTimeout(() => {
+        timer = null;
+        if (!inView || document.visibilityState !== "visible") return;
+        reported = true;
+        sendImpression({ adId, token: impressionToken });
+      }, viewMs);
+    }
+
+    const observer = new IntersectionObserver(
       (entries) => {
-        if (firedRef.current) return;
-
-        const entry = entries[0];
-        const viewable =
-          entry.isIntersecting &&
-          entry.intersectionRatio >= VIEW_RATIO &&
-          document.visibilityState === "visible";
-
-        if (viewable) {
-          if (!timer) {
-            timer = setTimeout(() => {
-              if (!firedRef.current && document.visibilityState === "visible") {
-                firedRef.current = true;
-                markImpressed(ad.adId);
-                sendImpression(ad.adId);
-              }
-            }, VIEW_MS);
-          }
-        } else {
-          clearTimer();
-        }
+        const entry = entries[entries.length - 1];
+        inView = entry.isIntersecting && entry.intersectionRatio >= viewRatio;
+        updateTimer();
       },
-      { threshold: [VIEW_RATIO] },
+      { threshold: viewRatio },
     );
-
-    io.observe(el);
+    observer.observe(el);
+    document.addEventListener("visibilitychange", updateTimer);
 
     return () => {
-      clearTimer();
-      io.disconnect();
+      clearTimeout(timer);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", updateTimer);
     };
-  }, [isStatic, ad?.adId, sendImpression]);
+  }, [isStatic, adId, impressionToken, sendImpression]);
 
   // ---- UI states ----
   if (!isStatic && isLoading) {
